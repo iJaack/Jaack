@@ -1,0 +1,12 @@
+/* Roman subset with smcp/c2sc for article and note section headings. */
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("SourceSerif4-opsz18-36-roman.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+0100-017F,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face{font-family:"Source Serif 4 Fallback Iowan";src:local("Iowan Old Style"),local("IowanOldStyle-Roman");font-style:normal;font-weight:200 800;size-adjust:99.94%;ascent-override:103.66%;descent-override:33.52%;line-gap-override:0.00%;}
+@font-face{font-family:"Source Serif 4 Fallback Georgia";src:local("Georgia");font-style:normal;font-weight:200 800;size-adjust:101.61%;ascent-override:101.96%;descent-override:32.97%;line-gap-override:0.00%;}
