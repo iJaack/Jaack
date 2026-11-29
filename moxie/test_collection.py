@@ -38,13 +38,14 @@ class CollectionTests(unittest.TestCase):
   for c in cards:
    if c['price_eur'] is None:self.assertIsNone(c['value_eur'])
    else:self.assertAlmostEqual(c['value_eur'],round(c['price_eur']*c['count'],2),places=2)
-  self.assertEqual((t['cards'],t['unique']),(1261,812))
+  self.assertEqual((t['cards'],t['unique']),(1268,814))
   self.assertEqual(len({c['key'] for c in cards}),len(cards))
   self.assertRegex(self.data['prices_as_of'] or '',r'^\d{4}-\d{2}-\d{2}$')
  def test_deck_membership_follows_current_versions(self):
   hub=json.loads((P/'data/hub.json').read_text());current=json.loads((P/'data/versions'/(next(d for d in hub['decks'] if d['id']=='mono-green-landfall')['latest_version']+'.json')).read_text())
   owned={c['name'] for c in self.public['cards'] if 'mono-green-landfall' in c['decks']}
-  self.assertIn('Torpor Orb',owned);self.assertNotIn('Warg Tactics',owned)
+  self.assertIn('Torpor Orb',owned);self.assertIn('Warg Tactics',owned);self.assertIn('Hard-Hitting Question',owned);self.assertIn('Glorious Decay',owned);self.assertIn('Ouroboroid',owned);self.assertIn('Lumbering Worldwagon',owned)
+  self.assertNotIn("Meltstrider's Resolve",owned);self.assertNotIn('Surrak, Elusive Hunter',owned);self.assertNotIn('Elven Passage',owned);self.assertNotIn('Webstrike Elite',owned);self.assertNotIn('Pick Your Poison',owned)
   for c in self.public['cards']:
    if 'mono-green-landfall' in c['decks']:self.assertTrue(c['name'] in current['mainboard'] or c['name'] in current['sideboard'] or c['name'].split(' // ')[0] in current['mainboard'] or c['name'].split(' // ')[0] in current['sideboard'],c['name'])
  def test_pages_in_both_languages(self):
@@ -92,8 +93,8 @@ class CollectionTests(unittest.TestCase):
    else:self.assertEqual(c['price_source'],'scryfall');self.assertGreater(c['price_eur'],0)
   self.assertEqual(self.data['sets']['trk'],'Star Trek')
   kept=[c for c in cards if c['set'] not in ('trk','sds')]
-  self.assertEqual(sum(c['count'] for c in kept),1182);self.assertEqual(len(kept),909)
-  self.assertEqual(hashlib.sha256(json.dumps(kept,ensure_ascii=False,separators=(',',':')).encode()).hexdigest(),'f6333de6b5dc05ff65f31df613a946a81a5ecc2518e6f3587072099a5c35c41d')
+  self.assertEqual(sum(c['count'] for c in kept),1189);self.assertEqual(len(kept),911)
+  self.assertEqual(hashlib.sha256(json.dumps(kept,ensure_ascii=False,separators=(',',':')).encode()).hexdigest(),'b2c414655b0d39f55c21d5559656f0e9e1a7e42544edd69b3dd9b050776c2682')
   sets={k:v for k,v in self.data['sets'].items() if k not in ('trk','sds')}
   self.assertEqual(hashlib.sha256(json.dumps(sets,ensure_ascii=False,separators=(',',':'),sort_keys=True).encode()).hexdigest(),'f9f324364cc0ce8e3087300f783a2cebc332e5c80e3fe43be8df3798d97281ad')
  def test_trk_batch27_adds_only_the_verified_copies(self):
@@ -113,8 +114,8 @@ class CollectionTests(unittest.TestCase):
   self.assertEqual(sorted(c['decks'] for c in added if c['name']=='Mountain'),[['bending-aggro'],['bending-aggro'],['bending-aggro']])
   self.assertTrue(all(c['decks']==[] for c in added if c['name'] not in {'Island','Mountain'}))
   kept=[c for c in cards if not (c['set']=='trk' and ((c['collector_number'],c['finish']) in wanted or int(c['collector_number'])<100)) and c['set']!='sds']
-  self.assertEqual(len(kept),938);self.assertEqual(sum(c['count'] for c in kept),1211)
-  self.assertEqual(hashlib.sha256(json.dumps(kept,ensure_ascii=False,separators=(',',':')).encode()).hexdigest(),'da281836dca7d0c63a1cbff79a28996b42c7bc780dfb97fce645a6497e7d6ede')
+  self.assertEqual(len(kept),940);self.assertEqual(sum(c['count'] for c in kept),1218)
+  self.assertEqual(hashlib.sha256(json.dumps(kept,ensure_ascii=False,separators=(',',':')).encode()).hexdigest(),'037755e4a2b13ee48f3b76f40f5e58e1c60e6cf430caeca6e51e87ff2b361e29')
  def test_missing23_keeps_unknown_language_and_finish(self):
   batch=[('2','nonfoil','Andromedan Automatons','fc386662-0fe3-432f-85a8-9a06e1274245'),('3','nonfoil','Antagonist Incorporator','63918e59-0c03-4d98-9216-e58ee157b7ea'),('5','nonfoil','Brad Boimler, Eager Ensign','a6bf1525-2212-46d0-ad4d-1dbaa2e3b3cd'),('8','nonfoil','Command Decision','9f1f789b-5c08-4a4d-b3a3-4d51ad9f1a4d'),('9','nonfoil','Command Subadjunct','853bf74d-0b61-43df-9018-0b40b624a9d1'),('12','nonfoil','DOT-7 Repair Squad','fca1528c-84cc-42d2-99ae-9f10f0e28743'),('15','nonfoil','Emergency Medical Hologram','dda6f965-cbdf-4dbc-b0b1-00c27e32f5f2'),('17','nonfoil','Federation Field Medic','b312dacd-b87f-44c1-a804-bee221e70f52'),('19','foil','Free Borg Revolutionaries','6711e910-e5a8-4602-9559-de5374bffff2'),('26','nonfoil','Oberth-Class Starship','7efe3788-ecf7-4b56-8970-bc324092941c'),('35','nonfoil','Shields Up!','0b60c9af-8ea9-491d-a4a4-226a2143e7f3'),('38','nonfoil','Tactical Officer','317704a8-a3c2-400c-bbe0-2cbc6fe10710'),('46','nonfoil','Anthropological Mission','93b458aa-a928-48ef-b685-1306cc65ad06'),('48','nonfoil','Cetacean Ops','a8dc7ecd-e6f0-4050-9d5b-8436f60a1395'),('54','nonfoil','Dominion Saboteur','207c4369-220a-4eff-81dc-65872d6fc264'),('55','nonfoil','Emergency Holographic Crew','53943948-8f24-495a-b6eb-e788fa169fcd'),('59','nonfoil','Federation Probe','f988ba84-fc78-41a2-b2f2-eebf78cee591'),('65','nonfoil','Humpback Whales','605263f0-08b6-4cc7-aba7-eb49850f8832'),('66','foil','Interstellar Effigy','4b7d505f-2a6b-4525-87c7-19e06d49c9df'),('69','nonfoil','Lieutenant Commander Data','c6d5da51-6c74-4dd5-a532-cf4c2a7b601c'),('73','nonfoil','Melkotian Adjudicator','873c9933-7939-4376-873c-6a5b3bbc98d4'),('81','nonfoil','Starfleet Spanner Jockey','16bc9660-2bef-4926-b0e6-f49b22817bea')]
   cards=self.data['cards'];wanted={(n,f) for n,f,_name,_sid in batch}
@@ -135,8 +136,27 @@ class CollectionTests(unittest.TestCase):
   self.assertNotIn(b['finish'],{'nonfoil','foil','etched'})
   self.assertEqual(self.data['sets']['sds'],'Stardates')
   kept=[c for c in cards if c not in added and c is not b]
-  self.assertEqual(len(kept),965);self.assertEqual(sum(c['count'] for c in kept),1238)
-  self.assertEqual(hashlib.sha256(json.dumps(kept,ensure_ascii=False,separators=(',',':')).encode()).hexdigest(),'5d0a8a7a19c42a89f9661c161b41d88a25215ea2ba9598c7420f21ea2beeec41')
+  self.assertEqual(len(kept),967);self.assertEqual(sum(c['count'] for c in kept),1245)
+  self.assertEqual(hashlib.sha256(json.dumps(kept,ensure_ascii=False,separators=(',',':')).encode()).hexdigest(),'111d9bb72bd9d5c865187596ad9ae938eab0a540e7bfb47ac7f82376ecc22f70')
+ def test_golden_store_2026_11_27_adds_only_the_verified_copies(self):
+  cards=self.data['cards']
+  melt=next(c for c in cards if (c['set'],c['collector_number'],c['finish'],c['language'])==('eoe','199','nonfoil','en'))
+  self.assertEqual((melt['name'],melt['count'],melt['price_eur'],melt['value_eur'],melt['price_source']),("Meltstrider's Resolve",4,0.17,0.68,'scryfall'))
+  warg=next(c for c in cards if (c['set'],c['collector_number'],c['finish'],c['language'])==('hob','139','nonfoil','it'))
+  foil=next(c for c in cards if (c['set'],c['collector_number'],c['finish'],c['language'])==('hob','139','foil','it'))
+  self.assertEqual((warg['name'],warg['count'],warg['price_eur'],warg['value_eur'],warg['price_source']),('Warg Tactics',3,0.07,0.21,'scryfall'))
+  self.assertEqual((foil['count'],foil['price_eur'],foil['value_eur']),(1,0.11,0.11))
+  question=next(c for c in cards if c['name']=='Hard-Hitting Question')
+  decay=next(c for c in cards if c['name']=='Glorious Decay')
+  self.assertEqual((question['set'],question['collector_number'],question['finish'],question['language'],question['count'],question['price_eur'],question['value_eur'],question['price_source']),('mkm','164','nonfoil','en',2,0.23,0.46,'scryfall'))
+  self.assertEqual((decay['set'],decay['collector_number'],decay['finish'],decay['language'],decay['count'],decay['price_eur'],decay['value_eur'],decay['price_source']),('sos','150','nonfoil','en',2,0.07,0.14,'scryfall'))
+  self.assertEqual(question['key'].split('|')[0],'8ad807c2-14a7-4464-bf57-c323fb3c0bd0')
+  self.assertEqual(decay['key'].split('|')[0],'a335f396-1004-4fee-842a-a35ff6ba17f2')
+  self.assertFalse(any(c['name']=='Pick Your Poison' for c in cards))
+  touched={('eoe','199','nonfoil','en'),('hob','139','nonfoil','it'),('mkm','164','nonfoil','en'),('sos','150','nonfoil','en')}
+  kept=[c for c in cards if (c['set'],c['collector_number'],c['finish'],c['language']) not in touched]
+  self.assertEqual(len(kept),986);self.assertEqual(sum(c['count'] for c in kept),1257)
+  self.assertEqual(hashlib.sha256(json.dumps(kept,ensure_ascii=False,separators=(',',':')).encode()).hexdigest(),'458b30f55acdb1b8357d9bd8050756f713f3decffe784e4821d31b34654e12b9')
  def test_no_blank_languages_or_duplicate_printings(self):
   cards=self.data['cards']
   blanks=[c for c in cards if not c['language']]

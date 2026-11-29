@@ -1686,5 +1686,49 @@
         "small": "https://cards.scryfall.io/small/front/2/9/29f11089-658f-42e6-aeb0-09b512ad2479.jpg?1783911242"
       }
     ]
+  },
+  "Common Goal": {
+    "name": "Common Goal",
+    "url": "https://scryfall.com/card/trk/190/common-goal",
+    "faces": [
+      {
+        "name": "Common Goal",
+        "image": "https://cards.scryfall.io/normal/front/4/f/4fddc950-fbc5-4cf7-b694-dcd54ffccb31.jpg?1785981568",
+        "small": "https://cards.scryfall.io/small/front/4/f/4fddc950-fbc5-4cf7-b694-dcd54ffccb31.jpg?1785981568"
+      }
+    ]
+  },
+  "Glorious Decay": {
+    "name": "Glorious Decay",
+    "url": "https://scryfall.com/card/sos/150/glorious-decay",
+    "faces": [
+      {
+        "name": "Glorious Decay",
+        "image": "https://cards.scryfall.io/normal/front/a/3/a335f396-1004-4fee-842a-a35ff6ba17f2.jpg?1783903658",
+        "small": "https://cards.scryfall.io/small/front/a/3/a335f396-1004-4fee-842a-a35ff6ba17f2.jpg?1783903658"
+      }
+    ]
+  },
+  "Hard-Hitting Question": {
+    "name": "Hard-Hitting Question",
+    "url": "https://scryfall.com/card/mkm/164/hard-hitting-question",
+    "faces": [
+      {
+        "name": "Hard-Hitting Question",
+        "image": "https://cards.scryfall.io/normal/front/8/a/8ad807c2-14a7-4464-bf57-c323fb3c0bd0.jpg?1783912866",
+        "small": "https://cards.scryfall.io/small/front/8/a/8ad807c2-14a7-4464-bf57-c323fb3c0bd0.jpg?1783912866"
+      }
+    ]
+  },
+  "Pick Your Poison": {
+    "name": "Pick Your Poison",
+    "url": "https://scryfall.com/card/mkm/170/pick-your-poison",
+    "faces": [
+      {
+        "name": "Pick Your Poison",
+        "image": "https://cards.scryfall.io/normal/front/f/5/f58cfb23-4d99-4133-bf4b-d7e7c7d17cea.jpg?1783912863",
+        "small": "https://cards.scryfall.io/small/front/f/5/f58cfb23-4d99-4133-bf4b-d7e7c7d17cea.jpg?1783912863"
+      }
+    ]
   }
 }

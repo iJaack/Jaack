@@ -1,0 +1,51 @@
+{
+  "counts": {
+    "main": 60,
+    "side": 15
+  },
+  "date": "2026-11-27",
+  "deck_id": "mono-green-landfall",
+  "id": "mono-green-2026-11-27",
+  "label": {
+    "it": "La lista del 27 novembre",
+    "en": "The November 27 list"
+  },
+  "mainboard": {
+    "Ba Sing Se": 3,
+    "Demolition Field": 1,
+    "Earthbender Ascension": 4,
+    "Escape Tunnel": 3,
+    "Esper Origins // Summon: Esper Maduin": 2,
+    "Fabled Passage": 4,
+    "Forest": 14,
+    "Hard-Hitting Question": 2,
+    "Icetill Explorer": 3,
+    "Llanowar Elves": 4,
+    "Mightform Harmonizer": 3,
+    "Mossborn Hydra": 3,
+    "Pick Your Poison": 2,
+    "Sapling Nursery": 3,
+    "Sazh's Chocobo": 4,
+    "Shared Roots": 2,
+    "Torpor Orb": 2,
+    "Warg Tactics": 1
+  },
+  "note": {
+    "it": "Sostituisce la lista del 1° ottobre 2026. Nel main escono Meltstrider's Resolve, Elven Passage, Surrak, Elusive Hunter, Lumbering Worldwagon e Ouroboroid; Worldwagon e Ouroboroid passano in side. 60 + 15. Lista del 27 novembre, confermata il 29 novembre 2026; nessuna partita attribuita a questa versione.",
+    "en": "Replaces the October 1, 2026 list. Main deck outs: Meltstrider's Resolve, Elven Passage, Surrak, Elusive Hunter, Lumbering Worldwagon and Ouroboroid; Worldwagon and Ouroboroid move to the sideboard. 60 + 15. List dated November 27 and confirmed on November 29, 2026; no games are attributed to this version."
+  },
+  "sideboard": {
+    "Archdruid's Charm": 2,
+    "Common Goal": 1,
+    "Esper Origins // Summon: Esper Maduin": 1,
+    "Glorious Decay": 2,
+    "Leatherhead, Swamp Stalker": 3,
+    "Lumbering Worldwagon": 1,
+    "Ouroboroid": 1,
+    "Sandman, Shifting Scoundrel": 1,
+    "Sapling Nursery": 1,
+    "Soul-Guide Lantern": 1,
+    "Warg Tactics": 1
+  },
+  "status": "current"
+}
