@@ -145,7 +145,7 @@ test('jaack.me editorial typography uses the approved body measure and heading s
     'fs-body': '18px', 'lh-body': '28px', baseline: '14px',
     'fs-h4': '24px', 'lh-h4': '28px', 'fs-h3': '24px', 'lh-h3': '28px',
     'fs-h2': '43px', 'lh-h2': '56px', 'fs-h1': '57px', 'lh-h1': '70px',
-    'fs-body-long': '20px', 'lh-body-long': '28px'
+    'fs-body-long': '21px', 'lh-body-long': '28px'
   })) assert.ok(root.includes(`--jk-${name}: ${value};`), name);
   assert.match(css, /\.post\s*\{[^}]*font-size: var\(--jk-fs-body\);[^}]*max-width: 100%;/);
   assert.match(css, /\.post-body p,\s*\.post-body li\s*\{\s*line-height: inherit;/);
@@ -165,8 +165,8 @@ test('jaack.me editorial typography uses the approved body measure and heading s
   }
   assert.match(css, /\.project-page--carta \.page-title\s*\{[^}]*font-size: var\(--jk-fs-title\);/);
   assert.match(css, /\.project-page--carta \.page-title\s*\{[^}]*font-variation-settings: 'opsz' 72;/);
-  const phone = css.match(/@media \(max-width: 479px\) \{([\s\S]*?)\n\}/)?.[1];
-  assert.ok(phone, 'missing phone typography spacing');
+  // Pattern 17 removes the 479px phone title clamp: below 600px the title is 43/56 (asserted in the post header test).
+  assert.doesNotMatch(css, /@media \(max-width: 479px\)\s*\{\s*\.post > \.title/);
   assert.match(css, /:root\s*\{[^}]*--jk-page-x: 16px;/);
   assert.match(css, /@media \(min-width: 480px\)\s*\{\s*:root \{ --jk-page-x: 20px; \}/);
   assert.match(css, /\.wrapper-xwide\.jk-page\s*\{[^}]*padding:\s*var\(--jk-top-clearance\)\s*max\(var\(--jk-page-x\), env\(safe-area-inset-right\)\)\s*env\(safe-area-inset-bottom\)\s*max\(var\(--jk-page-x\), env\(safe-area-inset-left\)\);/);
@@ -186,10 +186,10 @@ test('headings use the compact scale below 1100px on the 14px grid', () => {
   });
 });
 
-test('posts use the 20/28 story measure while normal pages retain their prose scale', () => {
+test('posts use the 21/28 story measure while normal pages retain their prose scale', () => {
   const css = stripComments(read('assets/css/jaack-site.css'));
   assert.match(css, /--jk-measure: 28em;/);
-  assert.match(css, /\.story \.prose\s*\{[^}]*max-width: var\(--jk-measure\);[^}]*font-size: 20px;[^}]*line-height: 28px;/);
+  assert.match(css, /\.story \.prose\s*\{[^}]*max-width: (?!none)[^;]+;[^}]*font-size: (?:21px|var\(--jk-fs-body-long\));[^}]*line-height: (?:28px|var\(--jk-lh-body-long\));/);
   assert.match(css, /\.jk-prose\s*\{[^}]*max-width: 26em;[^}]*font-size: var\(--jk-fs-body\);[^}]*line-height: var\(--jk-lh-body\);/);
   assert.equal(read('_site/assets/css/jaack-site.css'), read('assets/css/jaack-site.css'));
 });
@@ -265,7 +265,9 @@ test('post headers remove the title accent and keep covers at natural height', (
   assert.match(title, /border: 0;\s*box-shadow: none;/);
   assert.doesNotMatch(title, /accent/);
   assert.match(css, /\.post > \.date\s*\{[^}]*font-size: var\(--jk-fs-xs\);[^}]*text-transform: none;[^}]*color: var\(--jk-t3\);/);
-  assert.match(css, /\.post > \.title \{ font-size: clamp\(32px, 9vw, 43px\); line-height: 42px; \}/);
+  // Pattern 17: below 600px the title is 43/56; the old 32-43px clamp and 42px leading are gone.
+  assert.match(css, /@media \(max-width: 599px\)\s*\{[^@]*?\.post > \.title[^{]*\{[^}]*font-size: 43px;[^}]*line-height: 56px;/);
+  assert.doesNotMatch(css, /clamp\(32px, 9vw, 43px\)/);
   const cover = css.match(/\.post > \.title-image\s*\{([^}]+)\}/)?.[1];
   assert.match(cover, /width: 100%;\s*height: auto;\s*border-radius: 14px;\s*margin: 0 0 14px;/);
   assert.doesNotMatch(cover, /max-height:|aspect-ratio:|object-fit:/);
@@ -278,7 +280,8 @@ test('post headers remove the title accent and keep covers at natural height', (
 
 test('story figures span the prose and right rail without a legacy page cap', () => {
   const css = stripComments(read('assets/css/jaack-site.css'));
-  assert.match(css, /grid-template-columns: minmax\(160px, 200px\) 560px minmax\(200px, 280px\);/);
+  // Pattern 17: the text track is 25.5em of the 21px body (535.5px), no longer 560px.
+  assert.match(css, /grid-template-columns: minmax\(160px, 200px\) (?:535\.5px|calc\(25\.5 \* (?:21px|var\(--jk-fs-body-long\))\)) minmax\(200px, 280px\);/);
   assert.match(css, /grid-template-columns: minmax\(200px, 240px\) 640px minmax\(280px, 320px\);/);
   assert.match(css, /\.story \.prose\s*\{[^}]*grid-template-columns: subgrid;[^}]*grid-column: 2 \/ -1;/);
   assert.match(css, /\.story \.prose > :is\(img, figure, table, p:has\(img, video, iframe\), \.side-by-side\)\s*\{[^}]*grid-column: 1 \/ -1;[^}]*max-width: 2200px;/);

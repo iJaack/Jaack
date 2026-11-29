@@ -30,7 +30,7 @@ after(async () => {
 const near = (actual, expected, tolerance = 1) => assert.ok(Math.abs(actual - expected) <= tolerance,
   `expected ${expected} ± ${tolerance}, got ${actual}`);
 const loops = '/the-loops-i-set-up-so-my-agent-system-doesnt-lie-to-me/';
-for (const [width, measure, wide] of [[390,358,390], [1440,560,1100], [1920,640,1400], [2560,640,1800], [3440,640,2200]]) {
+for (const [width, measure, wide] of [[390,358,390], [1440,535.5,1100], [1920,640,1400], [2560,640,1800], [3440,640,2200]]) {
   test(`E2 story measure, rails, ToC and wide figures at ${width}px`, async () => {
     const page = await browser.newPage({ viewport: { width, height: 1000 } });
     try {
@@ -68,7 +68,7 @@ for (const [width, measure, wide] of [[390,358,390], [1440,560,1100], [1920,640,
           assert.equal(await page.locator('.prose > .story-portrait').count(),4,'prose-separated phones stay individual');
           assert.equal(await page.locator('.prose > .story-portrait-row').count(),0);
         }
-        assert.equal(m.size, '20px'); assert.equal(m.leading, '28px'); assert.match(m.family, /Newsreader/);
+        assert.equal(m.size, width <= 599 ? '18px' : '21px'); assert.equal(m.leading, '28px'); assert.match(m.family, /Source Serif 4/);
         assert.deepEqual(m.toc, m.headings); assert.ok(m.headings.length);
         assert.equal(m.overflow, false);
         if (width >= 1100) { assert.equal(m.rail, 'block'); assert.equal(m.sticky,'sticky'); assert.ok(m.left > m.frameLeft + 160); }
@@ -281,7 +281,7 @@ for (const width of [1440,1920,2560,3440]) {
       const initial=await measure();
       near(initial.groupCenter,initial.frameCenter,16);
       assert.ok(initial.railLeft > initial.frameLeft + 80);
-      near(initial.width,width >= 1920 ? 640 : 560);
+      near(initial.width,width >= 1920 ? 640 : 535.5);
       await page.evaluate(()=>{
         let notes=document.querySelector('.story-notes');
         if (!notes) { notes=document.createElement('aside'); notes.className='story-notes'; document.querySelector('.story').append(notes); }

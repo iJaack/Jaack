@@ -44,13 +44,15 @@ for (const width of [390, 1280]) {
             const s = getComputedStyle(node);
             return { tag: node.tagName, text: node.textContent.trim().slice(0,60),
               family: s.fontFamily, weight: s.fontWeight, leading: s.lineHeight,
-              top: s.marginTop, bottom: s.marginBottom };
+              top: s.marginTop, bottom: s.marginBottom,
+              // Pattern 17: h2 inside the reading column are small caps in Source Serif 4, weight 500.
+              reading: node.tagName === 'H2' && !!node.closest('.story .prose, .note-body') };
           }));
         assert.ok(headings.length, route);
         for (const h of headings) {
           const label = `${route} ${width}px ${h.tag} ${h.text}`;
-          if (['H1','H2'].includes(h.tag) && !/Newsreader/.test(h.family)) failures.push(`${label}: family=${h.family}`);
-          if (h.tag === 'H2' && h.weight !== '450') failures.push(`${label}: weight=${h.weight}`);
+          if (['H1','H2'].includes(h.tag) && !(h.reading ? /Source Serif 4/ : /Newsreader/).test(h.family)) failures.push(`${label}: family=${h.family}`);
+          if (h.tag === 'H2' && h.weight !== (h.reading ? '500' : '450')) failures.push(`${label}: weight=${h.weight}`);
           for (const key of ['leading','top','bottom']) {
             const px = parseFloat(h[key]);
             if (!Number.isFinite(px) || Math.abs(px - Math.round(px / 14) * 14) > .5) failures.push(`${label}: ${key}=${h[key]}`);
@@ -240,8 +242,8 @@ for (const width of [390, 1280]) {
           assert.equal(metrics.stage.ratio, width < 776 ? '358 / 770' : '720 / 820');
         }
         if (metrics.note) {
-          assert.ok(metrics.note.title > 18); assert.match(metrics.note.family, /Newsreader/);
-          assert.equal(metrics.note.size, '18px'); assert.equal(metrics.note.leading, '28px');
+          assert.ok(metrics.note.title > 18); assert.match(metrics.note.family, /Source Serif 4/);
+          assert.equal(metrics.note.size, width <= 599 ? '18px' : '21px'); assert.equal(metrics.note.leading, '28px');
           assert.ok(metrics.note.width <= 26 * 18 + .5);
         }
         if (metrics.code) assert.notEqual(metrics.code.bg, metrics.code.ink);
@@ -263,9 +265,12 @@ for (const width of [390, 1280]) {
           size: css.fontSize, leading: css.lineHeight, top: css.marginTop, bottom: css.marginBottom };
       }));
       assert.ok(headings.length);
+      // Pattern 17: headings inside the reading column take the size of the text around them (the embedded
+      // research block sets its own body size, so compare with its paragraphs, not with a fixed number).
+      const textSize = await page.locator('main .post-body p').first().evaluate(node => getComputedStyle(node).fontSize);
       for (const h of headings) {
-        if (h.level === 'H2') { assert.match(h.family, /Newsreader/); assert.equal(h.weight, '450'); }
-        assert.equal(h.size, h.level === 'H2' ? (width < 1100 ? '32px' : '43px') : (width < 1100 ? '20px' : '24px'));
+        if (h.level === 'H2') { assert.match(h.family, /Source Serif 4/); assert.equal(h.weight, '500'); }
+        assert.equal(h.size, textSize);
         for (const key of ['leading', 'top', 'bottom']) {
           const px = parseFloat(h[key]); assert.ok(Math.abs(px - Math.round(px / 14) * 14) <= .5, `${h.level}: ${key}=${h[key]}`);
         }
