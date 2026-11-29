@@ -406,6 +406,7 @@ html .highlight.highlight :is(.m, .mb, .mf, .mh, .mi, .mo, .mx, .il, .no, .kc) {
 /* Editorial skin. Packaged gold stays in the shared files and is not this site's accent. */
 :root {
   --jk-serif: var(--jk-font-read);
+  --jk-serif-read: "Source Serif 4", "Source Serif 4 Fallback Iowan", "Source Serif 4 Fallback Georgia", "Iowan Old Style", Georgia, serif;
   --jk-fs-body: 18px;
   --jk-lh-body: 28px;
   --jk-baseline: 14px;
@@ -498,6 +499,7 @@ html[data-theme="dark"] {
   color: var(--jk-t3);
 }
 .post-body { font-family: var(--jk-serif); font-size: var(--jk-fs-body); line-height: var(--jk-lh-body); font-weight: 400; }
+.story .prose, .post-body.prose, .note-body { font-family: var(--jk-serif-read); }
 /* Paragraph and list rules set their own leading in the legacy stylesheet. */
 .post-body p, .post-body li { line-height: inherit; }
 .post-body > :first-child { margin-top: 14px; }
@@ -535,6 +537,7 @@ html[data-theme="dark"] {
 .story .prose img { display: block; width: 100%; height: auto; }
 .story .prose :is(h2, h3, h4) { scroll-margin-top: var(--jk-top-clearance); }
 .story-rail, .story-notes { display: none; }
+.story-rail, .story-notes, .story-toc, .post-meta, figcaption { font-family: var(--jk-font); }
 .post > .title-image,
 .post > .title-image:is([src$=".svg"], .figure--diagram) {
   width: 100vw;
@@ -901,7 +904,7 @@ p { margin: 0 0 14px; }
 .post > .related > h2 { font-family: var(--jk-serif); font-weight: 450; }
 .note .note-title { font-family: var(--jk-serif); font-weight: 450; font-size: 57px; line-height: 70px; margin: 14px 0; }
 .note .note-body {
-  font-family: var(--jk-serif);
+  font-family: var(--jk-serif-read);
   font-size: var(--jk-fs-body-long);
   line-height: var(--jk-lh-body-long);
   margin-top: 56px;
@@ -914,8 +917,9 @@ p { margin: 0 0 14px; }
 
 /* Pattern 17: section hierarchy uses true small caps, italic and white space. */
 .story .prose h2,
+.post-body.prose h2,
 .note-body h2 {
-  font-family: "Source Serif 4", "Source Serif 4 Fallback Iowan", "Source Serif 4 Fallback Georgia", "Iowan Old Style", Georgia, serif;
+  font-family: var(--jk-serif-read);
   font-size: inherit;
   line-height: 28px;
   font-weight: 500;
@@ -929,8 +933,9 @@ p { margin: 0 0 14px; }
   margin: 56px 0 0;
 }
 .story .prose :is(h3, h4),
+.post-body.prose :is(h3, h4),
 .note-body :is(h3, h4) {
-  font-family: var(--jk-serif);
+  font-family: var(--jk-serif-read);
   font-size: inherit;
   line-height: 28px;
   font-weight: 400;
