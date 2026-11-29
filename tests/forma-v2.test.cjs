@@ -189,7 +189,7 @@ test('headings use the compact scale below 1100px on the 14px grid', () => {
 test('posts use the 21/28 story measure while normal pages retain their prose scale', () => {
   const css = stripComments(read('assets/css/jaack-site.css'));
   assert.match(css, /--jk-measure: 28em;/);
-  assert.match(css, /\.story \.prose\s*\{[^}]*max-width: [^;]+;[^}]*font-size: (?:21px|var\(--jk-fs-body-long\));[^}]*line-height: (?:28px|var\(--jk-lh-body-long\));/);
+  assert.match(css, /\.story \.prose\s*\{[^}]*max-width: (?!none)[^;]+;[^}]*font-size: (?:21px|var\(--jk-fs-body-long\));[^}]*line-height: (?:28px|var\(--jk-lh-body-long\));/);
   assert.match(css, /\.jk-prose\s*\{[^}]*max-width: 26em;[^}]*font-size: var\(--jk-fs-body\);[^}]*line-height: var\(--jk-lh-body\);/);
   assert.equal(read('_site/assets/css/jaack-site.css'), read('assets/css/jaack-site.css'));
 });
