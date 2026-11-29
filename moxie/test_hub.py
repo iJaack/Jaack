@@ -19,7 +19,7 @@ class HubTests(unittest.TestCase):
  def setUpClass(cls):
   cls.routes=json.loads((P/'routes.json').read_text());cls.hub=json.loads((P/'data/hub.json').read_text());cls.versions={f.stem:json.loads(f.read_text()) for f in (P/'data/versions').glob('*.json')}
  def test_every_page_has_equivalent_languages(self):
-  self.assertEqual(len(self.routes),52)
+  self.assertEqual(len(self.routes),54)
   # Localized slugs: the collection lives at /it/collezione/ and /en/collection/.
   slug={'it':{'collection/':'collezione/'},'en':{'collezione/':'collection/'}}
   local=lambda l,rest:slug[l].get(rest,rest)
@@ -86,7 +86,8 @@ class HubTests(unittest.TestCase):
   self.assertEqual({n:q for n,q in new['sideboard'].items() if n!='Torpor Orb'},{n:q for n,q in old['sideboard'].items() if n!='Warg Tactics'})
   self.assertEqual(old['sideboard']['Warg Tactics'],2)
   deck=next(d for d in self.hub['decks'] if d['id']=='mono-green-landfall')
-  self.assertEqual(deck['latest_version'],new['id'])
+  self.assertEqual(deck['latest_version'],'mono-green-2026-11-27')
+  self.assertNotEqual(deck['latest_version'],new['id'])
   event=next(e for e in self.hub['events'] if e['id']=='torpor-orb-update-2026-10-01')
   self.assertEqual((event['version_id'],event['status'],event['version_relation']),(new['id'],'preparation','prepared'))
   self.assertIsNone(event['result'])
@@ -103,7 +104,7 @@ class HubTests(unittest.TestCase):
   event=self.hub['events'][0]
   self.assertEqual((event['id'],event['date'],event['status'],event['venue']),('star-trek-prerelease-2026-11-07','2026-11-07','reported','Golden Store Talenti'))
   self.assertIsNone(event['deck_id']);self.assertIsNone(event['version_id']);self.assertEqual(event['version_relation'],'unknown')
-  self.assertEqual(self.hub['updated'],'2026-11-07')
+  self.assertEqual(self.hub['updated'],'2026-11-29')
   paragraphs=[
    'Al Golden Store Talenti ho chiuso con un pareggio 1-1, due sconfitte per 0-2 e un bye nell’ultimo turno.',
    'Ho costruito un bianco-blu-nero attorno a Regina Borg, Odio Ereditario (Trio di Sen), puntando su artefatti e astronavi. Ripensandoci, nei tre colori avevo poche carte davvero forti, mentre avevo lasciato fuori 4–5 rare verdi. Avrei potuto esplorare verde-bianco o verde-bianco-blu; quattro colori mi sembravano troppo diluiti.',
@@ -131,6 +132,31 @@ class HubTests(unittest.TestCase):
    self.assertNotIn('Vai al mazzo' if lang=='it' else 'View deck',page)
    self.assertEqual((D/lang/'journal/index.html').read_text().count(path),1)
    self.assertIn(path,(D/lang/'index.html').read_text())
+ def test_november_27_list_replaces_october_1(self):
+  new=self.versions['mono-green-2026-11-27'];old=self.versions['mono-green-2026-10-01-torpor']
+  self.assertEqual((new['date'],new['status'],new['counts']['main'],new['counts']['side']),('2026-11-27','current',60,15))
+  self.assertEqual(sum(new['mainboard'].values()),60);self.assertEqual(sum(new['sideboard'].values()),15)
+  self.assertEqual(new['mainboard'],{'Ba Sing Se':3,'Demolition Field':1,'Earthbender Ascension':4,'Escape Tunnel':3,'Esper Origins // Summon: Esper Maduin':2,'Fabled Passage':4,'Forest':14,'Hard-Hitting Question':2,'Icetill Explorer':3,'Llanowar Elves':4,'Mightform Harmonizer':3,'Mossborn Hydra':3,'Pick Your Poison':2,'Sapling Nursery':3,"Sazh's Chocobo":4,'Shared Roots':2,'Torpor Orb':2,'Warg Tactics':1})
+  self.assertEqual(new['sideboard'],{"Archdruid's Charm":2,'Common Goal':1,'Esper Origins // Summon: Esper Maduin':1,'Glorious Decay':2,'Leatherhead, Swamp Stalker':3,'Lumbering Worldwagon':1,'Ouroboroid':1,'Sandman, Shifting Scoundrel':1,'Sapling Nursery':1,'Soul-Guide Lantern':1,'Warg Tactics':1})
+  for name in ["Meltstrider's Resolve",'Elven Passage','Surrak, Elusive Hunter','Webstrike Elite']:
+   self.assertNotIn(name,new['mainboard']);self.assertNotIn(name,new['sideboard'])
+  self.assertNotIn('Lumbering Worldwagon',new['mainboard']);self.assertNotIn('Ouroboroid',new['mainboard'])
+  self.assertEqual((new['sideboard']['Lumbering Worldwagon'],new['sideboard']['Ouroboroid']),(1,1))
+  self.assertEqual(old['status'],'current');self.assertIn('mono-green-2026-10-01-torpor',self.hub['version_ids'])
+  self.assertEqual([e['id'] for e in self.hub['events']],['star-trek-prerelease-2026-11-07','league-talenti-2026-10-16','torpor-orb-update-2026-10-01','reality-fracture-prerelease-2026-09-25','galactus-2026-09-11','galactus-preparation-2026-09-10','fnm-2026-03-13'])
+  self.assertIn('1° ottobre',new['note']['it']);self.assertIn('October 1, 2026',new['note']['en'])
+  deck=next(d for d in self.hub['decks'] if d['id']=='mono-green-landfall')
+  self.assertEqual(deck['latest_version'],new['id'])
+  for lang,when in [('it','27 nov 2026'),('en','Nov 27, 2026')]:
+   page=(D/lang/'decks/mono-green-landfall/index.html').read_text()
+   version=(D/lang/'decks/mono-green-landfall/versions/mono-green-2026-11-27/index.html').read_text()
+   self.assertIn(when,page);self.assertIn('/versions/mono-green-2026-11-27/',page);self.assertIn('/versions/mono-green-2026-10-01-torpor/',page)
+   self.assertIn('60 + 15',version);self.assertIn('1° ottobre 2026' if lang=='it' else 'Replaces the October 1, 2026 list',version)
+   boards=[json.loads(b) for b in re.findall(r'<script type="application/json" class="card-data">(.*?)</script>',version)]
+   self.assertEqual([sum(c['quantity'] for c in b) for b in boards],[60,15])
+   names={c['name'] for b in boards for c in b}
+   for card in ['Hard-Hitting Question','Pick Your Poison','Glorious Decay',"Archdruid's Charm",'Sandman, Shifting Scoundrel','Warg Tactics','Torpor Orb','Lumbering Worldwagon','Ouroboroid']:self.assertIn(card,names)
+   for card in ["Meltstrider's Resolve",'Elven Passage','Surrak, Elusive Hunter','Webstrike Elite']:self.assertNotIn(card,names)
  def test_league_report_2026_10_16(self):
   event=next(e for e in self.hub['events'] if e['id']=='league-talenti-2026-10-16');self.assertEqual((event['id'],event['date'],event['status']),('league-talenti-2026-10-16','2026-10-16','reported'))
   self.assertEqual((event['version_id'],event['version_relation']),('mono-green-2026-10-01-torpor','played'))

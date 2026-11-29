@@ -122,14 +122,16 @@ def render_guide(l):
  v=VERS['mono-green-2026-09-10-warg']
  intro=f'<header class="intro"><p class="breadcrumb">{a(route(l,"guides"),t("guides",l))} / Mono Green Landfall</p><h1>{t("guide_title",l)}</h1><p>{t("guide_sub",l)}</p><p class="small">{a(route(l,versionpath(v)),t("snapshot_guide",l))}</p><div class="actions">{a("#hands",t("hands_nav",l),"button primary")}{a("/"+PDF[l],t("pdf",l)+" · 24", "button")}</div></header>'
  if currentguidepath()!=guidepath():
-  message={'it':'Questa guida e i PDF descrivono la lista del 10 settembre. La side attuale contiene 2 Torpor Orb al posto di 2 Warg Tactics: usa il nuovo piano del 1 ottobre.','en':'This guide and its PDFs describe the September 10 list. The current sideboard has 2 Torpor Orb instead of 2 Warg Tactics: use the new October 1 plan.'}
-  intro+='<aside class="note"><p>'+message[l]+'</p>'+a(route(l,currentguidepath()),'Torpor Orb · 1 ottobre 2026' if l=='it' else 'Torpor Orb · October 1, 2026','button primary')+'</aside>'
+  current=VERS[DECKS['mono-green-landfall']['latest_version']]
+  message={'it':'Questa guida e i PDF descrivono la lista del 10 settembre. Il piano del 1° ottobre, con due Torpor Orb in side, resta conservato. La lista attuale è quella del 27 novembre 2026 e sostituisce quella del 1° ottobre.','en':'This guide and its PDFs describe the September 10 list. The October 1 plan, with two Torpor Orbs in the sideboard, stays preserved. The current list is dated November 27, 2026 and replaces the October 1 list.'}
+  intro+='<aside class="note"><p>'+message[l]+'</p>'+a(route(l,currentguidepath()),'Torpor Orb · 1 ottobre 2026' if l=='it' else 'Torpor Orb · October 1, 2026','button')+a(route(l,versionpath(current)),t('latest',l),'button primary')+'</aside>'
  return shell(l,guidepath(),'Mono Green Landfall - '+t('guides',l),intro+handsection+''.join(blocksout),nav,'guides',deck_id='mono-green-landfall')
 
 def render_current_guide(l):
- d=DECKS['mono-green-landfall'];v=VERS[d['latest_version']]
+ d=DECKS['mono-green-landfall'];v=VERS['mono-green-2026-10-01-torpor'];current=VERS[d['latest_version']]
  title={'it':'Mono Green Landfall: il piano con Torpor Orb','en':'Mono Green Landfall: the Torpor Orb plan'}
- intro=f'<header class="intro"><p class="breadcrumb">{a(route(l,"guides"),t("guides",l))} / Mono Green Landfall</p><h1 class="version-title">{title[l]}</h1><p>{dates(v["date"],l)} · 60 + 15</p><aside class="note">{esc(tx(v["note"],l))}</aside><div class="actions">{a(route(l,versionpath(v)),t("latest",l),"button primary")}{a("/versions/"+v["id"]+".txt",t("download_list",l),"button")}</div></header>'
+ replaced={'it':'Questa pagina conserva il piano del 1° ottobre 2026. La lista del 27 novembre 2026 la sostituisce.','en':'This page preserves the October 1, 2026 plan. The November 27, 2026 list replaces it.'}
+ intro=f'<header class="intro"><p class="breadcrumb">{a(route(l,"guides"),t("guides",l))} / Mono Green Landfall</p><h1 class="version-title">{title[l]}</h1><p>{dates(v["date"],l)} · 60 + 15</p><aside class="note">{esc(tx(v["note"],l))}</aside><aside class="note"><p>{replaced[l]}</p>{a(route(l,versionpath(current)),t("latest",l),"button primary")}</aside><div class="actions">{a(route(l,versionpath(v)),esc(tx(v["label"],l)),"button")}{a("/versions/"+v["id"]+".txt",t("download_list",l),"button")}</div></header>'
  nav=[];sections=[]
  for section in d['guide_sections']:
   key=section['id'];label=tx(section['title'],l);nav.append((key,label))
@@ -206,7 +208,7 @@ def render_modern_plan(l):
 for l in ['it','en']:
  active=DECKS['mono-green-landfall'];cv=VERS[active['latest_version']]
  intro=f'<header class="intro home-intro"><h1>{t("home_title",l)}</h1><p>{t("home_intro",l)}</p></header>'
- feature=f'<section class="chapter"><div class="row-meta">{badge("active",l)}<span>Standard · 60 + 15</span></div><h2>Mono Green Landfall</h2><p>{esc(tx(active["summary"],l))}</p><div class="actions">{a(route(l,currentguidepath()),t("read_guide",l),"button primary")}{a(route(l,deckpath(active)),t("history",l),"button")}</div></section>'
+ feature=f'<section class="chapter"><div class="row-meta">{badge("active",l)}<span>Standard · 60 + 15</span></div><h2>Mono Green Landfall</h2><p>{esc(tx(active["summary"],l))}</p><div class="actions">{a(route(l,deckpath(active)),t("latest",l),"button primary")}{a(route(l,currentguidepath()),t("read_guide",l),"button")}</div></section>'
  upcoming_events=[e for e in H['events'] if e['status']=='planned' and e['date']>=H['updated']]
  upcoming=f'<section class="chapter"><h2>{t("upcoming",l)}</h2>{eventrow(upcoming_events[0],l)}</section>' if upcoming_events else ''
  latest=f'<section class="chapter"><h2>{t("recent",l)}</h2>'+''.join(eventrow(e,l) for e in H['events'][:3] if e['status']!='planned')+a(route(l,'journal'),t('journal',l)+' →')+'</section>'
@@ -217,7 +219,8 @@ for l in ['it','en']:
  body=f'<header class="intro"><h1>{t("decks",l)}.</h1><p>{t("archive_intro",l)}</p></header><label class="filter-label" for="deck-filter">{t("filter_decks",l)}</label><select id="deck-filter" data-filter="decks">'+''.join(f'<option value="{k}">{t(k,l)}</option>' for k in ['all','active','archived','incomplete'])+'</select><div class="deck-archive">'+''.join(deckrow(d,l) for d in H['decks'])+'</div>'
  shell(l,'decks',t('decks',l),body,section='decks')
  shell(l,'journal',t('journal',l),f'<header class="intro"><h1>{t("journal",l)}.</h1><p>{t("journal_intro",l)}</p></header>'+''.join(eventrow(e,l) for e in H['events'])+f'<p class="small">{t("no_stats",l)}</p>',section='journal')
- current=f'<article class="archive-row"><div class="row-meta"><span>{dates(cv["date"],l)}</span><span>60 + 15</span></div><h2>{a(route(l,currentguidepath()),"Mono Green Landfall · Torpor Orb")}</h2><p>{esc(tx(active["summary"],l))}</p>{a(route(l,currentguidepath()),t("read_guide",l),"button primary")}</article>' if currentguidepath()!=guidepath() else ''
+ torpor=VERS['mono-green-2026-10-01-torpor'];superseded={'it':'La lista del 27 novembre 2026 sostituisce questo piano.','en':'The November 27, 2026 list replaces this plan.'}
+ current=f'<article class="archive-row"><div class="row-meta"><span>{dates(torpor["date"],l)}</span><span>60 + 15</span></div><h2>{a(route(l,currentguidepath()),"Mono Green Landfall · Torpor Orb")}</h2><p>{esc(tx(torpor["note"],l))} {superseded[l]}</p><div class="actions">{a(route(l,currentguidepath()),t("read_guide",l),"button")}{a(route(l,versionpath(cv)),t("latest",l),"button primary")}</div></article>' if currentguidepath()!=guidepath() else ''
  shell(l,'guides',t('guides',l),f'<header class="intro"><h1>{t("guides",l)}.</h1><p>{t("guide_intro",l)}</p></header>'+current+f'<article class="archive-row"><div class="row-meta"><span>10 / 09 / 2026</span><span>60 + 15</span></div><h2>{a(route(l,guidepath()),"Mono Green Landfall · 10 / 09 / 2026")}</h2><p>{t("guide_sub",l)}</p><div class="actions">{a(route(l,guidepath()),t("read_guide",l),"button")}{a("/"+PDF[l],t("pdf",l),"button")}</div></article>',section='guides')
  for d in H['decks']:
   v=VERS[d['latest_version']];body=f'<p class="breadcrumb">{a(route(l,"decks"),t("decks",l))}</p><header class="intro"><div class="row-meta">{badge(d["status"],l)}<span>{esc(tx(d["format"],l))}</span></div><h1>{esc(d["name"])}</h1><p>{esc(tx(d["story"],l))}</p><div class="actions">{a(route(l,versionpath(v)),t("latest" if d["status"]=="active" else "latest_saved",l),"button primary")}'
@@ -232,7 +235,7 @@ for l in ['it','en']:
   d=DECKS[v['deck_id']];path=versionpath(v);note=esc(tx(v['note'],l));body=f'<p class="breadcrumb">{a(route(l,deckpath(d)),esc(d["name"]))}</p><header class="intro"><div class="row-meta"><time>{dates(v["date"],l)}</time>{badge(v["status"],l)}</div><h1 class="version-title">{esc(tx(v["label"],l))}</h1><p>{v["counts"]["main"]} + {v["counts"]["side"]} {t("counts_unit",l)}</p><aside class="note">{note}</aside>{a("/versions/"+v["id"]+".txt",t("download_list",l),"button")}</header>'
   if v.get('declared_counts') and v['declared_counts']!=v['counts']:body+=f'<aside class="note"><strong>{t("recorded_count",l)}:</strong> {v["counts"]["main"]}+{v["counts"]["side"]}<br/><strong>{t("source_count",l)}:</strong> {v["declared_counts"]["main"]}+{v["declared_counts"]["side"]}</aside>'
   body+=f'<section class="chapter"><h2>{t("compare",l)}</h2>{changes(v,l)}</section><section class="chapter" id="main"><h2>{t("main",l)} · {v["counts"]["main"]}</h2>{board_html(v["mainboard"],l,t('main',l))}</section><section class="chapter" id="side"><h2>{t("side",l)} · {v["counts"]["side"]}</h2>{board_html(v["sideboard"],l,t('side',l))}</section>'
-  if d.get('guide') and v['id']==d['latest_version']:body+=a(route(l,currentguidepath()),t('read_guide',l),'button')
+  if d.get('guide') and v['id']=='mono-green-2026-10-01-torpor':body+=a(route(l,currentguidepath()),t('read_guide',l),'button')
   shell(l,path,tx(v['label'],l),body,section='decks',deck_id=d['id'])
  for e in H['events']:
   d=DECKS[e['deck_id']] if e.get('deck_id') else None

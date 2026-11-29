@@ -11,13 +11,13 @@
         "it": "Standard",
         "en": "Standard"
       },
-      "latest_version": "mono-green-2026-10-01-torpor",
+      "latest_version": "mono-green-2026-11-27",
       "aliases": [
         "The Last Stand"
       ],
       "summary": {
-        "it": "Gioco Standard Mono Green Landfall online su Endstep. La side include due Torpor Orb al posto di Warg Tactics; il piano resta da 60 + 15.",
-        "en": "I play Standard Mono Green Landfall online on Endstep. The sideboard includes two Torpor Orbs instead of Warg Tactics; the plan stays at 60 + 15."
+        "it": "Gioco Standard Mono Green Landfall online su Endstep. La lista del 27 novembre 2026 sostituisce quella del 1° ottobre; il piano resta da 60 + 15.",
+        "en": "I play Standard Mono Green Landfall online on Endstep. The November 27, 2026 list replaces the October 1 list; the plan stays at 60 + 15."
       },
       "story": {
         "it": "L’archivio locale collega Bending Aggro e The Last Stand all’attuale Mono Green. Qui le liste datate restano separate, così una modifica futura non riscrive il passato. Oggi gioco Standard online su Endstep e Modern il mercoledì al Golden Store Talenti, a Roma, costruendo Broodscale Bloodchief.",
@@ -390,8 +390,9 @@
       "version_relation": "unknown"
     }
   ],
-  "updated": "2026-11-07",
+  "updated": "2026-11-29",
   "version_ids": [
+    "mono-green-2026-11-27",
     "mono-green-2026-10-01-torpor",
     "mono-green-2026-09-10-warg",
     "mono-green-2026-09-10-proposal",
