@@ -10,6 +10,8 @@
 //         the vendored jaack-design copy stays byte-identical to its MANIFEST.
 //   US-7  As a reader of /notes/ entries, I get the same measures and the same h2/h3 as in articles.
 //   US-8  As the site owner, the reading column has at most three computed font sizes (57/21/13, 43/18/13 below 600px).
+//   US-10 As a reader on a laptop, wide story figures never run past the right edge of the viewport (1000-1300px, 1440, 1920, 2560),
+//         with overlay or classic scrollbars, in Carta and Ombra.
 //   US-9  Guards (green now, must stay green): code 14/22, related h2 24/28, headings stay headings with working
 //         ToC anchors, ink colour on h2/h3 in both themes, no horizontal overflow.
 //
@@ -569,3 +571,57 @@ test('US-9 no horizontal overflow at 390, 466, 669 and 1440px', async () => {
   }
   assert.deepEqual(failures, []);
 });
+
+// ---------------------------------------------------------------- US-10 wide figures stay inside the viewport
+// Regression for Designer's P1: between 1100 and 1138px the full-width story media ran past the right edge.
+// One page per (scrollbar mode, theme); the viewport is resized in place so every width from 1090 to 1150px is hit.
+const SWEEP_WIDTHS = [];
+for (let w = 1000; w < 1090; w += 10) SWEEP_WIDTHS.push(w);
+for (let w = 1090; w <= 1150; w += 1) SWEEP_WIDTHS.push(w);
+for (let w = 1160; w <= 1300; w += 10) SWEEP_WIDTHS.push(w);
+SWEEP_WIDTHS.push(1440, 1920, 2560);
+
+for (const route of [ARTICLE, '/the-loops-i-set-up-so-my-agent-system-doesnt-lie-to-me/']) {
+  for (const mode of ['overlay', 'classic']) {
+    test(`US-10 wide story media stay inside the viewport from 1000 to 2560px, ${mode} scrollbars, Carta and Ombra (${route})`, async () => {
+      const failures = [];
+      // Playwright hides scrollbars by default; classic mode keeps the real 15px bar.
+      const engine = mode === 'classic' ? await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] }) : browser;
+      try {
+        for (const theme of ['light', 'dark']) {
+          const page = await engine.newPage({ viewport: { width: 1100, height: 900 } });
+          try {
+            const response = await page.goto(`${base}${route}?theme=${theme}`);
+            assert.equal(response.status(), 200, route);
+            await page.evaluate(() => document.fonts.ready);
+            if (mode === 'classic') await page.addStyleTag({ content: 'html{overflow-y:scroll!important}' });
+            let wideSeen = 0;
+            for (const width of SWEEP_WIDTHS) {
+              await page.setViewportSize({ width, height: 900 });
+              const m = await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => {
+                const doc = document.documentElement;
+                const media = [...document.querySelectorAll('.story .prose > :is(img, figure, table, p:has(img, video, iframe), .side-by-side), .story .prose img')];
+                const boxes = [...media, ...document.querySelectorAll('.story-rail, .story-notes, .story .prose > *')]
+                  .map(el => el.getBoundingClientRect()).filter(r => r.width > 0);
+                resolve({ client: doc.clientWidth, scroll: doc.scrollWidth,
+                  right: Math.max(...boxes.map(r => r.right)), left: Math.min(...boxes.map(r => r.left)),
+                  wide: media.filter(el => el.getBoundingClientRect().width > 700).length });
+              }))));
+              wideSeen += m.wide;
+              if (m.right > m.client + 0.5) failures.push({ kind: 'right', theme, width, detail: `ends at ${m.right.toFixed(1)}px, ${(m.right - m.client).toFixed(1)}px past the ${m.client}px viewport edge` });
+              if (m.left < -0.5) failures.push({ kind: 'left', theme, width, detail: `starts ${m.left.toFixed(1)}px left of the viewport` });
+              if (m.scroll > m.client) failures.push({ kind: 'hscroll', theme, width, detail: `page scrolls horizontally (scrollWidth ${m.scroll} > ${m.client})` });
+            }
+            if (route === ARTICLE) assert.ok(wideSeen > 0, `${route}: no wide media were exercised, the sweep would be vacuous`);
+          } finally { await page.close(); }
+        }
+      } finally { if (engine !== browser) await engine.close(); }
+      // One line per (theme, kind) with the failing width range, so the report stays short.
+      const summary = [...new Set(failures.map(f => `${f.theme}/${f.kind}`))].map(key => {
+        const hits = failures.filter(f => `${f.theme}/${f.kind}` === key);
+        return `${mode} ${key}: ${hits.length} widths, ${hits[0].width}-${hits[hits.length - 1].width}px, first: ${hits[0].detail}`;
+      });
+      assert.deepEqual(summary, []);
+    });
+  }
+}
