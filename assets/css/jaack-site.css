@@ -564,10 +564,13 @@ html[data-theme="dark"] {
   .post > .title-image:has(+ .post-cover-screens) { display: none; }
 }
 @media (min-width: 1100px) {
+  .post { container-type: inline-size; }
   .story {
+    --story-max: calc(1040px + 2 * var(--story-gap));
+    --story-cols-max: calc(480px + 25.5 * var(--jk-fs-body-long) + 2 * var(--story-gap));
     display: grid;
     grid-template-columns: minmax(160px, 200px) calc(25.5 * var(--jk-fs-body-long)) minmax(200px, 280px);
-    width: min(100%, calc(1040px + 2 * var(--story-gap)));
+    width: min(100%, var(--story-max));
     margin-inline: auto;
     column-gap: var(--story-gap);
     align-items: start;
@@ -582,11 +585,13 @@ html[data-theme="dark"] {
   }
   .story .prose > * { grid-column: 1; }
   .story .prose > :is(img, figure, table, p:has(img, video, iframe), .side-by-side) {
+    /* Cap the right edge inside the viewport, including with classic scrollbars. */
+    --story-wide-room: calc((100cqw + min(100cqw, var(--story-max))) / 2 - min(100cqw, var(--story-max), var(--story-cols-max)) + var(--jk-page-x));
+    --story-wide: min(2200px, calc(62.5vw + 200px), calc(100% + 2 * var(--story-wide-room) - 2px));
     grid-column: 1 / -1;
-    width: 100%;
     max-width: 2200px;
-    width: min(2200px, calc(62.5vw + 200px));
-    margin-inline: calc((100% - min(2200px, calc(62.5vw + 200px))) / 2);
+    width: var(--story-wide);
+    margin-inline: calc((100% - var(--story-wide)) / 2);
   }
   .story-rail {
     display: block;
@@ -619,7 +624,7 @@ html[data-theme="dark"] {
   .story .prose [data-story-caption="opening"] { display: none; }
 }
 @media (min-width: 1920px) {
-  .story { grid-template-columns: minmax(200px, 240px) 640px minmax(280px, 320px); width: min(100%, calc(1200px + 2 * var(--story-gap))); }
+  .story { --story-max: calc(1200px + 2 * var(--story-gap)); --story-cols-max: calc(1200px + 2 * var(--story-gap)); grid-template-columns: minmax(200px, 240px) 640px minmax(280px, 320px); width: min(100%, var(--story-max)); }
 }
 @media (max-width: 759.98px) {
   .story .prose { max-width: none; }
