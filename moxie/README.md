@@ -16,24 +16,37 @@ Public host: https://moxie.jaack.me. Existing Vercel project: moxie-guide.
 - collection-copy.json: paired IT + EN copy for the collection page (its hash is in translation-state.json).
 - data/collection.json: sanitized public collection snapshot, written by build_collection.py.
 - moxie-collection.js and moxie-collection.css: the interactive collection page.
-- data/broodscale-plan.json: the public 13-month Modern purchase plan, copied
-  verbatim from the supplied plan.json (26 October 2026); no private inventory.
-- data/broodscale-progress.json: explicit actual progress, starting at month 1
-  (November 2026), zero completed months, purchases and actual spend. The build
+- data/eldrazi-tron-plan.json: the current public Modern plan, Eldrazi Tron
+  with a green splash, approved 30 November 2026 after the Broodscale and
+  Rumble ban. Prices are the Scryfall EUR snapshot from that day. No private
+  inventory, file paths or purchase receipts.
+- data/eldrazi-tron-progress.json: explicit actual progress, starting at month 1
+  (December 2026), zero completed months, purchases and actual spend. The build
   never advances this from the clock or from planned spending.
-- broodscale-copy.json: paired IT + EN narrative for the plan, reviewed via
-  translation-state.json. Italian month notes come from the supplied plan.
+- eldrazi-tron-copy.json: paired IT + EN narrative for that plan, reviewed via
+  translation-state.json.
+- data/broodscale-plan.json: the archived 13-month Broodscale Bloodchief plan,
+  copied verbatim from the supplied plan.json (26 October 2026).
+- data/broodscale-progress.json: that plan's actual progress, still zero
+  completed months. It is not advanced from the clock.
+- broodscale-copy.json: paired IT + EN narrative for the archived plan, reviewed
+  via translation-state.json. Italian month notes come from the supplied plan.
 
 ## Modern purchase plan
 
-`/it/modern/broodscale/` and `/en/modern/broodscale/` show the monthly budget,
-carryover, planned purchases and all 13 playable 60 + 15 lists. Native details
-keep later months compact; every list is available without JavaScript. The
-shared List / Gallery / Deck controls load Scryfall images only on request.
-The plan uses the supplied Scryfall EUR snapshot of 26 October 2026; later
-months are estimates, excluding shipping, condition and language. Actual
-progress is separate from these estimates. Only the public plan and public
-card references are used; the build needs neither private inventory nor network.
+`/it/modern/eldrazi-tron/` and `/en/modern/eldrazi-tron/` are the current Modern
+plan: direction after the 30 November 2026 ban, the provisional 60 + 15 with
+owned and missing counts, the month-by-month purchase order and dated sources.
+Month 1 (December 2026) has an exact ledger. Later months are an order of
+purchase to recheck in one or two weeks, not a cent-level forecast. Actual
+progress is separate from these estimates and starts at zero completed months.
+`/it/modern/broodscale/` and `/en/modern/broodscale/` keep the 26 October plan
+as an archived page, with a banner to the current one. That page still shows
+its monthly budget, carryover, planned purchases and all 13 playable 60 + 15
+lists. Native details keep later months compact; every list is available
+without JavaScript. The shared List / Gallery / Deck controls load Scryfall
+images only on request. Only the public plans and public card references are
+used; the build needs neither private inventory nor network.
 
 Current play: Standard Mono Green Landfall online on Endstep; Modern on
 Wednesdays at Golden Store Talenti, Rome. Dated journal entries remain historical.
@@ -48,7 +61,8 @@ Build, test and preview from the repository root:
     node --test tests/moxie-leak.test.cjs
     python3 -m http.server 8000 --directory moxie/dist
 
-Open http://localhost:8000/it/modern/broodscale/ (or `/en/modern/broodscale/`).
+Open http://localhost:8000/it/modern/eldrazi-tron/ (or `/en/modern/eldrazi-tron/`).
+The archived Broodscale plan remains at `/it/modern/broodscale/`.
 
 ## Content rules
 Always ship IT | EN together on every page, entry and guide. Card names, counts,

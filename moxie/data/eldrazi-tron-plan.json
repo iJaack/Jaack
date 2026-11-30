@@ -1,0 +1,752 @@
+{
+  "id": "eldrazi-tron",
+  "approvedOn": "2026-11-30",
+  "status": "current",
+  "supersedes": "broodscale",
+  "budgetPerMonth": 40,
+  "currency": "EUR",
+  "totalMonthsEstimate": 11,
+  "missingEstimateEur": 406.41,
+  "mainMissingEur": 342.87,
+  "sideMissingEur": 63.54,
+  "uginPlaysetEur": 136.36,
+  "trinisphereCopiesEur": 64.2,
+  "priceAsOf": "2026-11-30",
+  "sourceList": {
+    "player": "leandru",
+    "event": "MTGO Modern Challenge 32",
+    "eventId": "12859888",
+    "date": "2026-11-30",
+    "start": "02:00",
+    "mtggoldfishPlace": 8,
+    "mtgoPlace": 7,
+    "url": "https://www.mtgo.com/decklist/modern-challenge-32-2026-11-3012859888",
+    "tournamentUrl": "https://www.mtggoldfish.com/tournament/68504"
+  },
+  "boards": {
+    "mainboard": [
+      {
+        "qty": 4,
+        "card": "Sowing Mycospawn",
+        "owned": 4,
+        "missing": 0,
+        "unitEur": 0.0,
+        "estimateEur": 0.0,
+        "printing": "MH3",
+        "url": "https://scryfall.com/card/mh3/170/sowing-mycospawn",
+        "note": "owned-nov-12"
+      },
+      {
+        "qty": 4,
+        "card": "Expedition Map",
+        "owned": 0,
+        "missing": 4,
+        "unitEur": 1.28,
+        "estimateEur": 5.12,
+        "printing": "2XM",
+        "url": "https://scryfall.com/card/2xm/255/expedition-map"
+      },
+      {
+        "qty": 4,
+        "card": "Karn, the Great Creator",
+        "owned": 0,
+        "missing": 4,
+        "unitEur": 3.21,
+        "estimateEur": 12.84,
+        "printing": "MB2",
+        "url": "https://scryfall.com/card/mb2/3/karn-the-great-creator",
+        "alt": {
+          "printing": "RVR",
+          "unitEur": 4.04,
+          "totalEur": 16.16
+        }
+      },
+      {
+        "qty": 4,
+        "card": "Kozilek's Command",
+        "owned": 0,
+        "missing": 4,
+        "unitEur": 6.69,
+        "estimateEur": 26.76,
+        "printing": "PMH3",
+        "url": "https://scryfall.com/card/pmh3/11p/kozileks-command",
+        "note": "watch"
+      },
+      {
+        "qty": 4,
+        "card": "Talisman of Resilience",
+        "owned": 1,
+        "missing": 3,
+        "unitEur": 0.32,
+        "estimateEur": 0.96,
+        "printing": "M3C",
+        "url": "https://scryfall.com/card/m3c/314/talisman-of-resilience",
+        "note": "foil"
+      },
+      {
+        "qty": 4,
+        "card": "Ugin's Labyrinth",
+        "owned": 0,
+        "missing": 4,
+        "unitEur": 12.23,
+        "estimateEur": 48.92,
+        "printing": "PMH3",
+        "url": "https://scryfall.com/card/pmh3/233p/ugins-labyrinth",
+        "alt": {
+          "printing": "MH3",
+          "unitEur": 13.14,
+          "totalEur": 52.56
+        }
+      },
+      {
+        "qty": 4,
+        "card": "Ugin, Eye of the Storms",
+        "owned": 0,
+        "missing": 4,
+        "unitEur": 34.09,
+        "estimateEur": 136.36,
+        "printing": "PTDM",
+        "url": "https://scryfall.com/card/ptdm/1p/ugin-eye-of-the-storms",
+        "note": "cost-pole",
+        "alt": {
+          "printing": "TDM",
+          "unitEur": 41.66,
+          "totalEur": 166.64
+        }
+      },
+      {
+        "qty": 4,
+        "card": "Urza's Mine",
+        "owned": 0,
+        "missing": 4,
+        "unitEur": 0.54,
+        "estimateEur": 2.16,
+        "printing": "8ED",
+        "url": "https://scryfall.com/card/8ed/328/urzas-mine"
+      },
+      {
+        "qty": 4,
+        "card": "Urza's Power Plant",
+        "owned": 0,
+        "missing": 4,
+        "unitEur": 0.31,
+        "estimateEur": 1.24,
+        "printing": "8ED",
+        "url": "https://scryfall.com/card/8ed/329/urzas-power-plant"
+      },
+      {
+        "qty": 4,
+        "card": "Urza's Tower",
+        "owned": 0,
+        "missing": 4,
+        "unitEur": 0.63,
+        "estimateEur": 2.52,
+        "printing": "8ED",
+        "url": "https://scryfall.com/card/8ed/330/urzas-tower"
+      },
+      {
+        "qty": 3,
+        "card": "Devourer of Destiny",
+        "owned": 0,
+        "missing": 3,
+        "unitEur": 1.22,
+        "estimateEur": 3.66,
+        "printing": "MH3",
+        "url": "https://scryfall.com/card/mh3/2/devourer-of-destiny"
+      },
+      {
+        "qty": 3,
+        "card": "Eldrazi Temple",
+        "owned": 0,
+        "missing": 3,
+        "unitEur": 3.05,
+        "estimateEur": 9.15,
+        "printing": "MM2",
+        "url": "https://scryfall.com/card/mm2/240/eldrazi-temple"
+      },
+      {
+        "qty": 3,
+        "card": "Giant's Boulder",
+        "owned": 0,
+        "missing": 3,
+        "unitEur": 0.39,
+        "estimateEur": 1.17,
+        "printing": "HOB",
+        "url": "https://scryfall.com/card/hob/173/giants-boulder"
+      },
+      {
+        "qty": 3,
+        "card": "Thought-Knot Seer",
+        "owned": 0,
+        "missing": 3,
+        "unitEur": 4.06,
+        "estimateEur": 12.18,
+        "printing": "OGW",
+        "url": "https://scryfall.com/card/ogw/9/thought-knot-seer"
+      },
+      {
+        "qty": 2,
+        "card": "Dismember",
+        "owned": 0,
+        "missing": 2,
+        "unitEur": 2.55,
+        "estimateEur": 5.1,
+        "printing": "MD1",
+        "url": "https://scryfall.com/card/md1/25/dismember"
+      },
+      {
+        "qty": 2,
+        "card": "Trinisphere",
+        "owned": 0,
+        "missing": 2,
+        "unitEur": 21.4,
+        "estimateEur": 42.8,
+        "printing": "DST",
+        "url": "https://scryfall.com/card/dst/154/trinisphere",
+        "note": "plus-side"
+      },
+      {
+        "qty": 1,
+        "card": "Abstergo Entertainment",
+        "owned": 0,
+        "missing": 1,
+        "unitEur": 3.59,
+        "estimateEur": 3.59,
+        "printing": "ACR",
+        "url": "https://scryfall.com/card/acr/79/abstergo-entertainment"
+      },
+      {
+        "qty": 1,
+        "card": "Chalice of the Void",
+        "owned": 0,
+        "missing": 1,
+        "unitEur": 11.81,
+        "estimateEur": 11.81,
+        "printing": "MRD",
+        "url": "https://scryfall.com/card/mrd/150/chalice-of-the-void",
+        "note": "plus-side"
+      },
+      {
+        "qty": 1,
+        "card": "Forest",
+        "owned": null,
+        "missing": 0,
+        "unitEur": 0.0,
+        "estimateEur": 0.0,
+        "url": "https://scryfall.com/search?q=%21%22Forest%22+type%3Abasic&unique=cards",
+        "note": "basics"
+      },
+      {
+        "qty": 1,
+        "card": "Ulamog, the Ceaseless Hunger",
+        "owned": 0,
+        "missing": 1,
+        "unitEur": 16.53,
+        "estimateEur": 16.53,
+        "printing": "PLST",
+        "url": "https://scryfall.com/card/plst/BFZ-15/ulamog-the-ceaseless-hunger"
+      }
+    ],
+    "sideboard": [
+      {
+        "qty": 2,
+        "card": "Disruptor Flute",
+        "owned": 0,
+        "missing": 2,
+        "unitEur": 2.23,
+        "estimateEur": 4.46,
+        "printing": "MH3",
+        "url": "https://scryfall.com/card/mh3/209/disruptor-flute"
+      },
+      {
+        "qty": 1,
+        "card": "Chalice of the Void",
+        "owned": 0,
+        "missing": 1,
+        "unitEur": 11.81,
+        "estimateEur": 11.81,
+        "printing": "MRD",
+        "url": "https://scryfall.com/card/mrd/150/chalice-of-the-void",
+        "note": "second-copy"
+      },
+      {
+        "qty": 1,
+        "card": "Cityscape Leveler",
+        "owned": 0,
+        "missing": 1,
+        "unitEur": 7.75,
+        "estimateEur": 7.75,
+        "printing": "TLE",
+        "url": "https://scryfall.com/card/tle/53/cityscape-leveler"
+      },
+      {
+        "qty": 1,
+        "card": "Ensnaring Bridge",
+        "owned": 0,
+        "missing": 1,
+        "unitEur": 5.97,
+        "estimateEur": 5.97,
+        "printing": "MB2",
+        "url": "https://scryfall.com/card/mb2/219/ensnaring-bridge"
+      },
+      {
+        "qty": 1,
+        "card": "Extinguisher Battleship",
+        "owned": 0,
+        "missing": 1,
+        "unitEur": 0.4,
+        "estimateEur": 0.4,
+        "printing": "PEOE",
+        "url": "https://scryfall.com/card/peoe/242p/extinguisher-battleship"
+      },
+      {
+        "qty": 1,
+        "card": "Grafdigger's Cage",
+        "owned": 0,
+        "missing": 1,
+        "unitEur": 1.85,
+        "estimateEur": 1.85,
+        "printing": "MB2",
+        "url": "https://scryfall.com/card/mb2/222/grafdiggers-cage"
+      },
+      {
+        "qty": 1,
+        "card": "Liquimetal Coating",
+        "owned": 0,
+        "missing": 1,
+        "unitEur": 0.18,
+        "estimateEur": 0.18,
+        "printing": "BRR",
+        "url": "https://scryfall.com/card/brr/28/liquimetal-coating"
+      },
+      {
+        "qty": 1,
+        "card": "The Filigree Sylex",
+        "owned": 0,
+        "missing": 1,
+        "unitEur": 0.12,
+        "estimateEur": 0.12,
+        "printing": "ONE",
+        "url": "https://scryfall.com/card/one/227/the-filigree-sylex"
+      },
+      {
+        "qty": 1,
+        "card": "The Stone Brain",
+        "owned": 0,
+        "missing": 1,
+        "unitEur": 0.67,
+        "estimateEur": 0.67,
+        "printing": "BRO",
+        "url": "https://scryfall.com/card/bro/247/the-stone-brain"
+      },
+      {
+        "qty": 1,
+        "card": "Tormod's Crypt",
+        "owned": 0,
+        "missing": 1,
+        "unitEur": 0.5,
+        "estimateEur": 0.5,
+        "printing": "M13",
+        "url": "https://scryfall.com/card/m13/219/tormods-crypt"
+      },
+      {
+        "qty": 1,
+        "card": "Torpor Orb",
+        "owned": 2,
+        "missing": 0,
+        "unitEur": 0.0,
+        "estimateEur": 0.0,
+        "printing": "MB2",
+        "url": "https://scryfall.com/card/mb2/236/torpor-orb",
+        "note": "owned-torpor"
+      },
+      {
+        "qty": 1,
+        "card": "Trinisphere",
+        "owned": 0,
+        "missing": 1,
+        "unitEur": 21.4,
+        "estimateEur": 21.4,
+        "printing": "DST",
+        "url": "https://scryfall.com/card/dst/154/trinisphere",
+        "note": "third-copy"
+      },
+      {
+        "qty": 1,
+        "card": "Vexing Bauble",
+        "owned": 0,
+        "missing": 1,
+        "unitEur": 1.61,
+        "estimateEur": 1.61,
+        "printing": "MH3",
+        "url": "https://scryfall.com/card/mh3/212/vexing-bauble"
+      },
+      {
+        "qty": 1,
+        "card": "Walking Ballista",
+        "owned": 0,
+        "missing": 1,
+        "unitEur": 6.82,
+        "estimateEur": 6.82,
+        "printing": "FIC",
+        "url": "https://scryfall.com/card/fic/371/walking-ballista"
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "month-1",
+      "months": [
+        1
+      ],
+      "step": "01",
+      "spendEur": 39.2,
+      "purchases": [
+        {
+          "qty": 4,
+          "card": "Expedition Map",
+          "unitEur": 1.28,
+          "subtotalEur": 5.12,
+          "printing": "2XM",
+          "url": "https://scryfall.com/card/2xm/255/expedition-map"
+        },
+        {
+          "qty": 3,
+          "card": "Eldrazi Temple",
+          "unitEur": 3.05,
+          "subtotalEur": 9.15,
+          "printing": "MM2",
+          "url": "https://scryfall.com/card/mm2/240/eldrazi-temple"
+        },
+        {
+          "qty": 4,
+          "card": "Urza's Mine",
+          "unitEur": 0.54,
+          "subtotalEur": 2.16,
+          "printing": "8ED",
+          "url": "https://scryfall.com/card/8ed/328/urzas-mine"
+        },
+        {
+          "qty": 4,
+          "card": "Urza's Power Plant",
+          "unitEur": 0.31,
+          "subtotalEur": 1.24,
+          "printing": "8ED",
+          "url": "https://scryfall.com/card/8ed/329/urzas-power-plant"
+        },
+        {
+          "qty": 4,
+          "card": "Urza's Tower",
+          "unitEur": 0.63,
+          "subtotalEur": 2.52,
+          "printing": "8ED",
+          "url": "https://scryfall.com/card/8ed/330/urzas-tower"
+        },
+        {
+          "qty": 3,
+          "card": "Devourer of Destiny",
+          "unitEur": 1.22,
+          "subtotalEur": 3.66,
+          "printing": "MH3",
+          "url": "https://scryfall.com/card/mh3/2/devourer-of-destiny"
+        },
+        {
+          "qty": 3,
+          "card": "Talisman of Resilience",
+          "unitEur": 0.32,
+          "subtotalEur": 0.96,
+          "printing": "M3C",
+          "url": "https://scryfall.com/card/m3c/314/talisman-of-resilience"
+        },
+        {
+          "qty": 3,
+          "card": "Giant's Boulder",
+          "unitEur": 0.39,
+          "subtotalEur": 1.17,
+          "printing": "HOB",
+          "url": "https://scryfall.com/card/hob/173/giants-boulder"
+        },
+        {
+          "qty": 2,
+          "card": "Dismember",
+          "unitEur": 2.55,
+          "subtotalEur": 5.1,
+          "printing": "MD1",
+          "url": "https://scryfall.com/card/md1/25/dismember"
+        },
+        {
+          "qty": 2,
+          "card": "Thought-Knot Seer",
+          "unitEur": 4.06,
+          "subtotalEur": 8.12,
+          "printing": "OGW",
+          "url": "https://scryfall.com/card/ogw/9/thought-knot-seer"
+        }
+      ],
+      "budgetEur": 40,
+      "carryoverInEur": 0,
+      "carryoverOutEur": 0.8
+    },
+    {
+      "id": "month-2",
+      "months": [
+        2
+      ],
+      "step": "02",
+      "spendEur": 38.92,
+      "purchases": [
+        {
+          "qty": 4,
+          "card": "Karn, the Great Creator",
+          "unitEur": 3.21,
+          "subtotalEur": 12.84,
+          "printing": "MB2",
+          "url": "https://scryfall.com/card/mb2/3/karn-the-great-creator"
+        },
+        {
+          "qty": 1,
+          "card": "Thought-Knot Seer",
+          "unitEur": 4.06,
+          "subtotalEur": 4.06,
+          "printing": "OGW",
+          "url": "https://scryfall.com/card/ogw/9/thought-knot-seer"
+        },
+        {
+          "qty": 1,
+          "card": "Ugin's Labyrinth",
+          "unitEur": 12.23,
+          "subtotalEur": 12.23,
+          "printing": "PMH3",
+          "url": "https://scryfall.com/card/pmh3/233p/ugins-labyrinth"
+        },
+        {
+          "qty": 2,
+          "card": "Disruptor Flute",
+          "unitEur": 2.23,
+          "subtotalEur": 4.46,
+          "printing": "MH3",
+          "url": "https://scryfall.com/card/mh3/209/disruptor-flute"
+        },
+        {
+          "qty": 1,
+          "card": "Tormod's Crypt",
+          "unitEur": 0.5,
+          "subtotalEur": 0.5,
+          "printing": "M13",
+          "url": "https://scryfall.com/card/m13/219/tormods-crypt"
+        },
+        {
+          "qty": 1,
+          "card": "Liquimetal Coating",
+          "unitEur": 0.18,
+          "subtotalEur": 0.18,
+          "printing": "BRR",
+          "url": "https://scryfall.com/card/brr/28/liquimetal-coating"
+        },
+        {
+          "qty": 1,
+          "card": "The Filigree Sylex",
+          "unitEur": 0.12,
+          "subtotalEur": 0.12,
+          "printing": "ONE",
+          "url": "https://scryfall.com/card/one/227/the-filigree-sylex"
+        },
+        {
+          "qty": 1,
+          "card": "The Stone Brain",
+          "unitEur": 0.67,
+          "subtotalEur": 0.67,
+          "printing": "BRO",
+          "url": "https://scryfall.com/card/bro/247/the-stone-brain"
+        },
+        {
+          "qty": 1,
+          "card": "Vexing Bauble",
+          "unitEur": 1.61,
+          "subtotalEur": 1.61,
+          "printing": "MH3",
+          "url": "https://scryfall.com/card/mh3/212/vexing-bauble"
+        },
+        {
+          "qty": 1,
+          "card": "Extinguisher Battleship",
+          "unitEur": 0.4,
+          "subtotalEur": 0.4,
+          "printing": "PEOE",
+          "url": "https://scryfall.com/card/peoe/242p/extinguisher-battleship"
+        },
+        {
+          "qty": 1,
+          "card": "Grafdigger's Cage",
+          "unitEur": 1.85,
+          "subtotalEur": 1.85,
+          "printing": "MB2",
+          "url": "https://scryfall.com/card/mb2/222/grafdiggers-cage"
+        }
+      ]
+    },
+    {
+      "id": "months-3-4",
+      "months": [
+        3,
+        4
+      ],
+      "step": "03–04",
+      "spendEur": 67.04,
+      "purchases": [
+        {
+          "qty": 3,
+          "card": "Ugin's Labyrinth",
+          "unitEur": 12.23,
+          "subtotalEur": 36.69,
+          "printing": "PMH3",
+          "url": "https://scryfall.com/card/pmh3/233p/ugins-labyrinth"
+        },
+        {
+          "qty": 1,
+          "card": "Abstergo Entertainment",
+          "unitEur": 3.59,
+          "subtotalEur": 3.59,
+          "printing": "ACR",
+          "url": "https://scryfall.com/card/acr/79/abstergo-entertainment"
+        },
+        {
+          "qty": 4,
+          "card": "Kozilek's Command",
+          "unitEur": 6.69,
+          "subtotalEur": 26.76,
+          "printing": "PMH3",
+          "url": "https://scryfall.com/card/pmh3/11p/kozileks-command",
+          "note": "conditional"
+        }
+      ]
+    },
+    {
+      "id": "months-5-6",
+      "months": [
+        5,
+        6
+      ],
+      "step": "05–06",
+      "spendEur": 40.15,
+      "purchases": [
+        {
+          "qty": 1,
+          "card": "Ulamog, the Ceaseless Hunger",
+          "unitEur": 16.53,
+          "subtotalEur": 16.53,
+          "printing": "PLST",
+          "url": "https://scryfall.com/card/plst/BFZ-15/ulamog-the-ceaseless-hunger"
+        },
+        {
+          "qty": 2,
+          "card": "Chalice of the Void",
+          "unitEur": 11.81,
+          "subtotalEur": 23.62,
+          "printing": "MRD",
+          "url": "https://scryfall.com/card/mrd/150/chalice-of-the-void"
+        }
+      ]
+    },
+    {
+      "id": "months-7-10",
+      "months": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "step": "07–10",
+      "spendEur": 200.56,
+      "purchases": [
+        {
+          "qty": 4,
+          "card": "Ugin, Eye of the Storms",
+          "unitEur": 34.09,
+          "subtotalEur": 136.36,
+          "printing": "PTDM",
+          "url": "https://scryfall.com/card/ptdm/1p/ugin-eye-of-the-storms"
+        },
+        {
+          "qty": 3,
+          "card": "Trinisphere",
+          "unitEur": 21.4,
+          "subtotalEur": 64.2,
+          "printing": "DST",
+          "url": "https://scryfall.com/card/dst/154/trinisphere"
+        }
+      ]
+    },
+    {
+      "id": "month-11",
+      "months": [
+        11
+      ],
+      "step": "11",
+      "spendEur": 20.54,
+      "purchases": [
+        {
+          "qty": 1,
+          "card": "Cityscape Leveler",
+          "unitEur": 7.75,
+          "subtotalEur": 7.75,
+          "printing": "TLE",
+          "url": "https://scryfall.com/card/tle/53/cityscape-leveler"
+        },
+        {
+          "qty": 1,
+          "card": "Ensnaring Bridge",
+          "unitEur": 5.97,
+          "subtotalEur": 5.97,
+          "printing": "MB2",
+          "url": "https://scryfall.com/card/mb2/219/ensnaring-bridge"
+        },
+        {
+          "qty": 1,
+          "card": "Walking Ballista",
+          "unitEur": 6.82,
+          "subtotalEur": 6.82,
+          "printing": "FIC",
+          "url": "https://scryfall.com/card/fic/371/walking-ballista"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "bnr",
+      "date": "2026-11-30",
+      "url": "https://magic.wizards.com/en/news/announcements/banned-and-restricted-november-30-2026"
+    },
+    {
+      "id": "goldfish-archetype",
+      "date": "2026-11-30",
+      "url": "https://www.mtggoldfish.com/archetype/modern-eldrazi-ramp"
+    },
+    {
+      "id": "challenge-goldfish",
+      "date": "2026-11-30",
+      "url": "https://www.mtggoldfish.com/tournament/68504"
+    },
+    {
+      "id": "challenge-mtgo",
+      "date": "2026-11-30",
+      "url": "https://www.mtgo.com/decklist/modern-challenge-32-2026-11-3012859888"
+    },
+    {
+      "id": "league-goldfish",
+      "date": "2026-11-30",
+      "url": "https://www.mtggoldfish.com/tournament/68491"
+    },
+    {
+      "id": "league-mtgo",
+      "date": "2026-11-30",
+      "url": "https://www.mtgo.com/decklist/modern-league-2026-11-3011337"
+    },
+    {
+      "id": "last-chance",
+      "date": "2026-11-30",
+      "url": "https://www.mtgo.com/decklist/modern-last-chance-2026-11-3012859911"
+    }
+  ]
+}
