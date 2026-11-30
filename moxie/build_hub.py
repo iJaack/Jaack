@@ -2,6 +2,7 @@
 from pathlib import Path
 from collections import Counter
 import json,html,hashlib,shutil
+from decimal import Decimal
 from card_views import card_browser, COPY as CARD_COPY
 from build_collection import attach_decks
 P=Path(__file__).resolve().parent;DIST=P/'dist';DIST.mkdir(exist_ok=True)
@@ -12,6 +13,31 @@ CC=json.loads((P/'collection-copy.json').read_text());assert hashlib.sha256((P/'
 PLAN=json.loads((P/'data/broodscale-plan.json').read_text())
 PROGRESS=json.loads((P/'data/broodscale-progress.json').read_text())
 PC=json.loads((P/'broodscale-copy.json').read_text());assert hashlib.sha256((P/'broodscale-copy.json').read_bytes()).hexdigest()==STATE['broodscale'],'Plan copy changed: review IT + EN and update translation-state.json'
+EPLAN=json.loads((P/'data/eldrazi-tron-plan.json').read_text())
+EPROGRESS=json.loads((P/'data/eldrazi-tron-progress.json').read_text())
+EC=json.loads((P/'eldrazi-tron-copy.json').read_text());assert hashlib.sha256((P/'eldrazi-tron-copy.json').read_bytes()).hexdigest()==STATE['eldrazi-tron'],'Eldrazi plan copy changed: review IT + EN and update translation-state.json'
+def _shape(a,b,where):
+ assert type(a) is type(b),where
+ if isinstance(a,dict):
+  assert set(a)==set(b),where
+  for k in a:_shape(a[k],b[k],where+'.'+k)
+ elif isinstance(a,list):
+  assert len(a)==len(b),where
+  for i,(x,y) in enumerate(zip(a,b)):_shape(x,y,f'{where}[{i}]')
+_shape(EC['it'],EC['en'],'eldrazi copy')
+def _eur(x):return Decimal(str(x))
+_boards=[x for board in EPLAN['boards'].values() for x in board]
+assert sum(x['qty'] for x in EPLAN['boards']['mainboard'])==60 and sum(x['qty'] for x in EPLAN['boards']['sideboard'])==15
+assert sum((_eur(x['estimateEur']) for x in _boards),_eur(0))==_eur(EPLAN['missingEstimateEur'])
+_banned={'Basking Broodscale','Malevolent Rumble','Blade of the Bloodchief'}
+assert not ({x['card'] for x in _boards}|{x['card'] for s in EPLAN['stages'] for x in s['purchases']})&_banned
+assert EPROGRESS=={'startMonth':'2026-12','currentMonth':1,'completedMonths':0,'actualSpendEur':0,'purchasedCards':0}
+_spend=_eur(0)
+for _stage in EPLAN['stages']:
+ _stage_spend=sum((_eur(x['subtotalEur']) for x in _stage['purchases']),_eur(0));assert _stage_spend==_eur(_stage['spendEur']);_spend+=_stage_spend
+assert _spend==_eur(EPLAN['missingEstimateEur'])
+_m1=EPLAN['stages'][0]
+assert _eur(_m1['budgetEur'])+_eur(_m1['carryoverInEur'])-_eur(_m1['spendEur'])==_eur(_m1['carryoverOutEur'])
 ASSETS=json.loads((P/'card-images.json').read_text())
 COLL=json.loads((P/'data/collection.json').read_text());attach_decks(COLL['cards'])
 for l in G:assert hashlib.sha256((P/('guide.json' if l=='it' else 'guide.en.json')).read_bytes()).hexdigest()==STATE[l],'Translation changed: review and update translation-state.json'
@@ -34,7 +60,8 @@ WORDS={
  'snapshot_guide':('Guida della versione del 10 settembre 2026','Guide for the September 10, 2026 version'),'related':('Da dove arriva','Where it came from'),'version_date':('Versione del','Version dated'),'footer':('Moxie raccoglie la storia dei miei mazzi. Le liste storiche e i resoconti incompleti mantengono i loro limiti.','Moxie collects the history of my decks. Historical lists and incomplete reports retain their limitations.'),'disclaimer':('Guida indipendente, non affiliata a Wizards of the Coast. Magic: The Gathering è un marchio di Wizards of the Coast.','Independent guide, not affiliated with Wizards of the Coast. Magic: The Gathering is a trademark of Wizards of the Coast.'),'counts_unit':('carte','cards'),'visit_deck':('Vai al mazzo','View deck'),'no_stats':('I resoconti disponibili non bastano per calcolare statistiche complessive attendibili.','The available reports are not enough to calculate reliable overall statistics.'),'language':('Lingua','Language')}
 def t(k,l):return WORDS[k][0 if l=='it' else 1]
 def tx(x,l):return x[l] if isinstance(x,dict) else x
-SLUGS={'collection':{'it':'collezione','en':'collection'},'modern':{'it':'modern/broodscale','en':'modern/broodscale'}}
+CURRENT_PLAN='modern/eldrazi-tron';ARCHIVE_PLAN='modern/broodscale'
+SLUGS={'collection':{'it':'collezione','en':'collection'},'modern':{'it':CURRENT_PLAN,'en':CURRENT_PLAN}}
 def lpath(k,l):return SLUGS[k][l] if k in SLUGS else k
 def route(l,path=''):return '/'+l+'/'+path.strip('/')+('/' if path.strip('/') else '')
 def deckpath(d):return 'decks/'+d['id']
@@ -178,7 +205,7 @@ def render_modern_plan(l):
  c=PC[l];total=PLAN['totalMonths'];current=PROGRESS['currentMonth']
  def card_link(name):return a(ASSETS[name]['url'],esc(name))
  def stat(value,label):return f'<div><dt>{esc(label)}</dt><dd>{value}</dd></div>'
- overview=f'<header class="intro plan-intro"><p class="eyebrow">{esc(c["eyebrow"])}</p><h1>{esc(c["title"])}</h1><p>{esc(c["intro"])}</p><p>{esc(c["goal"])}</p></header>'
+ overview=f'<header class="intro plan-intro"><div class="row-meta">{badge("archived",l)}<span>{dates(PLAN["generatedAt"][:10],l)}</span></div><p class="eyebrow">{esc(c["eyebrow"])}</p><h1>{esc(c["title"])}</h1><p>{esc(c["intro"])}</p><p>{esc(c["goal"])}</p></header>'
  overview+='<dl class="plan-stats">'+stat(money(PLAN['budgetPerMonth'],l),c['per_month'])+stat(total,c['months'])+stat(money(PLAN['totalSpendEur'],l),c['estimated_total'])+'</dl>'
  overview+=f'<aside class="note"><p>{esc(c["prices"])}</p><p>{esc(c["rules"])}</p></aside><p class="small">{esc(c["temporary_cost"])}: {money(PLAN["temporarySubstitutesCostEur"],l)} · {esc(c["remaining_budget"])}: {money(PLAN["months"][-1]["carryoverOutEur"],l)}</p>'
  overview+=f'<details class="plan-source"><summary>{esc(c["final"])} · 2 Glaring Fleshraker</summary><p>{esc(c["modification"])}</p><p>{a(PLAN["sourceList"]["url"],esc(c["source"]))} · {a(PLAN["sourceList"]["tournamentUrl"],esc(c["tournament"]))}</p></details>'
@@ -203,7 +230,65 @@ def render_modern_plan(l):
   strength=m['strength'] if l=='it' else m['strength'].replace(',','.')
   months.append(f'<article class="plan-month" id="month-{n}"><div class="row-meta"><span>{esc(state)}</span><span>{esc(c["strength"])}: {esc(strength)}</span></div><h3 class="plan-month-title">{esc(label)}</h3><p>{esc(c["notes"][n-1])}</p>{ledger}<p class="small">{esc(c["target_cards"])}: {m["targetMainCardsInPlace"]}/60 · {m["targetSideCardsInPlace"]}/15</p><details class="plan-details"'+(' open' if n==current else '')+f'><summary>{esc(c["details"])} · 60 + 15</summary>{buys}{subs}'+''.join(boards)+'</details></article>')
  timeline=f'<section class="chapter" id="timeline"><h2>{esc(c["timeline"])}</h2><p class="small">{esc(c["strength_note"])}</p><nav aria-label="{esc(c["timeline"],quote=True)}"><ol class="plan-steps">'+''.join(jumps)+'</ol></nav>'+''.join(months)+'</section>'
- shell(l,lpath('modern',l),c['title'],overview+progress+timeline,section='modern')
+ shell(l,ARCHIVE_PLAN,c['title'],archive_banner(l)+overview+progress+timeline,section='modern')
+
+def archive_banner(l):
+ c=EC[l]
+ return f'<aside class="note plan-superseded"><p><strong>{esc(c["archive_title"])}</strong> {esc(c["archive_body"])}</p>{a(route(l,CURRENT_PLAN),esc(c["archive_cta"]),"button primary")}</aside>'
+
+def plan_note(card,c,l):
+ bits=[]
+ if card.get('printing'):bits.append(esc(c['printing'])+': '+esc(card['printing']))
+ if card.get('note'):bits.append(esc(c['card_notes'][card['note']]))
+ alt=card.get('alt')
+ if alt:bits.append(c['alt_note'].replace('{printing}',esc(alt['printing'])).replace('{unit}',money(alt['unitEur'],l)).replace('{total}',money(alt['totalEur'],l)))
+ return f'<span class="small plan-role">{" · ".join(bits)}</span>' if bits else ''
+
+def render_eldrazi_plan(l):
+ c=EC[l]
+ def stat(value,label):return f'<div><dt>{esc(label)}</dt><dd>{value}</dd></div>'
+ def cols(keys,numeric):
+  head=[]
+  for k in keys:
+   cls=' class="num"' if k in numeric else ''
+   head.append(f'<th scope="col"{cls}>{esc(c[k])}</th>')
+  return ''.join(head)
+ def region(label,table):
+  return f'<div class="plan-table-wrap" role="region" aria-label="{esc(label,quote=True)}" tabindex="0">{table}</div>'
+ def board_table(entries,label):
+  rows=[]
+  for x in entries:
+   owned=esc(c['yes']) if x.get('owned') is None else str(x['owned'])
+   rows.append(f'<tr><td class="num">{x["qty"]}</td><th scope="row">{a(x["url"],esc(x["card"]))}{plan_note(x,c,l)}</th><td class="num">{owned}</td><td class="num">{x["missing"]}</td><td class="num">{money(x["estimateEur"],l)}</td></tr>')
+  caption=f'{label} · {sum(x["qty"] for x in entries)}'
+  table=f'<table class="plan-table"><caption class="sr-only">{esc(caption)}</caption><thead><tr>{cols(["qty","card","owned","missing","estimate"],{"owned","missing","estimate"})}</tr></thead><tbody>'+''.join(rows)+'</tbody></table>'
+  return f'<h3>{esc(caption)}</h3>'+region(caption,table)
+ actions=''.join(a('#'+key,esc(c[name]),'button primary' if i==0 else 'button') for i,(key,name) in enumerate([('list','list_link'),('timeline','timeline_link'),('changed','changed_link')]))
+ overview=f'<header class="intro plan-intro"><p class="eyebrow">{esc(c["eyebrow"])}</p><h1>{esc(c["title"])}</h1><p>{esc(c["intro"])}</p><p>{esc(c["goal"])}</p><div class="actions">{actions}</div></header>'
+ overview+='<dl class="plan-stats">'+stat(money(EPLAN['budgetPerMonth'],l),c['per_month'])+stat(esc(c['horizon_value']),c['months'])+stat(money(EPLAN['missingEstimateEur'],l),c['missing_label'])+'</dl>'
+ overview+=f'<aside class="note"><p>{esc(c["prices"])}</p><p>{esc(c["rules"])}</p></aside><aside class="note"><p>{esc(c["watch_note"])}</p></aside>'
+ progress=f'<section class="chapter plan-progress" id="progress"><h2>{esc(c["progress"])}</h2><p><strong>{esc(c["current"])}: {esc(c["stages"]["month-1"]["label"])}</strong></p><label for="plan-progress">{esc(c["progress_label"])}</label><progress id="plan-progress" value="{EPROGRESS["completedMonths"]}" max="{EPLAN["totalMonthsEstimate"]}">{EPROGRESS["completedMonths"]} / {EPLAN["totalMonthsEstimate"]}</progress><p>{EPROGRESS["purchasedCards"]} {esc(c["bought"])} · {esc(c["actual_spend"])}: {money(EPROGRESS["actualSpendEur"],l)}</p><p class="small">{esc(c["status_note"])} {esc(c["horizon_note"])}</p></section>'
+ direction=f'<section class="chapter" id="direction"><h2>{esc(c["direction_title"])}</h2>'+''.join(f'<p>{esc(p)}</p>' for p in c['rationale'])+f'<h3>{esc(c["variant_title"])}</h3><p>{esc(c["variant"])}</p></section>'
+ changed=f'<section class="chapter" id="changed"><h2>{esc(c["changed_title"])}</h2><ul>'+''.join(f'<li>{esc(x)}</li>' for x in c['changed'])+'</ul>'+a(route(l,ARCHIVE_PLAN),esc(c['archive_link']),'button')+'</section>'
+ totals=c['list_totals'].format(total=money(EPLAN['missingEstimateEur'],l),main=money(EPLAN['mainMissingEur'],l),side=money(EPLAN['sideMissingEur'],l),ugin=money(EPLAN['uginPlaysetEur'],l),trinisphere=money(EPLAN['trinisphereCopiesEur'],l))
+ listing=f'<section class="chapter" id="list"><h2>{esc(c["list_title"])}</h2><p>{esc(c["list_note"])}</p><p>{esc(totals)}</p>'+board_table(EPLAN['boards']['mainboard'],t('main',l))+board_table(EPLAN['boards']['sideboard'],t('side',l))+'</section>'
+ jumps=[];months=[]
+ for s in EPLAN['stages']:
+  meta=c['stages'][s['id']];here=EPROGRESS['currentMonth'] in s['months']
+  state=c['completed'] if max(s['months'])<=EPROGRESS['completedMonths'] else c['current'] if here else c['planned']
+  jumps.append(f'<li><a href="#{s["id"]}"'+(' aria-current="step"' if here else '')+f'><span>{esc(s["step"])}</span><span>{esc(meta["short"])}</span></a></li>')
+  ledger=''
+  if 'carryoverInEur' in s:
+   available=_eur(s['budgetEur'])+_eur(s['carryoverInEur'])
+   ledger='<dl class="plan-ledger">'+''.join(stat(money(val,l),c[word]) for val,word in [(s['budgetEur'],'budget'),(s['carryoverInEur'],'carry_in'),(available,'available'),(s['spendEur'],'spend'),(s['carryoverOutEur'],'carry_out')])+'</dl>'
+  rows=[]
+  for x in s['purchases']:
+   rows.append(f'<tr><td class="num">{x["qty"]}</td><th scope="row">{a(x["url"],esc(x["card"]))}{plan_note(x,c,l)}</th><td class="num">{money(x["unitEur"],l)}</td><td class="num">{money(x["subtotalEur"],l)}</td></tr>')
+  table=region(meta['label'],f'<table class="plan-table"><caption class="sr-only">{esc(meta["label"])}</caption><thead><tr>{cols(["qty","card","unit","subtotal"],set())}</tr></thead><tbody>'+''.join(rows)+'</tbody></table>')
+  months.append(f'<article class="plan-month" id="{s["id"]}"><div class="row-meta"><span>{esc(state)}</span><span>{esc(c["estimated_spend"])}: {money(s["spendEur"],l)}</span></div><h3 class="plan-month-title">{esc(meta["label"])}</h3><p>{esc(meta["note"])}</p>{ledger}<h3>{esc(c["buys"])}</h3>{table}</article>')
+ timeline=f'<section class="chapter" id="timeline"><h2>{esc(c["timeline_title"])}</h2><p>{esc(c["timeline_intro"])}</p><nav aria-label="{esc(c["timeline_title"],quote=True)}"><ol class="plan-steps">'+''.join(jumps)+'</ol></nav>'+''.join(months)+'</section>'
+ sources=f'<section class="chapter" id="sources"><h2>{esc(c["sources_title"])}</h2><p>{esc(c["sources_intro"])}</p><ul>'+''.join(f'<li>{a(s["url"],esc(c["source_labels"][s["id"]]))} · {dates(s["date"],l)}</li>' for s in EPLAN['sources'])+'</ul></section>'
+ shell(l,CURRENT_PLAN,c['title'],overview+progress+direction+changed+listing+timeline+sources,section='modern')
 
 for l in ['it','en']:
  active=DECKS['mono-green-landfall'];cv=VERS[active['latest_version']]
@@ -212,8 +297,8 @@ for l in ['it','en']:
  upcoming_events=[e for e in H['events'] if e['status']=='planned' and e['date']>=H['updated']]
  upcoming=f'<section class="chapter"><h2>{t("upcoming",l)}</h2>{eventrow(upcoming_events[0],l)}</section>' if upcoming_events else ''
  latest=f'<section class="chapter"><h2>{t("recent",l)}</h2>'+''.join(eventrow(e,l) for e in H['events'][:3] if e['status']!='planned')+a(route(l,'journal'),t('journal',l)+' →')+'</section>'
- c=PC[l]
- modern=f'<section class="chapter"><div class="row-meta"><span>Modern · 60 + 15</span><span>{money(PLAN["budgetPerMonth"],l)} / {esc(c["month"].lower())} · {PLAN["totalMonths"]} {esc(c["months"])}</span></div><h2>Broodscale Bloodchief</h2><p>{esc(c["home_intro"])}</p>{a(route(l,lpath("modern",l)),esc(c["open_plan"]),"button primary")}</section>'
+ c=EC[l]
+ modern=f'<section class="chapter"><div class="row-meta"><span>Modern · 60 + 15</span><span>{money(EPLAN["budgetPerMonth"],l)} / {esc(c["month"].lower())} · {esc(c["horizon"])}</span></div><h2>{esc(c["home_title"])}</h2><p>{esc(c["home_intro"])}</p>{a(route(l,lpath("modern",l)),esc(c["open_plan"]),"button primary")}</section>'
  home=shell(l,'',t('decks',l),intro+feature+modern+upcoming+latest)
  if l=='it':(DIST/'index.html').write_text(home)
  body=f'<header class="intro"><h1>{t("decks",l)}.</h1><p>{t("archive_intro",l)}</p></header><label class="filter-label" for="deck-filter">{t("filter_decks",l)}</label><select id="deck-filter" data-filter="decks">'+''.join(f'<option value="{k}">{t(k,l)}</option>' for k in ['all','active','archived','incomplete'])+'</select><div class="deck-archive">'+''.join(deckrow(d,l) for d in H['decks'])+'</div>'
@@ -253,6 +338,7 @@ for l in ['it','en']:
  render_guide(l)
  if currentguidepath()!=guidepath():render_current_guide(l)
  render_collection(l)
+ render_eldrazi_plan(l)
  render_modern_plan(l)
 
 (DIST/'versions').mkdir(exist_ok=True)

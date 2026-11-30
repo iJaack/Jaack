@@ -90,10 +90,13 @@ class PlanTests(unittest.TestCase):
   self.assertEqual(it['notes'],[m['notes'] for m in self.plan['months']]);self.assertEqual(len(en['notes']),13)
   self.assertEqual(hashlib.sha256((P/'broodscale-copy.json').read_bytes()).hexdigest(),json.loads((P/'translation-state.json').read_text())['broodscale'])
   for l in ['it','en']:
-   for path in ['index.html','decks/mono-green-landfall/index.html','modern/broodscale/index.html']:
-    text=(D/l/path).read_text();self.assertIn('Endstep',text);self.assertIn(f'href="/{l}/modern/broodscale/"',text)
-   text=(D/l/'modern/broodscale/index.html').read_text()
+   for path in ['index.html','decks/mono-green-landfall/index.html']:
+    text=(D/l/path).read_text();self.assertIn('Endstep',text);self.assertIn(f'href="/{l}/modern/eldrazi-tron/"',text)
+    self.assertNotIn(f'href="/{l}/modern/broodscale/"',text)
+   text=(D/l/'modern/broodscale/index.html').read_text();self.assertIn('Endstep',text);self.assertIn(f'href="/{l}/modern/eldrazi-tron/"',text)
    self.assertIn('mercoledì' if l=='it' else 'Wednesday',text);self.assertIn('Golden Store Talenti',text)
+   self.assertIn('Piano archiviato.' if l=='it' else 'Archived plan.',text)
+   self.assertIn('Archiviato' if l=='it' else 'Archived',text)
    for k in ['prices','rules','modification','status_note']:self.assertIn(self.copy[l][k],text)
    if l=='en':self.assertNotRegex(text,r'già posseduto|sostituto temporaneo|Riporto|Forza stimata|Mese \d')
    self.assertLess(len(text.encode()),150_000)

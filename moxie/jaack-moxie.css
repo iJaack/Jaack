@@ -164,6 +164,8 @@ header.jk-top.hub-header .language a[aria-current=page]{color:var(--jk-ink)}
 .plan-table .num{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
 .plan-table caption{text-align:left;font-size:14px;color:var(--jk-ink-2);padding-bottom:8px}
 .plan-details .deck-list>li>span:last-child{min-width:0;overflow-wrap:anywhere}
+.plan-superseded{margin:8px 0 28px}
+.plan-superseded .button{margin-top:4px}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-delay: 0ms !important; animation-delay: 0ms !important; }

@@ -1,0 +1,256 @@
+{
+  "it": {
+    "title": "Eldrazi Tron.",
+    "home_title": "Eldrazi Tron",
+    "eyebrow": "Modern · Tron Eldrazi, splash verde",
+    "intro": "La direzione dopo il ban del 30 novembre 2026: Eldrazi Tron con splash verde, sul modello di leandru (MTGO Modern Challenge 32 di quel giorno, 8° su MTGGoldfish e 7° negli standings). Budget 40 € al mese, per il Modern del mercoledì al Golden Store Talenti. Lo Standard resta Mono Green Landfall su Endstep.",
+    "goal": "Lista provvisoria, già legale dopo il ban. Il meta ha poche ore: la ricontrollo fra una o due settimane, prima di comprare Ugin, Kozilek’s Command, Trinisphere e il wishboard caro.",
+    "prices": "Scryfall EUR (derivato da Cardmarket), stampa cartacea non foil più economica, letto il 30 novembre 2026. Esclusi spedizione, condizione e lingua. Quel giorno le schede Cardmarket italiane NM erano bloccate da Cloudflare: prima di comprare verifico le offerte vere, prima al Golden Store Talenti e poi da Galactus. I prezzi cambiano, quindi dal mese 2 in poi sono stime.",
+    "rules": "Niente proxy. Ogni mese una lista legale da 60 + 15: Forest e carte già possedute coprono i buchi. Il budget non speso passa al mese successivo. Alla data del piano non uso il residuo di novembre per le carte care. Le copie di Broodscale e Rumble già comprate sono perse per il Modern.",
+    "watch_note": "Sotto osservazione, nell’annuncio del 30 novembre: Kozilek’s Command ed Emrakul. Ugin no. Non compro un playset di Emrakul. Command, nella lista di leandru, resta un rischio da ricontrollare fra una o due settimane.",
+    "direction_title": "Perché questa direzione",
+    "rationale": [
+      "Il 30 novembre 2026 Wizards ha bannato Basking Broodscale e Malevolent Rumble. Nell’annuncio Cedric Phillips indica dove devono andare gli Eldrazi: senza colore, midrange e big mana. Emrakul resta divertente in Tron e nelle liste incolori, non come quattro copie da ramp, ed è sotto osservazione insieme a Kozilek’s Command.",
+      "Il Challenge 32 (evento MTGO 12859888) è partito alle 02:00 del 30 novembre, prima dell’annuncio del pomeriggio. Le quattro liste Eldrazi Ramp di Jumba, JS2, Fransadness e Venom01 giocano ancora 4 Broodscale e 4 Rumble: non sono liste post-ban. Nello stesso evento leandru (Top 8) e, in League, TSMJustice giocano 4 Sowing Mycospawn, che ho già. soggymeatball, 16°, è la linea incolore classica, con Fleshraker e Mind Stone e senza Mycospawn.",
+      "La pagina paper di MTGGoldfish sull’archetipo modern-eldrazi-ramp, quel giorno, è ancora la media pre-ban: 4 Broodscale, 4 Rumble, 2 Blade of the Bloodchief. MTGTop8 non aveva ancora indicizzato gli eventi del giorno. La lista di leandru ha 0 Emrakul, 4 Ugin, Eye of the Storms, 1 Ulamog, the Ceaseless Hunger e 4 Kozilek’s Command."
+    ],
+    "variant_title": "L’altra linea, per ora no",
+    "variant": "soggymeatball gioca 0 Sowing Mycospawn, 4 Eldrazi Temple, 4 Mind Stone (ne ho 1), 3 Glaring Fleshraker, 3 Chalice of the Void, 2 Thought-Knot Seer, 1 Urza’s Saga, 1 All Is Dust e 1 Swamp (ce l’ho). Lascia fuori i 4 Mycospawn già comprati. Resto sulla lista di leandru, salvo quello che mostrano le prossime due settimane.",
+    "changed_title": "Cosa cambia rispetto al piano Broodscale",
+    "changed": [
+      "Il piano del 26 ottobre 2026, Broodscale Bloodchief, resta online come archivio: 50 € al mese per 13 mesi, totale stimato 638 €, modifica +2 Glaring Fleshraker, fonte Tetsubou nel Challenge 32 del 25 ottobre. L’avanzamento era a 0 mesi completati.",
+      "Il 23 novembre ero passato a Eldrazi Ramp, sulla media paper di MTGGoldfish: ancora Broodscale, senza i 4 Fleshraker. Il 26 novembre il budget è diventato 40 € al mese. Non c’era una pagina nuova, né un piano mese per mese a quella cifra.",
+      "Broodscale e Rumble sono bandite. Non ne compro altre e non compro Blade of the Bloodchief, che serviva solo alla combo.",
+      "Già prese il 12 novembre: 4 Sowing Mycospawn restano nel mazzo. 4 Ancient Stirrings non stanno nella lista di leandru (utili solo se rinasce un ramp verde senza combo). 1 Springleaf Drum è poco utile in Tron. 1 Broodscale e 1 Rumble comprate quel giorno sono bandite.",
+      "Già possedute e ancora utili: 1 Talisman of Resilience foil, 2 Torpor Orb in side, 2 Soul-Guide Lantern, 1 Mind Stone, Forest a sufficienza e 1 Spine of Ish Sah come riempitivo eventuale. Lantern, Mind Stone e Spine non sono nei 75."
+    ],
+    "archive_link": "Apri il piano archiviato",
+    "list_title": "Lista obiettivo provvisoria · 60 + 15",
+    "list_note": "I 75 di leandru, Challenge 32 del 30 novembre 2026 (evento 12859888, partenza alle 02:00). Possedute e mancanti sono il conteggio di quel giorno. La stima è la stampa economica indicata. Dove c’è un’alternativa, il totale del piano resta sulla più economica.",
+    "list_totals": "Mancano {total}: {main} nel main e {side} nel side. Di questi, {ugin} sono i 4 Ugin in stampa promo e {trinisphere} le 3 Trinisphere. A 40 € al mese, con riporto, sono circa 11 mesi se i prezzi tengono.",
+    "timeline_title": "Acquisti, mese per mese",
+    "timeline_intro": "40 € al mese, con riporto. Ogni mese il mazzo resta una lista legale da 60 + 15, senza proxy: i buchi si coprono con Forest e con carte già possedute. Alla data del piano, il 30 novembre 2026, non spendo il residuo di novembre sulle carte care, e non compro ancora Ugin, Kozilek’s Command, Trinisphere e Chalice of the Void. Se dicembre parte, il mese 1 è il nucleo economico, comune alle due linee Tron. I mesi dopo il primo sono un ordine, da ricalcolare fra una o due settimane.",
+    "sources_title": "Fonti",
+    "sources_intro": "Lette il 30 novembre 2026. Il piano precedente è la pagina archiviata, non un link esterno.",
+    "progress": "Avanzamento reale",
+    "progress_label": "0 mesi completati",
+    "horizon_note": "Orizzonte stimato: circa 11 mesi, se i prezzi tengono. La lista si ricontrolla fra una o due settimane.",
+    "current": "Tappa attuale",
+    "planned": "In programma",
+    "completed": "Completato",
+    "bought": "carte acquistate",
+    "actual_spend": "Spesa effettiva",
+    "status_note": "Il mese indica la tappa del piano, non acquisti già eseguiti. Le carte già possedute contano nella lista, non come mesi completati.",
+    "month": "Mese",
+    "horizon": "circa 11 mesi",
+    "missing_label": "mancanti stimati",
+    "open_plan": "Apri il piano Modern",
+    "home_intro": "Eldrazi Tron con splash verde, dopo il ban del 30 novembre 2026. Un piano provvisorio a 40 € al mese, sulla lista di leandru, da ricontrollare fra una o due settimane.",
+    "archive_title": "Piano archiviato.",
+    "archive_body": "Il 30 novembre 2026 Wizards ha bannato Basking Broodscale e Malevolent Rumble. Questo percorso del 26 ottobre non è più la lista da costruire: non comprare Blade of the Bloodchief. Le liste sotto restano come erano, ban compresi.",
+    "archive_cta": "Vai al piano Eldrazi Tron",
+    "estimated_spend": "Spesa stimata",
+    "budget": "Budget",
+    "carry_in": "Riporto in entrata",
+    "available": "Disponibile",
+    "spend": "Spesa prevista",
+    "carry_out": "Riporto al mese dopo",
+    "qty": "Qtà",
+    "card": "Carta",
+    "owned": "Possedute",
+    "missing": "Mancano",
+    "estimate": "Stima",
+    "printing": "Stampa",
+    "yes": "sì",
+    "alt_note": "se {printing} a {unit}, quattro copie fanno {total}",
+    "list_link": "60 + 15",
+    "timeline_link": "I mesi",
+    "changed_link": "Cosa cambia",
+    "card_notes": {
+      "owned-nov-12": "già prese il 12 novembre",
+      "watch": "sotto osservazione",
+      "foil": "la copia che ho è foil",
+      "cost-pole": "polo di costo; non è sotto osservazione",
+      "plus-side": "un’altra copia in side",
+      "basics": "ne ho a sufficienza",
+      "second-copy": "seconda copia",
+      "third-copy": "terza copia",
+      "owned-torpor": "ne ho già 2; la lista ne usa 1",
+      "conditional": "solo se è ancora legale e la giocano ancora"
+    },
+    "stages": {
+      "month-1": {
+        "label": "Mese 1 · dicembre 2026",
+        "short": "dicembre 2026",
+        "note": "4 Expedition Map, 3 Eldrazi Temple, 4 Urza’s Mine, 4 Urza’s Power Plant, 4 Urza’s Tower, 3 Devourer of Destiny, 3 Talisman of Resilience, 3 Giant’s Boulder, 2 Dismember e 2 Thought-Knot Seer. Il mazzo è ancora grezzo: niente Ugin’s Labyrinth, Karn, Ugin o Kozilek’s Command. Resta legale con i Sowing Mycospawn già posseduti, le terre Tron e Temple, e riempitivi (Forest, Ancient Stirrings temporanee, Springleaf Drum, Soul-Guide Lantern, Mind Stone). Livello: prova in store, non ancora un Tron vero."
+      },
+      "month-2": {
+        "label": "Mese 2 · gennaio 2027",
+        "short": "gennaio 2027",
+        "note": "4 Karn, the Great Creator, la terza Thought-Knot Seer, 1 Ugin’s Labyrinth e i pezzi economici del side: Disruptor Flute, Tormod’s Crypt, Liquimetal Coating, The Filigree Sylex, The Stone Brain, Vexing Bauble, Extinguisher Battleship e Grafdigger’s Cage. Le stampe indicate sommano 38,92 €; nel piano di lavoro il side economico era arrotondato a circa 9,80 € e il mese a circa 39 €. Il riporto di 0,80 € del mese 1 si ricalcola fra una o due settimane, insieme al resto."
+      },
+      "months-3-4": {
+        "label": "Mesi 3–4 · febbraio–marzo 2027",
+        "short": "febbraio–marzo",
+        "note": "Le altre 3 Ugin’s Labyrinth (36,69 €) e Abstergo Entertainment (3,59 €). Il playset di Kozilek’s Command (26,76 €) entra solo se è ancora legale e lo giocano ancora. Se nel frattempo viene bandito o tagliato, quel budget va su Ugin e Trinisphere."
+      },
+      "months-5-6": {
+        "label": "Mesi 5–6 · aprile–maggio 2027",
+        "short": "aprile–maggio",
+        "note": "Ulamog, the Ceaseless Hunger (16,53 €) e le 2 Chalice of the Void (23,62 €). In questi due mesi comincia anche l’accantonamento: un Ugin da solo supera un mese di budget."
+      },
+      "months-7-10": {
+        "label": "Mesi 7–10 · giugno–settembre 2027",
+        "short": "giugno–settembre",
+        "note": "4 Ugin, Eye of the Storms (136,36 € in stampa promo) e 3 Trinisphere (64,20 €). Mesi lenti di proposito, come lo erano Saga, Emrakul e Boseiju nel piano da 50 €. Una copia promo di Ugin è già 34,09 €. Il mazzo diventa davvero Tron quando arrivano Karn, Labyrinth e almeno 1 o 2 Ugin, non prima."
+      },
+      "month-11": {
+        "label": "Mese 11 · ottobre 2027",
+        "short": "ottobre 2027",
+        "note": "Cityscape Leveler, Ensnaring Bridge e Walking Ballista (20,54 €). Sono gli ultimi pezzi cari del wishboard: il side economico è già nel mese 2. Nel piano di lavoro questa chiusura era circa 20 €."
+      }
+    },
+    "source_labels": {
+      "bnr": "Wizards · Banned and Restricted",
+      "goldfish-archetype": "MTGGoldfish · archetipo modern-eldrazi-ramp, ancora media pre-ban",
+      "challenge-goldfish": "MTGGoldfish · Modern Challenge 32",
+      "challenge-mtgo": "MTGO · Challenge 32, evento 12859888",
+      "league-goldfish": "MTGGoldfish · Modern League",
+      "league-mtgo": "MTGO · Modern League",
+      "last-chance": "MTGO · Modern Last Chance"
+    },
+    "per_month": "al mese",
+    "months": "mesi",
+    "horizon_value": "circa 11",
+    "unit": "Prezzo unitario",
+    "subtotal": "Subtotale",
+    "buys": "Acquisti previsti"
+  },
+  "en": {
+    "title": "Eldrazi Tron.",
+    "home_title": "Eldrazi Tron",
+    "eyebrow": "Modern · Eldrazi Tron, green splash",
+    "intro": "The direction after the November 30, 2026 ban: Eldrazi Tron with a green splash, on leandru’s list from that day’s MTGO Modern Challenge 32 (8th on MTGGoldfish, 7th in the standings). €40 a month, for Wednesday Modern at Golden Store Talenti. Standard stays Mono Green Landfall on Endstep.",
+    "goal": "A provisional list, already legal after the ban. The metagame is only hours old: I will recheck it in one or two weeks, before buying Ugin, Kozilek’s Command, Trinisphere and the expensive wishboard.",
+    "prices": "Scryfall EUR (derived from Cardmarket), cheapest nonfoil paper printing, read on November 30, 2026. Shipping, condition and language are excluded. That day the Italian NM Cardmarket listings were blocked by Cloudflare: before buying, I check the real offers, first at Golden Store Talenti and then at Galactus. Prices change, so month 2 onward is an estimate.",
+    "rules": "No proxies. Every month is a legal 60 + 15: Forest and cards I already own fill the gaps. Unspent budget carries into the next month. As of the plan date I am not using leftover November budget on the expensive cards. The Broodscale and Rumble copies already bought are lost for Modern.",
+    "watch_note": "On the watch list in the November 30 announcement: Kozilek’s Command and Emrakul. Ugin is not. I am not buying an Emrakul playset. Command, in leandru’s list, stays a risk to recheck in one or two weeks.",
+    "direction_title": "Why this direction",
+    "rationale": [
+      "On November 30, 2026, Wizards banned Basking Broodscale and Malevolent Rumble. In the announcement Cedric Phillips says where Eldrazi should go: colorless, midrange and big mana. Emrakul stays fun in Tron and colorless lists, not as a four-of ramp card, and it is on the watch list together with Kozilek’s Command.",
+      "Challenge 32 (MTGO event 12859888) started at 02:00 on November 30, before the afternoon announcement. The four Eldrazi Ramp lists by Jumba, JS2, Fransadness and Venom01 still play 4 Broodscale and 4 Rumble: they are not post-ban lists. In the same event leandru (Top 8) and, in the League, TSMJustice play 4 Sowing Mycospawn, which I already own. soggymeatball, 16th, is the classic colorless line, with Fleshraker and Mind Stone and no Mycospawn.",
+      "The MTGGoldfish paper page for the modern-eldrazi-ramp archetype was still the pre-ban average that day: 4 Broodscale, 4 Rumble, 2 Blade of the Bloodchief. MTGTop8 had not yet indexed that day’s events. leandru’s list has 0 Emrakul, 4 Ugin, Eye of the Storms, 1 Ulamog, the Ceaseless Hunger and 4 Kozilek’s Command."
+    ],
+    "variant_title": "The other line, not for now",
+    "variant": "soggymeatball plays 0 Sowing Mycospawn, 4 Eldrazi Temple, 4 Mind Stone (I have 1), 3 Glaring Fleshraker, 3 Chalice of the Void, 2 Thought-Knot Seer, 1 Urza’s Saga, 1 All Is Dust and 1 Swamp (I have one). It leaves out the 4 Mycospawn I already bought. I am staying with leandru’s list unless the next two weeks show otherwise.",
+    "changed_title": "What changes from the Broodscale plan",
+    "changed": [
+      "The October 26, 2026 plan, Broodscale Bloodchief, stays online as an archive: €50 a month for 13 months, estimated total €638, the +2 Glaring Fleshraker change, sourced from Tetsubou’s Challenge 32 win on October 25. Progress was 0 months completed.",
+      "On November 23 I had moved to Eldrazi Ramp, using the MTGGoldfish paper average: still on Broodscale, without the 4 Fleshraker. On November 26 the budget became €40 a month. There was no new plan page, and no month-by-month plan at that budget.",
+      "Broodscale and Rumble are banned. I will not buy more of them, and I will not buy Blade of the Bloodchief, which only served the combo.",
+      "Already bought on November 12: 4 Sowing Mycospawn stay in the deck. 4 Ancient Stirrings are not in leandru’s list (useful only if a green ramp deck without the combo returns). 1 Springleaf Drum is of little use in Tron. The 1 Broodscale and 1 Rumble bought that day are banned.",
+      "Already owned and still useful: 1 foil Talisman of Resilience, 2 Torpor Orb in the sideboard, 2 Soul-Guide Lantern, 1 Mind Stone, enough Forest and 1 Spine of Ish Sah as a possible filler. Lantern, Mind Stone and Spine are not in the 75."
+    ],
+    "archive_link": "Open the archived plan",
+    "list_title": "Provisional target list · 60 + 15",
+    "list_note": "leandru’s 75 from the November 30, 2026 Challenge 32 (event 12859888, start 02:00). Owned and missing counts are from that day. The estimate is the cheap printing named here. Where an alternative is listed, the plan total stays on the cheaper one.",
+    "list_totals": "Missing {total}: {main} in the main and {side} in the sideboard. Of that, {ugin} is the 4 promo Ugin and {trinisphere} is the 3 Trinisphere. At €40 a month, with carryover, that is about 11 months if prices hold.",
+    "timeline_title": "Purchases, month by month",
+    "timeline_intro": "€40 a month, with carryover. Every month the deck stays a legal 60 + 15, with no proxies: gaps are filled with Forest and cards I already own. As of the plan date, November 30, 2026, I am not spending leftover November budget on the expensive cards, and I am not buying Ugin, Kozilek’s Command, Trinisphere or Chalice of the Void yet. If December starts, month 1 is the cheap core shared by both Tron lines. The months after the first are an order of purchase, to be recalculated in one or two weeks.",
+    "sources_title": "Sources",
+    "sources_intro": "Read on November 30, 2026. The previous plan is the archived page, not an external link.",
+    "progress": "Actual progress",
+    "progress_label": "0 months completed",
+    "horizon_note": "Estimated horizon: about 11 months, if prices hold. The list gets rechecked in one or two weeks.",
+    "current": "Current stage",
+    "planned": "Planned",
+    "completed": "Completed",
+    "bought": "cards purchased",
+    "actual_spend": "Actual spend",
+    "status_note": "The month marks the stage of the plan, not purchases already made. Cards already owned count in the list, not as completed months.",
+    "month": "Month",
+    "horizon": "about 11 months",
+    "missing_label": "estimated missing",
+    "open_plan": "Open the Modern plan",
+    "home_intro": "Eldrazi Tron with a green splash, after the November 30, 2026 ban. A provisional plan at €40 a month, based on leandru’s list, to be rechecked in one or two weeks.",
+    "archive_title": "Archived plan.",
+    "archive_body": "On November 30, 2026, Wizards banned Basking Broodscale and Malevolent Rumble. This October 26 path is no longer the list to build: do not buy Blade of the Bloodchief. The lists below stay as they were, banned cards included.",
+    "archive_cta": "Go to the Eldrazi Tron plan",
+    "estimated_spend": "Estimated spend",
+    "budget": "Budget",
+    "carry_in": "Carryover in",
+    "available": "Available",
+    "spend": "Planned spend",
+    "carry_out": "Carryover out",
+    "qty": "Qty",
+    "card": "Card",
+    "owned": "Owned",
+    "missing": "Missing",
+    "estimate": "Estimate",
+    "printing": "Printing",
+    "yes": "yes",
+    "alt_note": "if {printing} at {unit}, four copies come to {total}",
+    "list_link": "60 + 15",
+    "timeline_link": "The months",
+    "changed_link": "What changes",
+    "card_notes": {
+      "owned-nov-12": "already bought on November 12",
+      "watch": "on the watch list",
+      "foil": "the copy I own is foil",
+      "cost-pole": "the cost pole; not on the watch list",
+      "plus-side": "one more copy in the sideboard",
+      "basics": "I have enough",
+      "second-copy": "second copy",
+      "third-copy": "third copy",
+      "owned-torpor": "I already have 2; the list uses 1",
+      "conditional": "only if it is still legal and still widely played"
+    },
+    "stages": {
+      "month-1": {
+        "label": "Month 1 · December 2026",
+        "short": "December 2026",
+        "note": "4 Expedition Map, 3 Eldrazi Temple, 4 Urza’s Mine, 4 Urza’s Power Plant, 4 Urza’s Tower, 3 Devourer of Destiny, 3 Talisman of Resilience, 3 Giant’s Boulder, 2 Dismember and 2 Thought-Knot Seer. The deck is still rough: no Ugin’s Labyrinth, Karn, Ugin or Kozilek’s Command. It stays legal with the Sowing Mycospawn I already own, the Tron and Temple lands, and fillers (Forest, temporary Ancient Stirrings, Springleaf Drum, Soul-Guide Lantern, Mind Stone). Level: a store test, not a real Tron deck yet."
+      },
+      "month-2": {
+        "label": "Month 2 · January 2027",
+        "short": "January 2027",
+        "note": "4 Karn, the Great Creator, the third Thought-Knot Seer, 1 Ugin’s Labyrinth and the inexpensive sideboard pieces: Disruptor Flute, Tormod’s Crypt, Liquimetal Coating, The Filigree Sylex, The Stone Brain, Vexing Bauble, Extinguisher Battleship and Grafdigger’s Cage. The named printings sum to €38.92; the working note rounded the cheap sideboard to about €9.80 and the month to about €39. The €0.80 carryover from month 1 is recalculated in one or two weeks, with the rest of the plan."
+      },
+      "months-3-4": {
+        "label": "Months 3–4 · February–March 2027",
+        "short": "February–March",
+        "note": "The other 3 Ugin’s Labyrinth (€36.69) and Abstergo Entertainment (€3.59). The Kozilek’s Command playset (€26.76) is bought only if it is still legal and still widely played. If it is banned or cut by then, that budget moves to Ugin and Trinisphere."
+      },
+      "months-5-6": {
+        "label": "Months 5–6 · April–May 2027",
+        "short": "April–May",
+        "note": "Ulamog, the Ceaseless Hunger (€16.53) and the 2 Chalice of the Void (€23.62). These two months also start the reserve: a single Ugin already costs more than one month’s budget."
+      },
+      "months-7-10": {
+        "label": "Months 7–10 · June–September 2027",
+        "short": "June–September",
+        "note": "4 Ugin, Eye of the Storms (€136.36 on the promo printing) and 3 Trinisphere (€64.20). These months are slow on purpose, the way Saga, Emrakul and Boseiju were in the €50 plan. One promo Ugin is already €34.09. The deck becomes a real Tron list when Karn, Labyrinth and at least 1 or 2 Ugin arrive, not before."
+      },
+      "month-11": {
+        "label": "Month 11 · October 2027",
+        "short": "October 2027",
+        "note": "Cityscape Leveler, Ensnaring Bridge and Walking Ballista (€20.54). These are the last expensive wishboard pieces: the cheap sideboard is already in month 2. The working note put this close at about €20."
+      }
+    },
+    "source_labels": {
+      "bnr": "Wizards · Banned and Restricted",
+      "goldfish-archetype": "MTGGoldfish · modern-eldrazi-ramp archetype, still the pre-ban average",
+      "challenge-goldfish": "MTGGoldfish · Modern Challenge 32",
+      "challenge-mtgo": "MTGO · Challenge 32, event 12859888",
+      "league-goldfish": "MTGGoldfish · Modern League",
+      "league-mtgo": "MTGO · Modern League",
+      "last-chance": "MTGO · Modern Last Chance"
+    },
+    "per_month": "per month",
+    "months": "months",
+    "horizon_value": "about 11",
+    "unit": "Unit price",
+    "subtotal": "Subtotal",
+    "buys": "Planned purchases"
+  }
+}
