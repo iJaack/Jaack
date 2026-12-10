@@ -20,10 +20,10 @@ class SiteTest < Minitest::Test
       assert_equal 1, page.css('main').length, route
       assert_equal 1, page.css('h1').length, route
       assert_equal 1, page.css('nav.site-nav').length, route
-      menu = page.at_css('nav.site-nav .nav-menu-toggle[aria-expanded="false"]')
+      menu = page.at_css('nav.site-nav button.nav-menu-toggle[popovertarget="site-menu"]:not([aria-expanded]):not([aria-controls])')
       refute_nil menu, route
-      assert page.at_css("nav.site-nav .nav-row##{menu['aria-controls']}"), route
-      assert_equal 1, page.css('script[src="/assets/js/nav-menu.js"][defer]').length, route
+      assert page.at_css("nav.site-nav .nav-row##{menu['popovertarget']}[popover]"), route
+      assert_empty page.css('script[src="/assets/js/nav-menu.js"]'), route
       assert_equal 1, page.css('link[rel="canonical"]').length, route
       assert_match %r{\Ahttps://jaack.me/}, page.at_css('link[rel="canonical"]')['href'], route
       assert page.at_css('a[href="#main-content"]'), route
@@ -72,8 +72,9 @@ class SiteTest < Minitest::Test
   def test_built_shell_preserves_single_row_insets_and_compact_sheet
     css = File.read(File.join(ROOT, 'assets/css/jaack-site.css')).gsub(%r{/\*.*?\*/}m, '')
     assert_match /nav\.site-nav\.jk-top\s*\{[^}]*padding:\s*6px 18px;/, css
-    assert_match /nav\.site-nav\.jk-top\.has-menu\.is-compact\s*\{[^}]*padding-left:\s*20px;[^}]*padding-right:\s*20px;/, css
-    assert_match /nav\.site-nav\.has-menu\.is-compact \.jk-mark\s*\{[^}]*margin:\s*0;[^}]*margin-right:\s*auto;/, css
+    compact = css[/@media \(max-width: 979\.98px\) \{\s*@supports selector\(:popover-open\) \{(.*?)\n  \}\n  @supports not selector\(:popover-open\)/m, 1]
+    assert_match /nav\.site-nav\.jk-top\s*\{[^}]*padding-left:\s*20px;[^}]*padding-right:\s*20px;/, compact
+    assert_match /nav\.site-nav \.jk-mark\s*\{[^}]*margin:\s*0;[^}]*margin-right:\s*auto;/, compact
     assert_match /:root \{ --jk-bar-h: 57px; \}/, css
     assert_match /footer\.footer-main \{ margin-top: auto;/, css
     assert_match /min-height: 100svh;/, css

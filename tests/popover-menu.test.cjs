@@ -34,6 +34,7 @@ test('US-2: compact rules share one measured CSS breakpoint and require support'
 test('US-3: desktop renders the row contents inline and hides the Menu button', () => {
   assert.match(css, /nav\.site-nav \.nav-row\[popover\]\s*\{[^}]*display:\s*contents;[^}]*position:\s*static;[^}]*inset:\s*auto;/);
   assert.match(css, /nav\.site-nav \.nav-menu-toggle\s*\{\s*display:\s*none;\s*\}/);
+  assert.match(css, /nav\.site-nav \.nav-row\[popover\]:where\(:popover-open\)\s*\{[^}]*position:\s*fixed;[^}]*background:\s*transparent;[^}]*pointer-events:\s*none;/);
 });
 
 test('US-4: the named Menu button relies on browser-owned accessibility state', () => {
@@ -49,8 +50,9 @@ test('US-5: entry and exit get a discrete 200ms fade with a reduced-motion overr
 });
 
 test('US-6: the unsupported browser keeps a wrapping fallback', () => {
-  assert.match(css, new RegExp(`${fallback}\\s*\\{[\\s\\S]*?--jk-bar-h:\\s*104px;`));
-  assert.match(css, new RegExp(`${fallback}\\s*\\{[\\s\\S]*?--jk-bar-h:\\s*192px;`));
+  assert.match(css, new RegExp(`${fallback}\\s*\\{\\s*:root\\s*\\{\\s*--jk-bar-h:\\s*104px;`));
+  assert.match(css, new RegExp(`${fallback}\\s*\\{\\s*@media \\(max-width: 480px\\)\\s*\\{\\s*:root\\s*\\{\\s*--jk-bar-h:\\s*192px;`));
+  assert.match(css, /nav\.site-nav \.nav-row\[popover\]\s*\{\s*align-items:\s*flex-start;\s*flex-wrap:\s*wrap;/);
 });
 
 test('US-7: the old site-menu JS and all entry points are gone', () => {

@@ -1,3 +1,7 @@
+---
+published: false
+---
+
 # Pattern 26: Il pezzo di serie
 
 ## Context and scope
