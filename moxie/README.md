@@ -3,7 +3,7 @@
 Public host: https://moxie.jaack.me. Existing Vercel project: moxie-guide.
 
 ## Source files
-- data/hub.json: decks, journal entries and current tactical-guide sections, with Italian and English copy. The active Mono Green list is the December 10, 2026 snapshot, which replaces the November 27 list. guide_path still links the October 1 Torpor Orb guide, kept as a dated plan; the September guide and PDFs remain dated archives.
+- data/hub.json: decks, journal entries and current tactical-guide sections, with Italian and English copy. The active Mono Green list is the later December 10, 2026 snapshot, updated from deck photos, which replaces the earlier December 10 list. guide_path still links the October 1 Torpor Orb guide, kept as a dated plan; the September guide and PDFs remain dated archives.
 - data/versions/: dated card lists. Never overwrite an existing version; add a new ID.
 - data/versions.sha256.json: immutable-snapshot integrity check.
 - guide.json and guide.en.json: complete paired editions of the September 10 guide.
