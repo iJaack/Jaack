@@ -149,3 +149,17 @@ test('P1-b: native popover bar uses the approved two rows below 360px', () => {
 test('P1-b: only below 360px without CSS anchors does the sheet use the two-row fixed offset', () => {
   assert.match(narrowPopoverCss(), /@supports not \(\(anchor-name: --site-nav\) and \(top: anchor\(--site-nav bottom\)\)\)\s*\{\s*nav\.site-nav \.nav-row\[popover\]\s*\{\s*top: calc\(max\(8px, env\(safe-area-inset-top\)\) \+ 112px\);\s*\}\s*\}/);
 });
+
+test('P2: the sheet leaves bottom clearance below 360px with or without CSS anchors', () => {
+  const narrow = narrowPopoverCss();
+  const cap = 'max-height: calc(100dvh - max(8px, env(safe-area-inset-top)) - 120px);';
+  const shared = narrow.split('@supports not')[0];
+  assert.match(shared, /nav\.site-nav \.nav-row\[popover\]\s*\{\s*max-height: calc\(100dvh - max\(8px, env\(safe-area-inset-top\)\) - 120px\);\s*\}/);
+  assert.equal(css.split(cap).length - 1, 1);
+
+  const baseCap = 'max-height: calc(100dvh - 90px);';
+  assert.equal(css.split(baseCap).length - 1, 1);
+  assert.ok(!narrow.includes(baseCap));
+  const baseCompact = css.slice(css.indexOf('@media (max-width: 979.98px)'), css.indexOf('@media (max-width: 359.98px)'));
+  assert.match(baseCompact, /nav\.site-nav \.nav-row\[popover\]\s*\{[^}]*max-height: calc\(100dvh - 90px\);/);
+});
