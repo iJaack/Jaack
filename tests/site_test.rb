@@ -24,6 +24,7 @@ class SiteTest < Minitest::Test
       refute_nil menu, route
       assert page.at_css("nav.site-nav .nav-row##{menu['popovertarget']}[popover]"), route
       assert_empty page.css('script[src="/assets/js/nav-menu.js"]'), route
+      assert_equal 1, page.css('script[src="/assets/js/popover-close-on-link.js"][defer]').length, route
       assert_equal 1, page.css('link[rel="canonical"]').length, route
       assert_match %r{\Ahttps://jaack.me/}, page.at_css('link[rel="canonical"]')['href'], route
       assert page.at_css('a[href="#main-content"]'), route

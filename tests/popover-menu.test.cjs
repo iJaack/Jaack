@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
+const vm = require('node:vm');
 
 const read = file => fs.readFileSync(file, 'utf8');
 const markup = read('_includes/nav.html');
@@ -64,4 +65,87 @@ test('US-7: the old site-menu JS and all entry points are gone', () => {
     for (const file of files(dir)) assert.ok(!fs.readFileSync(file).includes('assets/js/nav-menu.js'), file);
   }
   assert.doesNotMatch(css, /nav\.site-nav[^{}]*\.(?:is-compact|has-menu|is-menu-open|is-menu-closing|is-measuring)\b/);
+});
+
+const closeScript = 'assets/js/popover-close-on-link.js';
+
+test('P1-a: only the site nav layout loads the deferred link-close script', () => {
+  assert.ok(fs.existsSync(closeScript), closeScript);
+  assert.ok(!fs.existsSync('assets/js/nav-menu.js'));
+  assert.ok(pkg.scripts.check.split(' && ').includes(`node --check ${closeScript}`));
+  for (const file of files('_layouts')) {
+    const layout = read(file);
+    const includesNav = /{%\s*include nav\.html\s*%}/.test(layout);
+    const deferredScript = /<script src="\{\{ '\/assets\/js\/popover-close-on-link\.js' \| relative_url \}\}" defer><\/script>/;
+    assert.equal(layout.includes(closeScript), includesNav, file);
+    assert.equal(deferredScript.test(layout), includesNav, file);
+  }
+});
+
+function closeOnLink({ open = true, supported = true, menuExists = true } = {}) {
+  let handler;
+  let closeCount = 0;
+  const row = {
+    addEventListener(type, callback) {
+      assert.equal(type, 'click');
+      handler = callback;
+    },
+    matches(selector) {
+      assert.equal(selector, ':popover-open');
+      assert.ok(supported, 'unsupported browsers must not evaluate :popover-open');
+      return open;
+    },
+    ...(supported && { hidePopover() { closeCount++; } })
+  };
+  const document = { getElementById(id) {
+    assert.equal(id, 'site-menu');
+    return menuExists ? row : null;
+  } };
+  vm.runInNewContext(read(closeScript), { document });
+  return {
+    click(link) {
+      handler.call(row, { target: { closest(selector) {
+        assert.equal(selector, 'a[href]');
+        return link;
+      } } });
+    },
+    closed: () => closeCount
+  };
+}
+
+test('P1-a: a nested link click closes the open popover, but a language button does not', () => {
+  const menu = closeOnLink();
+  menu.click(null);
+  assert.equal(menu.closed(), 0);
+  menu.click({ href: '/#contact' });
+  assert.equal(menu.closed(), 1);
+});
+
+test('P1-a: desktop, missing menu and browsers without hidePopover are harmless', () => {
+  const link = { href: '/#contact' };
+  const desktop = closeOnLink({ open: false });
+  desktop.click(link);
+  assert.equal(desktop.closed(), 0);
+  const fallback = closeOnLink({ supported: false });
+  assert.doesNotThrow(() => fallback.click(link));
+  assert.doesNotThrow(() => closeOnLink({ menuExists: false }));
+});
+
+const narrowPopoverCss = () => css.match(
+  /@media \(max-width: 359\.98px\)\s*\{\s*@supports selector\(:popover-open\)\s*\{([\s\S]*?)\n  \}\s*\n\}/
+)?.[1] ?? '';
+
+test('P1-b: native popover bar uses the approved two rows below 360px', () => {
+  const narrow = narrowPopoverCss().replace(/\s+/g, ' ');
+  for (const rule of [
+    'nav.site-nav.jk-top { flex-wrap: wrap; row-gap: var(--jk-s1); column-gap: var(--jk-s2); padding-left: var(--jk-s5); padding-right: var(--jk-s5); --r: var(--jk-r-l); }',
+    'nav.site-nav .jk-mark { order: 1; }',
+    'nav.site-nav .nav-menu-toggle { order: 2; margin-left: auto; }',
+    'nav.site-nav [data-jk-theme-switch] { order: 3; flex: 0 0 100%; display: flex; justify-content: center; margin: 0; }',
+    'nav.site-nav [data-jk-theme-switch] .jk-thsw { width: auto; }'
+  ]) assert.ok(narrow.includes(rule), rule);
+});
+
+test('P1-b: only below 360px without CSS anchors does the sheet use the two-row fixed offset', () => {
+  assert.match(narrowPopoverCss(), /@supports not \(\(anchor-name: --site-nav\) and \(top: anchor\(--site-nav bottom\)\)\)\s*\{\s*nav\.site-nav \.nav-row\[popover\]\s*\{\s*top: calc\(max\(8px, env\(safe-area-inset-top\)\) \+ 112px\);\s*\}\s*\}/);
 });
