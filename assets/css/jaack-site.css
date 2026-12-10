@@ -341,6 +341,7 @@ nav.site-nav .jk-thsw { width: 100%; }
     nav.site-nav .nav-menu-toggle { order: 2; margin-left: auto; }
     nav.site-nav [data-jk-theme-switch] { order: 3; flex: 0 0 100%; display: flex; justify-content: center; margin: 0; }
     nav.site-nav [data-jk-theme-switch] .jk-thsw { width: auto; }
+    nav.site-nav .nav-row[popover] { max-height: calc(100dvh - max(8px, env(safe-area-inset-top)) - 120px); }
 
     @supports not ((anchor-name: --site-nav) and (top: anchor(--site-nav bottom))) {
       nav.site-nav .nav-row[popover] { top: calc(max(8px, env(safe-area-inset-top)) + 112px); }
