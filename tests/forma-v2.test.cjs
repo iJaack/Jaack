@@ -194,6 +194,10 @@ test('posts use the 21/28 story measure while normal pages retain their prose sc
   assert.equal(read('_site/assets/css/jaack-site.css'), read('assets/css/jaack-site.css'));
 });
 
+function compactMenuCss(css) {
+  return css.match(/@media \(max-width: 979\.98px\) \{\s*@supports selector\(:popover-open\) \{([\s\S]*?)\n  \}\n  @supports not selector\(:popover-open\)/)?.[1] ?? '';
+}
+
 test('single-row navigation balances desktop insets and pushes the controls right', () => {
   const css = stripComments(read('assets/css/jaack-site.css'));
   assert.match(css, /nav\.site-nav\.jk-top\s*\{[^}]*flex-wrap:\s*nowrap;[^}]*padding:\s*6px 18px;/);
@@ -202,24 +206,25 @@ test('single-row navigation balances desktop insets and pushes the controls righ
   const icons = css.match(/@media \(max-width: 1179\.98px\) \{([\s\S]*?)\n\}/)?.[1];
   assert.ok(icons, 'icons throughout 694–1179px');
   assert.match(read('_includes/nav.html'), /<span class="nav-bar-label">Prenota<\/span><span class="nav-menu-label">Prenota una call<\/span>/);
-  assert.match(css, /nav\.site-nav\.is-compact \.nav-bar-label,[^}]*\{ display: none; \}/);
-  assert.match(css, /nav\.site-nav\.is-compact \.nav-menu-label,[^}]*\{ display: inline; \}/);
+  const compact = compactMenuCss(css);
+  assert.match(compact, /nav\.site-nav \.nav-bar-label\s*\{ display: none; \}/);
+  assert.match(compact, /nav\.site-nav \.nav-menu-label\s*\{ display: inline; \}/);
   assert.match(icons, /\.jk-thsw \.i \{ display: inline;/);
   assert.match(icons, /\.jk-thsw \.l\s*\{[^}]*position: absolute;[^}]*clip-path: inset\(50%\);/);
   assert.match(icons, /\.jk-thsw button\s*\{[^}]*min-width: 44px; min-height: 44px; flex: 0 0 44px;/);
 });
 
-test('no-JS phone navigation wraps whole labels without clipping and keeps 44px targets', () => {
+test('unsupported-popover phone navigation wraps whole labels without clipping and keeps 44px targets', () => {
   const css = stripComments(read('assets/css/jaack-site.css'));
-  const phone = css.match(/@media \(max-width: 480px\) \{([\s\S]*?)\n\}/)?.[1];
+  const phone = css.match(/@supports not selector\(:popover-open\) \{\s*@media \(max-width: 480px\) \{([\s\S]*?)\n  \}/)?.[1];
   assert.ok(phone, 'missing phone navigation rules');
-  const links = phone.match(/nav\.site-nav:not\(\.has-menu\) \.nav-links\s*\{([^}]+)\}/)?.[1];
+  const links = phone.match(/nav\.site-nav \.nav-links\s*\{([^}]+)\}/)?.[1];
   assert.match(links, /flex-wrap:\s*wrap;/);
   assert.match(links, /overflow:\s*visible;/);
-  assert.match(phone, /nav\.site-nav:not\(\.has-menu\) \.nav-links li\s*\{[^}]*flex:\s*none;/);
+  assert.match(phone, /nav\.site-nav \.nav-links li\s*\{[^}]*flex:\s*none;/);
   const targets = css.match(/nav\.site-nav\.jk-top \.nav-links a\.jk-sw\s*\{([^}]+)\}/)?.[1];
   assert.match(targets, /min-height:\s*44px;/);
-  const phoneTargets = phone.match(/nav\.site-nav\.jk-top:not\(\.has-menu\) \.nav-links a\.jk-sw\s*\{([^}]+)\}/)?.[1];
+  const phoneTargets = phone.match(/nav\.site-nav\.jk-top \.nav-links a\.jk-sw\s*\{([^}]+)\}/)?.[1];
   assert.match(phoneTargets, /white-space:\s*nowrap;/);
   assert.match(phoneTargets, /padding:\s*6px 6px;/);
   for (const [, rule] of css.matchAll(/[^{}]*\.nav-links[^{}]*\ba(?:\.jk-sw)?[^{}]*\{([^}]+)\}/g)) {
@@ -370,9 +375,11 @@ test('site code uses top clearance everywhere and contains no old dark ramp or p
   assert.match(css, /--jk-dock-h: 0px; --jk-dock-gap: 0px;/);
   const taller = [...stripComments(css).matchAll(/([^{}]+)\{[^{}]*--jk-bar-h:\s*(104|192)px;[^{}]*\}/g)];
   assert.equal(taller.length, 2);
-  for (const [, selector] of taller) assert.ok(selector.includes('nav.site-nav:not(.has-menu)'), selector);
+  assert.match(css, /@supports not selector\(:popover-open\) \{\s*:root \{ --jk-bar-h: 104px; \}/);
+  assert.match(stripComments(css), /@supports not selector\(:popover-open\) \{\s*@media \(max-width: 480px\) \{\s*:root \{ --jk-bar-h: 192px; \}/);
   assert.match(css, /--jk-bar-h: 61px;/);
   assert.match(css, /--jk-bar-h: 57px;/);
+  assert.match(css, /--site-nav-height: calc\(var\(--jk-bar-h\) - 1px\);/);
   assert.match(css, /--jk-bar-h: 192px;/);
   assert.match(css, /--jk-bar-gap: calc\(max\(8px, env\(safe-area-inset-top, 0px\)\) - env\(safe-area-inset-top, 0px\)\);/);
   assert.match(read('assets/css/site-structure.css'), /scroll-margin-top: var\(--jk-top-clearance\)/);
@@ -382,19 +389,22 @@ test('site code uses top clearance everywhere and contains no old dark ramp or p
 
 test('measured compact sheet uses tokens, 44px links and a Forma opacity fade', () => {
   const css = stripComments(read('assets/css/jaack-site.css'));
-  const compact = 'nav\\.site-nav\\.has-menu\\.is-compact';
-  const sheet = css.match(new RegExp(compact + ' \\.nav-row\\s*\\{([^}]+)\\}'))[1];
-  for (const rule of ['position: absolute;', 'top: calc(100% + 8px);', 'left: 0;', 'right: 0;',
+  const compact = compactMenuCss(css);
+  const sheet = compact.match(/nav\.site-nav \.nav-row\[popover\]\s*\{([^}]+)\}/)[1];
+  for (const rule of ['position: fixed;', 'inset: auto 0 auto;', 'margin: 0 auto;',
+    'top: calc(max(8px, env(safe-area-inset-top)) + var(--site-nav-height) + 8px);',
+    'width: min(var(--jk-max), calc(100% - 2 * var(--jk-page-x)));',
     'background: var(--jk-surface-2);', 'border: 1px solid var(--jk-hair-2);',
-    'border-radius: 14px;', 'padding: 6px;', 'visibility: hidden;', 'transition: opacity var(--jk-d-2) var(--jk-ease-out);']) {
+    'border-radius: 14px;', 'padding: 6px;', 'opacity: 0;', 'max-height: calc(100dvh - 90px);',
+    'overflow: auto;', 'transition: opacity var(--jk-d-2) var(--jk-ease-out),']) {
     assert.ok(sheet.includes(rule), rule);
   }
-  const links = css.match(/nav\.site-nav\.jk-top\.has-menu\.is-compact \.nav-links a\.jk-sw\s*\{([^}]+)\}/)[1];
+  const links = compact.match(/nav\.site-nav\.jk-top \.nav-links a\.jk-sw\s*\{([^}]+)\}/)[1];
   for (const rule of ['width: 100%;', 'min-height: 44px;', 'padding: 0 14px;']) assert.ok(links.includes(rule), rule);
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{[\s\S]*?nav\.site-nav\.has-menu\.is-compact \.nav-row \{ transition: none; \}/);
+  assert.match(compact, /@media \(prefers-reduced-motion: reduce\) \{\s*nav\.site-nav \.nav-row\[popover\] \{ transition: none; \}/);
   assert.doesNotMatch(css, /@media \(max-width: 693\.98px\)/);
-  assert.match(css, /\.nav-menu-toggle:focus-visible\s*\{[^}]*outline: 2px solid var\(--jk-focus\)/);
-  assert.match(read('_layouts/default.html'), /src="\{\{ '\/assets\/js\/nav-menu\.js' \| relative_url \}\}" defer/);
+  assert.match(compact, /\.nav-menu-toggle:focus-visible\s*\{[^}]*outline: 2px solid var\(--jk-focus\)/);
+  assert.match(read('_includes/nav.html'), /class="nav-menu-toggle" popovertarget="site-menu"/);
 });
 
 test('global frame starts content at clearance and anchors a plain-link footer to short viewports', () => {

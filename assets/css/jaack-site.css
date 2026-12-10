@@ -35,19 +35,22 @@
 }
 
 nav.site-nav.jk-top {
+  /* The clearance token rounds the painted single-row height up by 1px. */
+  --site-nav-height: calc(var(--jk-bar-h) - 1px);
   width: min(var(--jk-max), calc(100% - 2 * var(--jk-page-x)));
   flex-wrap: nowrap;
   gap: 8px;
   padding: 6px 18px;
   z-index: 40;
 }
-nav.site-nav .nav-row { display: contents; }
+/* Override the closed-popover UA default without adding a desktop flex item. */
+nav.site-nav .nav-row[popover] {
+  display: contents;
+  position: static;
+  inset: auto;
+}
 nav.site-nav .nav-menu-toggle { display: none; }
 nav.site-nav .nav-menu-label { display: none; }
-nav.site-nav.is-compact .nav-bar-label,
-nav.site-nav:not(.has-menu) .nav-bar-label { display: none; }
-nav.site-nav.is-compact .nav-menu-label,
-nav.site-nav:not(.has-menu) .nav-menu-label { display: inline; }
 /* A single row needs only 18px at the curve; both outer insets are equal. */
 nav.site-nav .jk-mark { margin: 0 4px 0 0; flex: none; }
 nav.site-nav .nav-links {
@@ -79,8 +82,6 @@ nav.site-nav .nav-links a.jk-sw[aria-current="page"] {
   background: var(--jk-tint-hi);
 }
 nav.site-nav .lang-switch { display: flex; flex: none; gap: 0; margin-left: auto; }
-/* Auto margins resolve to leftover pixels; exclude them from the intrinsic fit. */
-nav.site-nav.is-measuring .lang-switch { margin-left: 0; }
 nav.site-nav .lang-toggle {
   min-width: 44px;
   min-height: 44px;
@@ -107,11 +108,13 @@ nav.site-nav .jk-mark {
 }
 .jk-thsw button { min-height: 44px; min-width: 44px; }
 /* Reserve the mounted switch footprint before theme.js runs. */
-nav.site-nav [data-jk-theme-switch] { width: 180px; height: 48px; flex: none; }
+nav.site-nav { --site-theme-width: 180px; }
+nav.site-nav [data-jk-theme-switch] { width: var(--site-theme-width); height: 48px; flex: none; }
 nav.site-nav .jk-thsw { width: 100%; }
 @media (max-width: 1179.98px) {
+  nav.site-nav { --site-theme-width: 140px; }
   nav.site-nav [data-jk-theme-switch],
-  nav.site-nav [data-jk-theme-switch]:empty { width: 140px; min-width: 140px; min-height: 48px; }
+  nav.site-nav [data-jk-theme-switch]:empty { min-width: var(--site-theme-width); min-height: 48px; }
   nav.site-nav .jk-thsw .i { display: inline; }
   nav.site-nav .jk-thsw .l {
     display: inline;
@@ -138,6 +141,38 @@ nav.site-nav .jk-thsw { width: 100%; }
   :root { --jk-bar-h: 57px; }
   nav.site-nav.jk-top { padding-top: 4px; padding-bottom: 4px; }
 }
+
+@supports selector(:popover-open) {
+  /* Resize can't dismiss a native popover. While its open state persists,
+     place the top-layer links over their inline slot, not over page content. */
+  nav.site-nav:where(:has(.nav-row:popover-open)) [data-jk-theme-switch] { margin-left: auto; }
+  nav.site-nav .nav-row[popover]:where(:popover-open) {
+    display: flex;
+    position: fixed;
+    inset: calc(10px + env(safe-area-inset-top, 0px)) 0 auto;
+    width: min(var(--jk-max), calc(100% - 2 * var(--jk-page-x)));
+    height: var(--site-nav-height);
+    margin: 0 auto;
+    padding: 0 calc(26px + var(--site-theme-width)) 0 116px;
+    border: 0;
+    align-items: center;
+    background: transparent;
+    color: inherit;
+    pointer-events: none;
+  }
+  nav.site-nav .nav-row[popover]:where(:popover-open) > * { pointer-events: auto; }
+  @supports (anchor-name: --site-nav) and (left: anchor(--site-mark right)) {
+    nav.site-nav .jk-mark { anchor-name: --site-mark; }
+    nav.site-nav [data-jk-theme-switch] { anchor-name: --site-theme; }
+    nav.site-nav .nav-row[popover]:where(:popover-open) {
+      left: calc(anchor(--site-mark right) + 12px);
+      right: calc(anchor(--site-theme left) + 8px);
+      width: auto;
+      padding: 0;
+    }
+  }
+}
+
 .footer-main .footer-links a {
   display: inline-flex;
   align-items: center;
@@ -173,119 +208,168 @@ nav.site-nav .jk-thsw { width: 100%; }
 .jk-page > main > :nth-child(1 of :not([hidden])),
 .jk-page > main > .page > :nth-child(1 of :not([hidden])) { margin-top: 0; }
 
-@media (max-width: 880px) {
-  :root:has(nav.site-nav:not(.has-menu)) {
-    --jk-bar-h: 104px;
+/* Old inline fit in Chrome: EN starts at 967px, IT at 973px. Leave 7px
+   above the wider locale before desktop, and use the same limit for fallback. */
+@media (max-width: 979.98px) {
+  @supports selector(:popover-open) {
+    :root {
+      --jk-bar-gap: calc(max(8px, env(safe-area-inset-top, 0px)) - env(safe-area-inset-top, 0px));
+    }
+    nav.site-nav.jk-top {
+      /* R = 28.5px; the glyph top at 13.7px needs 4.14 + 14px. */
+      top: max(8px, env(safe-area-inset-top));
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    nav.site-nav .jk-mark { margin: 0; margin-right: auto; }
+    nav.site-nav [data-jk-theme-switch] { margin-left: 0; margin-right: 0; }
+    nav.site-nav .nav-menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 10px;
+      border: 0;
+      border-radius: var(--jk-r-pill);
+      background: transparent;
+      color: var(--jk-ink-2);
+      font: 600 13px/1 var(--jk-font);
+      cursor: pointer;
+    }
+    nav.site-nav .nav-menu-toggle:focus-visible {
+      outline: 2px solid var(--jk-focus);
+      outline-offset: 2px;
+    }
+    nav.site-nav .nav-row[popover] {
+      display: none;
+      position: fixed;
+      inset: auto 0 auto;
+      top: calc(max(8px, env(safe-area-inset-top)) + var(--site-nav-height) + 8px);
+      margin: 0 auto;
+      width: min(var(--jk-max), calc(100% - 2 * var(--jk-page-x)));
+      height: auto;
+      max-height: calc(100dvh - 90px);
+      overflow: auto;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 6px;
+      background: var(--jk-surface-2);
+      color: inherit;
+      border: 1px solid var(--jk-hair-2);
+      border-radius: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--jk-d-2) var(--jk-ease-out),
+        overlay var(--jk-d-2) allow-discrete, display var(--jk-d-2) allow-discrete;
+    }
+    /* Where supported, use the actual bar edge rather than its height token. */
+    @supports (anchor-name: --site-nav) and (top: anchor(--site-nav bottom)) {
+      nav.site-nav { anchor-name: --site-nav; }
+      nav.site-nav .nav-row[popover] { top: calc(anchor(--site-nav bottom) + 8px); }
+    }
+    nav.site-nav .nav-row[popover]:popover-open {
+      display: flex;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    @starting-style {
+      nav.site-nav .nav-row[popover]:popover-open { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      nav.site-nav .nav-row[popover] { transition: none; }
+    }
+    nav.site-nav .nav-links { flex: none; flex-direction: column; }
+    nav.site-nav .nav-links li { width: 100%; }
+    nav.site-nav.jk-top .nav-links a.jk-sw {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 14px;
+    }
+    nav.site-nav .lang-switch { margin: 0; }
+    nav.site-nav .nav-bar-label { display: none; }
+    nav.site-nav .nav-menu-label { display: inline; }
   }
-  nav.site-nav:not(.has-menu).jk-top {
-    flex-wrap: wrap;
-    width: min(var(--jk-max), calc(100% - 2 * var(--jk-page-x)));
-    top: max(8px, env(safe-area-inset-top));
-    gap: 2px 6px;
-    padding: 4px 6px 4px 10px;
+  @supports not selector(:popover-open) {
+    :root { --jk-bar-h: 104px; }
+    nav.site-nav.jk-top {
+      flex-wrap: wrap;
+      gap: 2px 6px;
+      padding: 4px 6px 4px 10px;
+    }
+    /* R = 51.5px; at glyph top y = 13.7px the curve intrudes 16.52px.
+       ceil(16.52 + 14) = 31px; 32px allows for font rasterization.
+       Top row only: 10 + 22 = 32px left, 6 + 26 = 32px right. */
+    nav.site-nav .jk-mark { order: 1; margin-left: 22px; margin-right: 0; flex: 1 1 auto; }
+    nav.site-nav [data-jk-theme-switch] { order: 2; margin-left: auto; margin-right: 26px; flex: 0 0 auto; }
+    nav.site-nav .nav-row[popover] {
+      display: flex;
+      order: 3;
+      flex: 1 0 100%;
+      align-items: center;
+      min-width: 0;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      color: inherit;
+      background: transparent;
+    }
+    nav.site-nav .nav-links {
+      order: 0;
+      flex: 1 1 auto;
+      min-width: 0;
+      width: auto;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+    nav.site-nav .lang-switch { order: 1; flex: none; margin-left: 0; }
+    nav.site-nav.jk-top .nav-links a.jk-sw { padding: 6px 8px; }
   }
-  /* R = 51.5px; at glyph top y = 13.7px the curve intrudes 16.52px.
-     ceil(16.52 + 14) = 31px; 32px allows for font rasterization.
-     Top row only: 10 + 22 = 32px left, 6 + 26 = 32px right; row two keeps its padding. */
-  nav.site-nav:not(.has-menu) .jk-mark { order: 1; margin-left: 22px; margin-right: 0; flex: 1 1 auto; }
-  nav.site-nav:not(.has-menu) [data-jk-theme-switch] { order: 2; margin-left: auto; margin-right: 26px; flex: 0 0 auto; }
-  nav.site-nav:not(.has-menu) .nav-row {
-    display: flex;
-    order: 3;
-    flex: 1 0 100%;
-    align-items: center;
-    min-width: 0;
-    gap: 4px;
-  }
-  nav.site-nav:not(.has-menu) .nav-links {
-    order: 0;
-    flex: 1 1 auto;
-    min-width: 0;
-    width: auto;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-  }
-  nav.site-nav:not(.has-menu) .lang-switch { order: 1; flex: none; margin-left: 0; }
-  nav.site-nav:not(.has-menu) .nav-links a.jk-sw { padding: 6px 8px; }
 }
 
+@media (max-width: 359.98px) {
+  @supports selector(:popover-open) {
+    nav.site-nav.jk-top { flex-wrap: wrap; row-gap: var(--jk-s1); column-gap: var(--jk-s2);
+      padding-left: var(--jk-s5); padding-right: var(--jk-s5); --r: var(--jk-r-l); }
+    nav.site-nav .jk-mark { order: 1; }
+    nav.site-nav .nav-menu-toggle { order: 2; margin-left: auto; }
+    nav.site-nav [data-jk-theme-switch] { order: 3; flex: 0 0 100%; display: flex; justify-content: center; margin: 0; }
+    nav.site-nav [data-jk-theme-switch] .jk-thsw { width: auto; }
+    nav.site-nav .nav-row[popover] { max-height: calc(100dvh - max(8px, env(safe-area-inset-top)) - 120px); }
 
-nav.site-nav.jk-top.has-menu.is-compact {
-  /* R = 28.5px; the glyph top at 13.7px needs 4.14 + 14px. */
-  flex-wrap: nowrap;
-  padding-left: 20px;
-  padding-right: 20px;
+    @supports not ((anchor-name: --site-nav) and (top: anchor(--site-nav bottom))) {
+      nav.site-nav .nav-row[popover] { top: calc(max(8px, env(safe-area-inset-top)) + 112px); }
+    }
+  }
 }
-nav.site-nav.has-menu.is-compact .jk-mark { margin: 0; margin-right: auto; }
-nav.site-nav.has-menu.is-compact [data-jk-theme-switch] { margin-right: 0; }
-nav.site-nav.has-menu.is-compact .nav-menu-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 6px 10px;
-  border: 0;
-  border-radius: var(--jk-r-pill);
-  background: transparent;
-  color: var(--jk-ink-2);
-  font: 600 13px/1 var(--jk-font);
-  cursor: pointer;
-}
-nav.site-nav.has-menu.is-compact .nav-menu-toggle:focus-visible {
-  outline: 2px solid var(--jk-focus);
-  outline-offset: 2px;
-}
-nav.site-nav.has-menu.is-compact .nav-row {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  right: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0;
-  padding: 6px;
-  background: var(--jk-surface-2);
-  border: 1px solid var(--jk-hair-2);
-  border-radius: 14px;
-  max-height: calc(100dvh - 90px);
-  overflow-y: auto;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity var(--jk-d-2) var(--jk-ease-out);
-}
-nav.site-nav.has-menu.is-compact.is-menu-open .nav-row,
-nav.site-nav.has-menu.is-compact.is-menu-closing .nav-row { visibility: visible; }
-nav.site-nav.has-menu.is-compact.is-menu-open .nav-row { opacity: 1; pointer-events: auto; }
-nav.site-nav.has-menu.is-compact .nav-links { flex: none; flex-direction: column; overflow: visible; }
-nav.site-nav.has-menu.is-compact .nav-links li { width: 100%; }
-nav.site-nav.jk-top.has-menu.is-compact .nav-links a.jk-sw {
-  width: 100%;
-  min-height: 44px;
-  padding: 0 14px;
-}
-nav.site-nav.has-menu.is-compact .lang-switch { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-delay: 0ms !important; animation-delay: 0ms !important; }
-  nav.site-nav.has-menu.is-compact .nav-row { transition: none; }
 }
 
-@media (max-width: 480px) {
-  /* Reserve room for the controls and up to three rows of whole labels. */
-  :root:has(nav.site-nav:not(.has-menu)) { --jk-bar-h: 192px; }
-  nav.site-nav:not(.has-menu) .nav-row { align-items: flex-start; }
-  nav.site-nav:not(.has-menu) .nav-links {
-    flex-wrap: wrap;
-    overflow: visible;
-  }
-  nav.site-nav:not(.has-menu) .nav-links li { flex: none; }
-  nav.site-nav.jk-top:not(.has-menu) .nav-links a.jk-sw {
-    padding: 6px 6px;
-    white-space: nowrap;
+@supports not selector(:popover-open) {
+  @media (max-width: 480px) {
+    /* Reserve room for the controls and up to three rows of whole labels. */
+    :root { --jk-bar-h: 192px; }
+    nav.site-nav .nav-row[popover] { align-items: flex-start; flex-wrap: wrap; }
+    nav.site-nav .nav-links {
+      /* Give whole labels room before fitting the language switch alongside. */
+      min-width: min(100%, 12rem);
+      flex-basis: 0;
+      flex-wrap: wrap;
+      overflow: visible;
+    }
+    nav.site-nav .nav-links li { flex: none; }
+    nav.site-nav.jk-top .nav-links a.jk-sw {
+      padding: 6px 6px;
+      white-space: nowrap;
+    }
   }
 }
 
