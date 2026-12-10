@@ -19,7 +19,7 @@ class HubTests(unittest.TestCase):
  def setUpClass(cls):
   cls.routes=json.loads((P/'routes.json').read_text());cls.hub=json.loads((P/'data/hub.json').read_text());cls.versions={f.stem:json.loads(f.read_text()) for f in (P/'data/versions').glob('*.json')}
  def test_every_page_has_equivalent_languages(self):
-  self.assertEqual(len(self.routes),56)
+  self.assertEqual(len(self.routes),58)
   # Localized slugs: the collection lives at /it/collezione/ and /en/collection/.
   slug={'it':{'collection/':'collezione/'},'en':{'collezione/':'collection/'}}
   local=lambda l,rest:slug[l].get(rest,rest)
@@ -86,7 +86,7 @@ class HubTests(unittest.TestCase):
   self.assertEqual({n:q for n,q in new['sideboard'].items() if n!='Torpor Orb'},{n:q for n,q in old['sideboard'].items() if n!='Warg Tactics'})
   self.assertEqual(old['sideboard']['Warg Tactics'],2)
   deck=next(d for d in self.hub['decks'] if d['id']=='mono-green-landfall')
-  self.assertEqual(deck['latest_version'],'mono-green-2026-11-27')
+  self.assertEqual(deck['latest_version'],'mono-green-2026-12-10')
   self.assertNotEqual(deck['latest_version'],new['id'])
   event=next(e for e in self.hub['events'] if e['id']=='torpor-orb-update-2026-10-01')
   self.assertEqual((event['version_id'],event['status'],event['version_relation']),(new['id'],'preparation','prepared'))
@@ -104,7 +104,7 @@ class HubTests(unittest.TestCase):
   event=self.hub['events'][0]
   self.assertEqual((event['id'],event['date'],event['status'],event['venue']),('star-trek-prerelease-2026-11-07','2026-11-07','reported','Golden Store Talenti'))
   self.assertIsNone(event['deck_id']);self.assertIsNone(event['version_id']);self.assertEqual(event['version_relation'],'unknown')
-  self.assertEqual(self.hub['updated'],'2026-11-29')
+  self.assertEqual(self.hub['updated'],'2026-12-10')
   paragraphs=[
    'Al Golden Store Talenti ho chiuso con un pareggio 1-1, due sconfitte per 0-2 e un bye nell’ultimo turno.',
    'Ho costruito un bianco-blu-nero attorno a Regina Borg, Odio Ereditario (Trio di Sen), puntando su artefatti e astronavi. Ripensandoci, nei tre colori avevo poche carte davvero forti, mentre avevo lasciato fuori 4–5 rare verdi. Avrei potuto esplorare verde-bianco o verde-bianco-blu; quattro colori mi sembravano troppo diluiti.',
@@ -146,7 +146,8 @@ class HubTests(unittest.TestCase):
   self.assertEqual([e['id'] for e in self.hub['events']],['star-trek-prerelease-2026-11-07','league-talenti-2026-10-16','torpor-orb-update-2026-10-01','reality-fracture-prerelease-2026-09-25','galactus-2026-09-11','galactus-preparation-2026-09-10','fnm-2026-03-13'])
   self.assertIn('1° ottobre',new['note']['it']);self.assertIn('October 1, 2026',new['note']['en'])
   deck=next(d for d in self.hub['decks'] if d['id']=='mono-green-landfall')
-  self.assertEqual(deck['latest_version'],new['id'])
+  self.assertIn(new['id'],self.hub['version_ids'])
+  self.assertNotEqual(deck['latest_version'],new['id'])
   for lang,when in [('it','27 nov 2026'),('en','Nov 27, 2026')]:
    page=(D/lang/'decks/mono-green-landfall/index.html').read_text()
    version=(D/lang/'decks/mono-green-landfall/versions/mono-green-2026-11-27/index.html').read_text()
@@ -157,6 +158,31 @@ class HubTests(unittest.TestCase):
    names={c['name'] for b in boards for c in b}
    for card in ['Hard-Hitting Question','Pick Your Poison','Glorious Decay',"Archdruid's Charm",'Sandman, Shifting Scoundrel','Warg Tactics','Torpor Orb','Lumbering Worldwagon','Ouroboroid']:self.assertIn(card,names)
    for card in ["Meltstrider's Resolve",'Elven Passage','Surrak, Elusive Hunter','Webstrike Elite']:self.assertNotIn(card,names)
+ def test_december_10_list_replaces_november_27(self):
+  new=self.versions['mono-green-2026-12-10'];old=self.versions['mono-green-2026-11-27']
+  self.assertEqual((new['date'],new['status'],new['counts']['main'],new['counts']['side']),('2026-12-10','current',60,15))
+  self.assertEqual(sum(new['mainboard'].values()),60);self.assertEqual(sum(new['sideboard'].values()),15)
+  expected=dict(old['mainboard']);self.assertEqual(expected.pop('Torpor Orb'),2);expected['Karn, Argent Defender']=2
+  self.assertEqual(new['mainboard'],expected)
+  self.assertEqual(new['sideboard'],old['sideboard'])
+  self.assertNotIn('Torpor Orb',new['mainboard']);self.assertNotIn('Torpor Orb',new['sideboard'])
+  self.assertEqual(old['status'],'current');self.assertIn(old['id'],self.hub['version_ids']);self.assertEqual(self.hub['version_ids'][0],new['id'])
+  self.assertIn('Karn, Argent Defender al posto di 2 Torpor Orb (stesso effetto statico, non tocca il landfall)',new['note']['it'])
+  self.assertIn('Karn, Argent Defender replaces 2 Torpor Orb (same static effect, does not affect landfall)',new['note']['en'])
+  self.assertIn('27 novembre',new['note']['it']);self.assertIn('November 27, 2026',new['note']['en'])
+  deck=next(d for d in self.hub['decks'] if d['id']=='mono-green-landfall')
+  self.assertEqual(deck['latest_version'],new['id'])
+  self.assertEqual(self.hub['updated'],'2026-12-10')
+  for lang,when in [('it','10 dic 2026'),('en','Dec 10, 2026')]:
+   page=(D/lang/'decks/mono-green-landfall/index.html').read_text()
+   version=(D/lang/'decks/mono-green-landfall/versions/mono-green-2026-12-10/index.html').read_text()
+   self.assertIn(when,page);self.assertIn('/versions/mono-green-2026-12-10/',page);self.assertIn('/versions/mono-green-2026-11-27/',page)
+   self.assertIn('60 + 15',version);self.assertIn('Karn, Argent Defender al posto di 2 Torpor Orb' if lang=='it' else 'Karn, Argent Defender replaces 2 Torpor Orb',version)
+   boards=[json.loads(b) for b in re.findall(r'<script type="application/json" class="card-data">(.*?)</script>',version)]
+   self.assertEqual([sum(c['quantity'] for c in b) for b in boards],[60,15])
+   main={c['name']:c['quantity'] for c in boards[0]};side={c['name']:c['quantity'] for c in boards[1]}
+   self.assertEqual(main,new['mainboard']);self.assertEqual(side,new['sideboard'])
+   self.assertEqual(main['Karn, Argent Defender'],2);self.assertNotIn('Torpor Orb',main);self.assertNotIn('Torpor Orb',side)
  def test_league_report_2026_10_16(self):
   event=next(e for e in self.hub['events'] if e['id']=='league-talenti-2026-10-16');self.assertEqual((event['id'],event['date'],event['status']),('league-talenti-2026-10-16','2026-10-16','reported'))
   self.assertEqual((event['version_id'],event['version_relation']),('mono-green-2026-10-01-torpor','played'))
