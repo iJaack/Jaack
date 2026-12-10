@@ -379,6 +379,7 @@ test('site code uses top clearance everywhere and contains no old dark ramp or p
   assert.match(stripComments(css), /@supports not selector\(:popover-open\) \{\s*@media \(max-width: 480px\) \{\s*:root \{ --jk-bar-h: 192px; \}/);
   assert.match(css, /--jk-bar-h: 61px;/);
   assert.match(css, /--jk-bar-h: 57px;/);
+  assert.match(css, /--site-nav-height: calc\(var\(--jk-bar-h\) - 1px\);/);
   assert.match(css, /--jk-bar-h: 192px;/);
   assert.match(css, /--jk-bar-gap: calc\(max\(8px, env\(safe-area-inset-top, 0px\)\) - env\(safe-area-inset-top, 0px\)\);/);
   assert.match(read('assets/css/site-structure.css'), /scroll-margin-top: var\(--jk-top-clearance\)/);
@@ -391,7 +392,7 @@ test('measured compact sheet uses tokens, 44px links and a Forma opacity fade', 
   const compact = compactMenuCss(css);
   const sheet = compact.match(/nav\.site-nav \.nav-row\[popover\]\s*\{([^}]+)\}/)[1];
   for (const rule of ['position: fixed;', 'inset: auto 0 auto;', 'margin: 0 auto;',
-    'top: calc(max(8px, env(safe-area-inset-top)) + var(--jk-bar-h) + 8px);',
+    'top: calc(max(8px, env(safe-area-inset-top)) + var(--site-nav-height) + 8px);',
     'width: min(var(--jk-max), calc(100% - 2 * var(--jk-page-x)));',
     'background: var(--jk-surface-2);', 'border: 1px solid var(--jk-hair-2);',
     'border-radius: 14px;', 'padding: 6px;', 'opacity: 0;', 'max-height: calc(100dvh - 90px);',

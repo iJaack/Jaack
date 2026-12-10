@@ -35,6 +35,8 @@
 }
 
 nav.site-nav.jk-top {
+  /* The clearance token rounds the painted single-row height up by 1px. */
+  --site-nav-height: calc(var(--jk-bar-h) - 1px);
   width: min(var(--jk-max), calc(100% - 2 * var(--jk-page-x)));
   flex-wrap: nowrap;
   gap: 8px;
@@ -149,7 +151,7 @@ nav.site-nav .jk-thsw { width: 100%; }
     position: fixed;
     inset: calc(10px + env(safe-area-inset-top, 0px)) 0 auto;
     width: min(var(--jk-max), calc(100% - 2 * var(--jk-page-x)));
-    height: calc(var(--jk-bar-h) - 1px);
+    height: var(--site-nav-height);
     margin: 0 auto;
     padding: 0 calc(26px + var(--site-theme-width)) 0 116px;
     border: 0;
@@ -244,7 +246,7 @@ nav.site-nav .jk-thsw { width: 100%; }
       display: none;
       position: fixed;
       inset: auto 0 auto;
-      top: calc(max(8px, env(safe-area-inset-top)) + var(--jk-bar-h) + 8px);
+      top: calc(max(8px, env(safe-area-inset-top)) + var(--site-nav-height) + 8px);
       margin: 0 auto;
       width: min(var(--jk-max), calc(100% - 2 * var(--jk-page-x)));
       height: auto;
@@ -343,6 +345,7 @@ nav.site-nav .jk-thsw { width: 100%; }
     nav.site-nav .nav-links {
       /* Give whole labels room before fitting the language switch alongside. */
       min-width: min(100%, 12rem);
+      flex-basis: 0;
       flex-wrap: wrap;
       overflow: visible;
     }
