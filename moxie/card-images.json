@@ -1730,5 +1730,16 @@
         "small": "https://cards.scryfall.io/small/front/f/5/f58cfb23-4d99-4133-bf4b-d7e7c7d17cea.jpg?1783912863"
       }
     ]
+  },
+  "Karn, Argent Defender": {
+    "name": "Karn, Argent Defender",
+    "url": "https://scryfall.com/card/fra/279/karn-argent-defender",
+    "faces": [
+      {
+        "name": "Karn, Argent Defender",
+        "image": "https://cards.scryfall.io/normal/front/1/e/1ebbbddb-2dc3-4194-b72b-13bcebe2ab89.jpg?1788878301",
+        "small": "https://cards.scryfall.io/small/front/1/e/1ebbbddb-2dc3-4194-b72b-13bcebe2ab89.jpg?1788878301"
+      }
+    ]
   }
 }
