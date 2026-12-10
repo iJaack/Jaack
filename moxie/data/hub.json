@@ -11,13 +11,13 @@
         "it": "Standard",
         "en": "Standard"
       },
-      "latest_version": "mono-green-2026-12-10",
+      "latest_version": "mono-green-2026-12-10b",
       "aliases": [
         "The Last Stand"
       ],
       "summary": {
-        "it": "Gioco Standard Mono Green Landfall online su Endstep. La lista del 10 dicembre 2026 sostituisce quella del 27 novembre: Karn, Argent Defender al posto di 2 Torpor Orb. Il piano resta da 60 + 15.",
-        "en": "I play Standard Mono Green Landfall online on Endstep. The December 10, 2026 list replaces the November 27 list: Karn, Argent Defender replaces 2 Torpor Orb. The plan stays at 60 + 15."
+        "it": "Gioco Standard Mono Green Landfall online su Endstep. La lista del 10 dicembre 2026 aggiornata dalle foto sostituisce quella precedente dello stesso giorno: +3 Carnivorous Cultivator, 4ª Icetill Explorer; fuori Shared Roots, Warg Tactics dal main e Ouroboroid dalla side; una Sapling Nursery passa in side. Il piano resta da 60 + 15.",
+        "en": "I play Standard Mono Green Landfall online on Endstep. The December 10, 2026 list updated from deck photos replaces the earlier list from the same day: +3 Carnivorous Cultivator, 4th Icetill Explorer; Shared Roots and main Warg Tactics out, Ouroboroid out of the side; one Sapling Nursery moves to the side. The plan stays at 60 + 15."
       },
       "story": {
         "it": "L’archivio locale collega Bending Aggro e The Last Stand all’attuale Mono Green. Qui le liste datate restano separate, così una modifica futura non riscrive il passato. Oggi gioco Standard online su Endstep e Modern il mercoledì al Golden Store Talenti, a Roma, sul piano Eldrazi Tron.",
@@ -392,6 +392,7 @@
   ],
   "updated": "2026-12-10",
   "version_ids": [
+    "mono-green-2026-12-10b",
     "mono-green-2026-12-10",
     "mono-green-2026-11-27",
     "mono-green-2026-10-01-torpor",

@@ -1741,5 +1741,16 @@
         "small": "https://cards.scryfall.io/small/front/1/e/1ebbbddb-2dc3-4194-b72b-13bcebe2ab89.jpg?1788878301"
       }
     ]
+  },
+  "Carnivorous Cultivator // Enroot": {
+    "name": "Carnivorous Cultivator // Enroot",
+    "url": "https://scryfall.com/card/fra/430/carnivorous-cultivator-enroot",
+    "faces": [
+      {
+        "name": "Carnivorous Cultivator // Enroot",
+        "image": "https://cards.scryfall.io/normal/front/b/0/b06313ea-bf64-407b-878a-a2764055c851.jpg?1790137355",
+        "small": "https://cards.scryfall.io/small/front/b/0/b06313ea-bf64-407b-878a-a2764055c851.jpg?1790137355"
+      }
+    ]
   }
 }

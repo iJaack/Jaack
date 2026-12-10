@@ -1,0 +1,49 @@
+{
+  "counts": {
+    "main": 60,
+    "side": 15
+  },
+  "date": "2026-12-10",
+  "deck_id": "mono-green-landfall",
+  "id": "mono-green-2026-12-10b",
+  "label": {
+    "it": "La lista del 10 dicembre, dalle foto",
+    "en": "The December 10 list, from the photos"
+  },
+  "mainboard": {
+    "Ba Sing Se": 3,
+    "Carnivorous Cultivator // Enroot": 3,
+    "Demolition Field": 1,
+    "Earthbender Ascension": 4,
+    "Escape Tunnel": 3,
+    "Esper Origins // Summon: Esper Maduin": 2,
+    "Fabled Passage": 4,
+    "Forest": 14,
+    "Hard-Hitting Question": 2,
+    "Icetill Explorer": 4,
+    "Karn, Argent Defender": 2,
+    "Llanowar Elves": 4,
+    "Mightform Harmonizer": 3,
+    "Mossborn Hydra": 3,
+    "Pick Your Poison": 2,
+    "Sapling Nursery": 2,
+    "Sazh's Chocobo": 4
+  },
+  "note": {
+    "it": "Lista aggiornata dalle foto del mazzo: +3 Carnivorous Cultivator, 4ª Icetill Explorer; fuori Shared Roots, Warg Tactics dal main e Ouroboroid dalla side; una Sapling Nursery passa in side.",
+    "en": "Updated from deck photos: +3 Carnivorous Cultivator, 4th Icetill Explorer; Shared Roots and main Warg Tactics out, Ouroboroid out of the side; one Sapling Nursery moves to the side."
+  },
+  "sideboard": {
+    "Archdruid's Charm": 2,
+    "Common Goal": 1,
+    "Esper Origins // Summon: Esper Maduin": 1,
+    "Glorious Decay": 2,
+    "Leatherhead, Swamp Stalker": 3,
+    "Lumbering Worldwagon": 1,
+    "Sandman, Shifting Scoundrel": 1,
+    "Sapling Nursery": 2,
+    "Soul-Guide Lantern": 1,
+    "Warg Tactics": 1
+  },
+  "status": "current"
+}

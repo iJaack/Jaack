@@ -19,7 +19,7 @@ class HubTests(unittest.TestCase):
  def setUpClass(cls):
   cls.routes=json.loads((P/'routes.json').read_text());cls.hub=json.loads((P/'data/hub.json').read_text());cls.versions={f.stem:json.loads(f.read_text()) for f in (P/'data/versions').glob('*.json')}
  def test_every_page_has_equivalent_languages(self):
-  self.assertEqual(len(self.routes),58)
+  self.assertEqual(len(self.routes),60)
   # Localized slugs: the collection lives at /it/collezione/ and /en/collection/.
   slug={'it':{'collection/':'collezione/'},'en':{'collezione/':'collection/'}}
   local=lambda l,rest:slug[l].get(rest,rest)
@@ -86,7 +86,7 @@ class HubTests(unittest.TestCase):
   self.assertEqual({n:q for n,q in new['sideboard'].items() if n!='Torpor Orb'},{n:q for n,q in old['sideboard'].items() if n!='Warg Tactics'})
   self.assertEqual(old['sideboard']['Warg Tactics'],2)
   deck=next(d for d in self.hub['decks'] if d['id']=='mono-green-landfall')
-  self.assertEqual(deck['latest_version'],'mono-green-2026-12-10')
+  self.assertEqual(deck['latest_version'],'mono-green-2026-12-10b')
   self.assertNotEqual(deck['latest_version'],new['id'])
   event=next(e for e in self.hub['events'] if e['id']=='torpor-orb-update-2026-10-01')
   self.assertEqual((event['version_id'],event['status'],event['version_relation']),(new['id'],'preparation','prepared'))
@@ -166,12 +166,12 @@ class HubTests(unittest.TestCase):
   self.assertEqual(new['mainboard'],expected)
   self.assertEqual(new['sideboard'],old['sideboard'])
   self.assertNotIn('Torpor Orb',new['mainboard']);self.assertNotIn('Torpor Orb',new['sideboard'])
-  self.assertEqual(old['status'],'current');self.assertIn(old['id'],self.hub['version_ids']);self.assertEqual(self.hub['version_ids'][0],new['id'])
+  self.assertEqual(old['status'],'current');self.assertIn(old['id'],self.hub['version_ids']);self.assertIn(new['id'],self.hub['version_ids']);self.assertNotEqual(self.hub['version_ids'][0],new['id'])
   self.assertIn('Karn, Argent Defender al posto di 2 Torpor Orb (stesso effetto statico, non tocca il landfall)',new['note']['it'])
   self.assertIn('Karn, Argent Defender replaces 2 Torpor Orb (same static effect, does not affect landfall)',new['note']['en'])
   self.assertIn('27 novembre',new['note']['it']);self.assertIn('November 27, 2026',new['note']['en'])
   deck=next(d for d in self.hub['decks'] if d['id']=='mono-green-landfall')
-  self.assertEqual(deck['latest_version'],new['id'])
+  self.assertNotEqual(deck['latest_version'],new['id'])
   self.assertEqual(self.hub['updated'],'2026-12-10')
   for lang,when in [('it','10 dic 2026'),('en','Dec 10, 2026')]:
    page=(D/lang/'decks/mono-green-landfall/index.html').read_text()
@@ -183,6 +183,41 @@ class HubTests(unittest.TestCase):
    main={c['name']:c['quantity'] for c in boards[0]};side={c['name']:c['quantity'] for c in boards[1]}
    self.assertEqual(main,new['mainboard']);self.assertEqual(side,new['sideboard'])
    self.assertEqual(main['Karn, Argent Defender'],2);self.assertNotIn('Torpor Orb',main);self.assertNotIn('Torpor Orb',side)
+ def test_december_10_photo_list_replaces_earlier_december_10(self):
+  new=self.versions['mono-green-2026-12-10b'];old=self.versions['mono-green-2026-12-10']
+  self.assertEqual((new['date'],new['status'],new['counts']['main'],new['counts']['side']),('2026-12-10','current',60,15))
+  self.assertEqual(sum(new['mainboard'].values()),60);self.assertEqual(sum(new['sideboard'].values()),15)
+  expected=dict(old['mainboard']);self.assertEqual(expected.pop('Shared Roots'),2);self.assertEqual(expected.pop('Warg Tactics'),1)
+  expected['Icetill Explorer']=4;expected['Sapling Nursery']=2;expected['Carnivorous Cultivator // Enroot']=3
+  self.assertEqual(new['mainboard'],expected)
+  side=dict(old['sideboard']);self.assertEqual(side.pop('Ouroboroid'),1);side['Sapling Nursery']=2
+  self.assertEqual(new['sideboard'],side)
+  self.assertEqual(new['sideboard']['Warg Tactics'],1)
+  self.assertNotIn('Shared Roots',new['mainboard']);self.assertNotIn('Shared Roots',new['sideboard'])
+  self.assertNotIn('Warg Tactics',new['mainboard']);self.assertNotIn('Ouroboroid',new['mainboard']);self.assertNotIn('Ouroboroid',new['sideboard'])
+  self.assertEqual(old['status'],'current');self.assertIn(old['id'],self.hub['version_ids']);self.assertEqual(self.hub['version_ids'][0],new['id'])
+  self.assertEqual(new['note']['it'],'Lista aggiornata dalle foto del mazzo: +3 Carnivorous Cultivator, 4ª Icetill Explorer; fuori Shared Roots, Warg Tactics dal main e Ouroboroid dalla side; una Sapling Nursery passa in side.')
+  self.assertEqual(new['note']['en'],'Updated from deck photos: +3 Carnivorous Cultivator, 4th Icetill Explorer; Shared Roots and main Warg Tactics out, Ouroboroid out of the side; one Sapling Nursery moves to the side.')
+  deck=next(d for d in self.hub['decks'] if d['id']=='mono-green-landfall')
+  self.assertEqual(deck['latest_version'],new['id'])
+  self.assertEqual(self.hub['updated'],'2026-12-10')
+  for lang,previous in [('it','Rispetto alla versione precedente'),('en','Compared with the previous version')]:
+   page=(D/lang/'decks/mono-green-landfall/index.html').read_text()
+   version=(D/lang/'decks/mono-green-landfall/versions/mono-green-2026-12-10b/index.html').read_text()
+   self.assertIn('10 dic 2026' if lang=='it' else 'Dec 10, 2026',page)
+   self.assertIn('/versions/mono-green-2026-12-10b/',page);self.assertIn('/versions/mono-green-2026-12-10/',page)
+   self.assertIn('60 + 15',version);self.assertIn(new['note'][lang],version)
+   href=f'/{lang}/decks/mono-green-landfall/versions/mono-green-2026-12-10/'
+   self.assertIn(f'{previous}: <a class="" href="{href}">',version)
+   self.assertIn('+3 Carnivorous Cultivator // Enroot, +1 Icetill Explorer',version)
+   self.assertIn('−1 Sapling Nursery, −2 Shared Roots, −1 Warg Tactics',version)
+   self.assertIn('+1 Sapling Nursery',version);self.assertIn('−1 Ouroboroid',version)
+   boards=[json.loads(b) for b in re.findall(r'<script type="application/json" class="card-data">(.*?)</script>',version)]
+   self.assertEqual([sum(c['quantity'] for c in b) for b in boards],[60,15])
+   main={c['name']:c['quantity'] for c in boards[0]};sideboard={c['name']:c['quantity'] for c in boards[1]}
+   self.assertEqual(main,new['mainboard']);self.assertEqual(sideboard,new['sideboard'])
+   self.assertEqual((main['Carnivorous Cultivator // Enroot'],main['Icetill Explorer'],main['Sapling Nursery']),(3,4,2))
+   self.assertEqual(sideboard['Sapling Nursery'],2);self.assertEqual(sideboard['Warg Tactics'],1)
  def test_league_report_2026_10_16(self):
   event=next(e for e in self.hub['events'] if e['id']=='league-talenti-2026-10-16');self.assertEqual((event['id'],event['date'],event['status']),('league-talenti-2026-10-16','2026-10-16','reported'))
   self.assertEqual((event['version_id'],event['version_relation']),('mono-green-2026-10-01-torpor','played'))
