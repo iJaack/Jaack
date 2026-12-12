@@ -180,6 +180,77 @@
   ],
   "events": [
     {
+      "id": "league-talenti-2026-12-11",
+      "date": "2026-12-11",
+      "title": {
+        "it": "Lega Standard al Golden Store Talenti — 11 dicembre",
+        "en": "Standard league at Golden Store Talenti — December 11"
+      },
+      "venue": "Golden Store Talenti",
+      "deck_id": "mono-green-landfall",
+      "version_id": "mono-green-2026-12-10b",
+      "status": "reported",
+      "result": {
+        "it": "1 vittoria, 2 sconfitte",
+        "en": "1 win, 2 losses"
+      },
+      "summary": {
+        "it": "Tre round di lega Standard: ho perso il primo, vinto il secondo e perso il terzo, chiudendo 1–2. Era la prima serata con la lista del 10 dicembre (12-10b), quella con i due Karn, Argent Defender nel main.",
+        "en": "Three rounds of Standard league: I lost the first, won the second and lost the third, finishing 1–2. It was the first night with the December 10 list (12-10b), the one with the two Karn, Argent Defender in the main deck."
+      },
+      "notes": [
+        {
+          "it": "Primo round, perso 2–0 contro 4c control.",
+          "en": "Round one, lost 2–0 to 4c control."
+        },
+        {
+          "it": "Secondo round, vinto 2–1, di nuovo contro 4c control. Ho vinto perché l’avversario non ha trovato Jeskai Revelation entro il turno 7.",
+          "en": "Round two, won 2–1, again against 4c control. I won because my opponent did not find Jeskai Revelation by turn 7."
+        },
+        {
+          "it": "Terzo round, perso 2–0 contro una versione di Izzet Prowess.",
+          "en": "Round three, lost 2–0 to a version of Izzet Prowess."
+        },
+        {
+          "it": "I due Karn, Argent Defender sono serviti a poco contro questi matchup.",
+          "en": "The two Karn, Argent Defender did little against these matchups."
+        },
+        {
+          "it": "Il problema: le terre",
+          "en": "The problem: lands"
+        },
+        {
+          "it": "Il problema principale è stato pescare poche terre: in 4 partite su 7, dal turno tre in poi sono rimasto fermo a due terre, e così Earthbender Ascension e altre carte sono rimaste bloccate in mano.",
+          "en": "The main problem was not drawing lands: in 4 of 7 games I was stuck on two lands from turn three onward, which locked Earthbender Ascension and other cards in my hand."
+        },
+        {
+          "it": "Eppure la 12-10b di terre ne ha già 25 su 60: 14 Forest, 4 Fabled Passage, 3 Ba Sing Se, 3 Escape Tunnel e 1 Demolition Field, più 4 Llanowar Elves.",
+          "en": "And 12-10b already runs 25 lands in 60: 14 Forest, 4 Fabled Passage, 3 Ba Sing Se, 3 Escape Tunnel and 1 Demolition Field, plus 4 Llanowar Elves."
+        },
+        {
+          "it": "Cosa provo a cambiare",
+          "en": "What I’ll try"
+        },
+        {
+          "it": "Tre idee, tutte con carte che ho già in collezione, quindi a costo zero:",
+          "en": "Three ideas, all with cards I already own, so at zero cost:"
+        },
+        {
+          "it": "Bushwhack (priorità alta, circa €0,12, ne ho 3 foil): per un mana cerca una Forest, oppure fa combattere una creatura. Al posto delle 2 Sapling Nursery del main.",
+          "en": "Bushwhack (high priority, about €0.12, I have 3 foil): one mana to fetch a Forest, or a fight. In place of the 2 Sapling Nursery in the main deck."
+        },
+        {
+          "it": "Shared Roots (priorità media, circa €0,52, ne ho 4): per due mana mette una terra base in campo, quindi rampa e landfall nello stesso turno.",
+          "en": "Shared Roots (medium priority, about €0.52, I have 4): two mana to put a basic land onto the battlefield, so ramp and landfall in the same turn."
+        },
+        {
+          "it": "Una 26ª terra (priorità bassa): la quarta Escape Tunnel al posto di una Esper Origins, solo se le prime due non bastano.",
+          "en": "A 26th land (low priority): the fourth Escape Tunnel instead of one Esper Origins, only if the first two aren’t enough."
+        }
+      ],
+      "version_relation": "played"
+    },
+    {
       "id": "star-trek-prerelease-2026-11-07",
       "date": "2026-11-07",
       "title": {

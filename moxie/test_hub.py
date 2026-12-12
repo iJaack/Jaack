@@ -19,7 +19,7 @@ class HubTests(unittest.TestCase):
  def setUpClass(cls):
   cls.routes=json.loads((P/'routes.json').read_text());cls.hub=json.loads((P/'data/hub.json').read_text());cls.versions={f.stem:json.loads(f.read_text()) for f in (P/'data/versions').glob('*.json')}
  def test_every_page_has_equivalent_languages(self):
-  self.assertEqual(len(self.routes),60)
+  self.assertEqual(len(self.routes),62)
   # Localized slugs: the collection lives at /it/collezione/ and /en/collection/.
   slug={'it':{'collection/':'collezione/'},'en':{'collezione/':'collection/'}}
   local=lambda l,rest:slug[l].get(rest,rest)
@@ -101,7 +101,7 @@ class HubTests(unittest.TestCase):
  def test_star_trek_prerelease_2026_11_07(self):
   ids=[e['id'] for e in self.hub['events']]
   self.assertEqual(ids.count('star-trek-prerelease-2026-11-07'),1)
-  event=self.hub['events'][0]
+  event=next(e for e in self.hub['events'] if e['id']=='star-trek-prerelease-2026-11-07')
   self.assertEqual((event['id'],event['date'],event['status'],event['venue']),('star-trek-prerelease-2026-11-07','2026-11-07','reported','Golden Store Talenti'))
   self.assertIsNone(event['deck_id']);self.assertIsNone(event['version_id']);self.assertEqual(event['version_relation'],'unknown')
   self.assertEqual(self.hub['updated'],'2026-12-10')
@@ -143,7 +143,7 @@ class HubTests(unittest.TestCase):
   self.assertNotIn('Lumbering Worldwagon',new['mainboard']);self.assertNotIn('Ouroboroid',new['mainboard'])
   self.assertEqual((new['sideboard']['Lumbering Worldwagon'],new['sideboard']['Ouroboroid']),(1,1))
   self.assertEqual(old['status'],'current');self.assertIn('mono-green-2026-10-01-torpor',self.hub['version_ids'])
-  self.assertEqual([e['id'] for e in self.hub['events']],['star-trek-prerelease-2026-11-07','league-talenti-2026-10-16','torpor-orb-update-2026-10-01','reality-fracture-prerelease-2026-09-25','galactus-2026-09-11','galactus-preparation-2026-09-10','fnm-2026-03-13'])
+  self.assertEqual([e['id'] for e in self.hub['events']],['league-talenti-2026-12-11','star-trek-prerelease-2026-11-07','league-talenti-2026-10-16','torpor-orb-update-2026-10-01','reality-fracture-prerelease-2026-09-25','galactus-2026-09-11','galactus-preparation-2026-09-10','fnm-2026-03-13'])
   self.assertIn('1° ottobre',new['note']['it']);self.assertIn('October 1, 2026',new['note']['en'])
   deck=next(d for d in self.hub['decks'] if d['id']=='mono-green-landfall')
   self.assertIn(new['id'],self.hub['version_ids'])
@@ -226,6 +226,59 @@ class HubTests(unittest.TestCase):
    page=(D/lang/'journal/league-talenti-2026-10-16/index.html').read_text()
    for text in ['Golden Store Talenti','Sunderflock','Icetill Explorer','/versions/mono-green-2026-10-01-torpor/']:self.assertIn(text,page)
    self.assertIn('/journal/league-talenti-2026-10-16/',(D/lang/'journal/index.html').read_text())
+ def test_league_report_2026_12_11(self):
+  event=next(e for e in self.hub['events'] if e['id']=='league-talenti-2026-12-11')
+  self.assertEqual(self.hub['events'][0]['id'],event['id'])
+  self.assertEqual((event['date'],event['venue'],event['status'],event['deck_id'],event['version_id'],event['version_relation']),('2026-12-11','Golden Store Talenti','reported','mono-green-landfall','mono-green-2026-12-10b','played'))
+  self.assertEqual(event['result'],{'it':'1 vittoria, 2 sconfitte','en':'1 win, 2 losses'})
+  self.assertEqual(event['title'],{'it':'Lega Standard al Golden Store Talenti — 11 dicembre','en':'Standard league at Golden Store Talenti — December 11'})
+  self.assertEqual(event['summary']['it'],'Tre round di lega Standard: ho perso il primo, vinto il secondo e perso il terzo, chiudendo 1–2. Era la prima serata con la lista del 10 dicembre (12-10b), quella con i due Karn, Argent Defender nel main.')
+  self.assertEqual(event['summary']['en'],'Three rounds of Standard league: I lost the first, won the second and lost the third, finishing 1–2. It was the first night with the December 10 list (12-10b), the one with the two Karn, Argent Defender in the main deck.')
+  notes={
+   'it':[
+    'Primo round, perso 2–0 contro 4c control.',
+    'Secondo round, vinto 2–1, di nuovo contro 4c control. Ho vinto perché l’avversario non ha trovato Jeskai Revelation entro il turno 7.',
+    'Terzo round, perso 2–0 contro una versione di Izzet Prowess.',
+    'I due Karn, Argent Defender sono serviti a poco contro questi matchup.',
+    'Il problema: le terre',
+    'Il problema principale è stato pescare poche terre: in 4 partite su 7, dal turno tre in poi sono rimasto fermo a due terre, e così Earthbender Ascension e altre carte sono rimaste bloccate in mano.',
+    'Eppure la 12-10b di terre ne ha già 25 su 60: 14 Forest, 4 Fabled Passage, 3 Ba Sing Se, 3 Escape Tunnel e 1 Demolition Field, più 4 Llanowar Elves.',
+    'Cosa provo a cambiare',
+    'Tre idee, tutte con carte che ho già in collezione, quindi a costo zero:',
+    'Bushwhack (priorità alta, circa €0,12, ne ho 3 foil): per un mana cerca una Forest, oppure fa combattere una creatura. Al posto delle 2 Sapling Nursery del main.',
+    'Shared Roots (priorità media, circa €0,52, ne ho 4): per due mana mette una terra base in campo, quindi rampa e landfall nello stesso turno.',
+    'Una 26ª terra (priorità bassa): la quarta Escape Tunnel al posto di una Esper Origins, solo se le prime due non bastano.',
+   ],
+   'en':[
+    'Round one, lost 2–0 to 4c control.',
+    'Round two, won 2–1, again against 4c control. I won because my opponent did not find Jeskai Revelation by turn 7.',
+    'Round three, lost 2–0 to a version of Izzet Prowess.',
+    'The two Karn, Argent Defender did little against these matchups.',
+    'The problem: lands',
+    'The main problem was not drawing lands: in 4 of 7 games I was stuck on two lands from turn three onward, which locked Earthbender Ascension and other cards in my hand.',
+    'And 12-10b already runs 25 lands in 60: 14 Forest, 4 Fabled Passage, 3 Ba Sing Se, 3 Escape Tunnel and 1 Demolition Field, plus 4 Llanowar Elves.',
+    'What I’ll try',
+    'Three ideas, all with cards I already own, so at zero cost:',
+    'Bushwhack (high priority, about €0.12, I have 3 foil): one mana to fetch a Forest, or a fight. In place of the 2 Sapling Nursery in the main deck.',
+    'Shared Roots (medium priority, about €0.52, I have 4): two mana to put a basic land onto the battlefield, so ramp and landfall in the same turn.',
+    'A 26th land (low priority): the fourth Escape Tunnel instead of one Esper Origins, only if the first two aren’t enough.',
+   ],
+  }
+  self.assertEqual([n['it'] for n in event['notes']],notes['it'])
+  self.assertEqual([n['en'] for n in event['notes']],notes['en'])
+  joined=' '.join([event['title']['it'],event['title']['en'],event['result']['it'],event['result']['en'],event['summary']['it'],event['summary']['en']]+[x['it']+' '+x['en'] for x in event['notes']])
+  self.assertNotIn('notion',joined.lower());self.assertNotRegex(joined,r'https?://')
+  path='/journal/league-talenti-2026-12-11/'
+  for lang in ['it','en']:
+   page=(D/lang/path.lstrip('/')/'index.html').read_text()
+   last=-1
+   for text in [event['title'][lang],event['summary'][lang],event['result'][lang]]+notes[lang]:
+    i=page.find(text);self.assertGreater(i,last,text);last=i
+   self.assertIn('/versions/mono-green-2026-12-10b/',page)
+   self.assertIn('Lista usata nella serata' if lang=='it' else 'List used in this session',page)
+   self.assertEqual((D/lang/'journal/index.html').read_text().count(path),1)
+   self.assertIn(path,(D/lang/'index.html').read_text())
+   self.assertIn(path,(D/lang/'decks/mono-green-landfall/index.html').read_text())
  def test_deck_color_themes(self):
   for lang in ['it','en']:
    for slug,theme in [('mono-green-landfall','theme-g'),('bending-aggro','theme-rg'),('arachnid-blitz','theme-gu')]:
