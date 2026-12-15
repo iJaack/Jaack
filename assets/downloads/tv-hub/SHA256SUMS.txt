@@ -1,0 +1,3 @@
+32698e97b298c8d18dae839e0145c449d8361b49bc21694b569b3040623e740b  ./io.github.ijaack.tvhub.corner_1.0.1_all.ipk
+2b4c015e1a24e9d3b9a47a0ea851ddc59cf53eb0aaaddd0bef172309470f1c88  ./io.github.ijaack.tvhub_1.2.20_all.ipk
+b72a3d57628ae5f93b56bb6fd9d838df0561e74145fcc3edd305236ce25ade60  ./tv-hub-1.2.20-source.zip

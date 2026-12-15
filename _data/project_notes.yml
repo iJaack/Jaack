@@ -7,6 +7,9 @@ lg-tv-use:
 evalanche:
   en: "Start with the README for installation, the quick start and the MCP server. Version 1.14.0 is published on npm under the MIT license and requires Node.js 20 or newer. The Avalanche L1 helpers cover public EVM L1s with 18-decimal native tokens; they do not imply bridge, staking or non-EVM support on every L1."
   it: "Parti dal README per installazione, avvio rapido e server MCP. La versione 1.14.0 è pubblicata su npm con licenza MIT e richiede Node.js 20 o successivo. Gli strumenti per le L1 di Avalanche coprono le L1 EVM pubbliche con token nativi a 18 decimali; non implicano supporto a bridge, staking o reti non EVM su ogni L1."
+tv-hub:
+  en: "Start with the Home IPK. It opens with demo titles and shortcuts to installed apps. Use root SSH on an already-rooted set or LG Developer Mode on a stock set. The optional Corner package needs a configured companion service."
+  it: "Parti dal pacchetto IPK di Home. Si apre con titoli dimostrativi e scorciatoie alle app installate. Su un televisore con root usa SSH, mentre su un televisore di serie usa LG Developer Mode. Il pacchetto facoltativo Corner richiede un servizio locale configurato."
 sea-temperature:
   en: "The important distinction is between a model estimate and a measurement at your exact location. My development work includes making coverage and unavailable data understandable on the map."
   it: "La distinzione importante è tra una stima del modello e una misura nella tua posizione esatta. Il lavoro di sviluppo comprende rendere leggibili sulla mappa la copertura e l’assenza di dati."

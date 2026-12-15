@@ -8,7 +8,7 @@ require 'jekyll'
 
 class SiteTest < Minitest::Test
   ROOT = File.expand_path('../_site', __dir__)
-  PROJECT_IDS = %w[portfolio-os ideas lg-tv-use evalanche carta sea-temperature gm10 eva eva-protocol team1 hundred pommidoro parcelpilot redbridge acps routescan]
+  PROJECT_IDS = %w[portfolio-os ideas lg-tv-use tv-hub evalanche carta sea-temperature gm10 eva eva-protocol team1 hundred pommidoro parcelpilot redbridge acps routescan]
   ROUTES = %w[ideas/support/index.html ideas/privacy/index.html ideas/terms/index.html helicon-and-the-price-of-future-avax/index.html index.html projects/index.html blog/index.html notes/index.html speaking/index.html about/index.html now/index.html newsletter/index.html en/about/index.html 404.html] + PROJECT_IDS.map { |id| "projects/#{id}/index.html" }
   def doc(route)
     Nokogiri::HTML(File.read(File.join(ROOT, route)))
@@ -120,13 +120,27 @@ class SiteTest < Minitest::Test
 
   def test_work_states_are_present_in_both_languages
     entries = doc('projects/index.html').css('.work-entry')
-    assert_equal 16, entries.length
+    assert_equal PROJECT_IDS.sort, entries.map { |entry| entry['id'] }.sort
     entries.each do |entry|
       %w[en it].each do |lang|
         refute_empty entry.at_css(".work-meta .lang-#{lang}").text.strip
         refute_empty entry.at_css(".work-detail .lang-#{lang}").text.strip
       end
     end
+  end
+
+  def test_tv_hub_release_connects_the_post_and_downloads
+    work = doc('projects/index.html')
+    assert work.at_css('section[aria-labelledby="group-systems"] #tv-hub a[href="/projects/tv-hub/"]')
+    post = doc('tv-hub/index.html')
+    assert post.at_css('img[src="/assets/images/work/tv-hub/library.jpg"]')
+    assert post.at_css('figure img[src="/assets/images/work/tv-hub/apps.jpg"]')
+    assert post.at_css('a[href="/projects/tv-hub/#download"]')
+    project = doc('projects/tv-hub/index.html')
+    assert project.at_css('#download')
+    downloads = project.css('a[download]').map { |link| link['href'] }
+    assert_equal 3, downloads.length
+    downloads.each { |href| assert File.file?(File.join(ROOT, href.delete_prefix('/'))), href }
   end
 
   def test_current_work_and_former_employment_are_kept_distinct

@@ -7,6 +7,7 @@
 {% when 'evalanche' %}{% assign media = 'evalanche-preview.png' %}{% assign media_width = 1247 %}{% assign media_height = 663 %}
 {% when 'pommidoro' %}{% if include.feature %}{% assign media = 'pommidoro-screen.jpg' %}{% assign media_width = 445 %}{% assign media_height = 985 %}{% endif %}
 {% when 'lg-tv-use' %}{% assign media = 'lg-tv-use-cover.png' %}{% assign media_width = 1734 %}{% assign media_height = 907 %}
+{% when 'tv-hub' %}{% assign media = 'tv-hub/library.jpg' %}{% assign media_width = 1536 %}{% assign media_height = 864 %}
 {% endcase %}
 {% if media != '' %}
 <a class="card-media feature-image" href="{{ '/projects/' | relative_url }}{{ item.id }}/" tabindex="-1" aria-hidden="true">
