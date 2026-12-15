@@ -11,7 +11,7 @@
   <div class="work-description">
     <p><span class="lang-en" lang="en">{{ entry.description_en }}</span><span class="lang-it" lang="it">{{ entry.description_it }}</span></p>
     <p class="work-detail"><span class="lang-en" lang="en">{{ entry.detail_en }}</span><span class="lang-it" lang="it">{{ entry.detail_it }}</span></p>
-    {% if entry.url %}<a class="text-link" href="{% if entry.url contains '://' %}{{ entry.url }}{% else %}{{ entry.url | relative_url }}{% endif %}"><span class="lang-en" lang="en">{{ entry.link_en }}</span><span class="lang-it" lang="it">{{ entry.link_it }}</span> <span aria-hidden="true">{% include link-arrow.html href=entry.url %}</span></a>{% endif %}
+    {% if entry.url %}{% include project-link.html project=entry %}{% endif %}
   </div>
   </div>
 </article>

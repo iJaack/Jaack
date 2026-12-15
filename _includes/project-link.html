@@ -1,0 +1,7 @@
+{% assign link_project = include.project %}
+{% if link_project.url_it %}
+<a class="text-link lang-en" lang="en" href="{{ link_project.url | relative_url }}">{{ link_project.link_en }} <span aria-hidden="true">{% include link-arrow.html href=link_project.url %}</span></a>
+<a class="text-link lang-it" lang="it" href="{{ link_project.url_it | relative_url }}">{{ link_project.link_it }} <span aria-hidden="true">{% include link-arrow.html href=link_project.url_it %}</span></a>
+{% else %}
+<a class="text-link" href="{% if link_project.url contains '://' %}{{ link_project.url }}{% else %}{{ link_project.url | relative_url }}{% endif %}"><span class="lang-en" lang="en">{{ link_project.link_en }}</span><span class="lang-it" lang="it">{{ link_project.link_it }}</span> <span aria-hidden="true">{% include link-arrow.html href=link_project.url %}</span></a>
+{% endif %}

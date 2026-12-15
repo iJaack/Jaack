@@ -132,10 +132,20 @@ class SiteTest < Minitest::Test
   def test_tv_hub_release_connects_the_post_and_downloads
     work = doc('projects/index.html')
     assert work.at_css('section[aria-labelledby="group-systems"] #tv-hub a[href="/projects/tv-hub/"]')
-    post = doc('tv-hub/index.html')
-    assert post.at_css('img[src="/assets/images/work/tv-hub/library.jpg"]')
-    assert post.at_css('figure img[src="/assets/images/work/tv-hub/apps.jpg"]')
-    assert post.at_css('a[href="/projects/tv-hub/#download"]')
+    expected = { 'en' => 'https://jaack.me/tv-hub/', 'it' => 'https://jaack.me/tv-hub-it/', 'x-default' => 'https://jaack.me/tv-hub/' }
+    { 'en' => '/tv-hub/', 'it' => '/tv-hub-it/' }.each do |lang, route|
+      post = doc(route.delete_prefix('/') + 'index.html')
+      assert_equal lang, post.at_css('html')['lang']
+      assert_equal expected, post.css('head link[hreflang]').to_h { |link| [link['hreflang'], link['href']] }
+      alt_lang = lang == 'en' ? 'it' : 'en'
+      assert_equal URI(expected[alt_lang]).path, post.at_css("[data-alt-lang='#{alt_lang}']")['data-alt-url']
+      assert post.at_css('img[src="/assets/images/work/tv-hub/library.jpg"]')
+      assert post.at_css('figure img[src="/assets/images/work/tv-hub/apps.jpg"]')
+      assert post.at_css('a[href="/projects/tv-hub/#download"]')
+      assert doc('blog/index.html').at_css(".list.lang-#{lang} a[href='#{route}']")
+      assert work.at_css("#tv-hub a.lang-#{lang}[href='#{route}']")
+      assert doc('projects/tv-hub/index.html').at_css(".project-next a.lang-#{lang}[href='#{route}']")
+    end
     project = doc('projects/tv-hub/index.html')
     assert project.at_css('#download')
     downloads = project.css('a[download]').map { |link| link['href'] }

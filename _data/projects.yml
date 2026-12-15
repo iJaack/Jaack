@@ -57,8 +57,9 @@
   detail_en: "I started with an app grid and built a place to decide what to watch. The public preview has demo shelves and app shortcuts. A local companion service powers Trakt, search, and cached playback in my setup."
   detail_it: "Sono partito da una griglia di app per creare uno spazio dove scegliere cosa guardare. L’anteprima pubblica include una raccolta dimostrativa e scorciatoie alle app. Nella mia configurazione, un servizio locale gestisce Trakt, la ricerca e la riproduzione dalla cache."
   url: /tv-hub/
+  url_it: /tv-hub-it/
   link_en: Read the release notes
-  link_it: Leggi le note di rilascio (EN)
+  link_it: Leggi le note di rilascio
 
 - id: sea-temperature
   icon: /assets/images/work/sea-temperature.png
