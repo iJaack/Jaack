@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="488" viewBox="0 0 560 488" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Who does the work?</title>
+  <desc id="desc">Codex keeps a quick reply in the current chat. For this post it checked the writing role and sent a brief to Claude Code. Codex checks the result in both cases.</desc>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="#b9bcb7" opacity=".58"/>
+    </pattern>
+    <style>
+      text { font: 600 24px "Helvetica Neue", Arial, sans-serif; letter-spacing: -.5px; fill: #162538; text-anchor: middle; }
+      .label { font: 700 20px "SFMono-Regular", Consolas, monospace; letter-spacing: .45px; }
+      .body { font-size: 22px; font-weight: 400; }
+      .left { text-anchor: start; }
+      .light { fill: #fffaf0; }
+      .teal { fill: #006a59; }
+      .rust { fill: #a23817; }
+      .track { fill: none; stroke-width: 6; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="560" height="488" fill="#f6f3eb"/>
+  <rect width="560" height="488" fill="url(#grid)"/>
+  <path d="M24 50H536" stroke="#899490"/>
+  <text class="label left" x="24" y="34">01 / FROM REQUEST TO REPLY</text>
+  <path class="track" stroke="#006a59" d="M280 110V134H145Q138 134 138 141V346Q138 365 157 365H280V392"/>
+  <path class="track" stroke="#b84219" d="M280 134H415Q422 134 422 141V346Q422 365 403 365H280"/>
+  <rect x="83" y="68" width="394" height="51" rx="26" fill="#162538"/>
+  <text x="280" y="102" class="light">Do I need a specialist?</text>
+  <path d="M128 149h20l-10 14z" fill="#006a59"/>
+  <path d="M412 149h20l-10 14z" fill="#b84219"/>
+  <rect x="22" y="168" width="232" height="159" rx="9" fill="#d4ede4" stroke="#006a59" stroke-width="2"/>
+  <rect x="306" y="168" width="232" height="159" rx="9" fill="#ffe1ce" stroke="#b84219" stroke-width="2"/>
+  <text x="138" y="199" class="label teal">NO</text>
+  <text x="138" y="239">Codex</text>
+  <text x="138" y="275" class="body">Quick answer in</text>
+  <text x="138" y="302" class="body">the same chat</text>
+  <text x="422" y="199" class="label rust">YES</text>
+  <text x="422" y="239">Claude Code</text>
+  <text x="422" y="275" class="body">First draft, once</text>
+  <text x="422" y="302" class="body">access is clear</text>
+  <circle cx="280" cy="365" r="9" fill="#f6f3eb" stroke="#162538" stroke-width="5"/>
+  <path d="M280 373v16" stroke="#162538" stroke-width="6"/>
+  <path d="M269 386h22l-11 13z" fill="#162538"/>
+  <rect x="49" y="404" width="462" height="58" rx="29" fill="#162538"/>
+  <text x="280" y="442" class="light">Codex checks the result</text>
+</svg>

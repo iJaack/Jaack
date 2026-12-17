@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="540" viewBox="0 0 560 540" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Can the selected model run?</title>
+  <desc id="desc">Check sign-in, model options and recent usage. At 90% or more, only Codex with verified credits may continue. Otherwise pause.</desc>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="#b9bcb7" opacity=".58"/>
+    </pattern>
+    <style>
+      text { font: 600 24px "Helvetica Neue", Arial, sans-serif; letter-spacing: -.5px; fill: #162538; text-anchor: middle; }
+      .label { font: 700 20px "SFMono-Regular", Consolas, monospace; letter-spacing: .45px; }
+      .body { font-size: 22px; font-weight: 400; }
+      .left { text-anchor: start; }
+      .light { fill: #fffaf0; }
+      .teal { fill: #006a59; }
+      .rust { fill: #a23817; }
+      .track { fill: none; stroke-width: 6; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="560" height="540" fill="#f6f3eb"/>
+  <rect width="560" height="540" fill="url(#grid)"/>
+  <path d="M24 50H536" stroke="#899490"/>
+  <text class="label left" x="24" y="34">02 / BEFORE I SEND THE BRIEF</text>
+  <path class="track" stroke="#006a59" d="M154 119V487H438Q447 487 447 478V398"/>
+  <path class="track" stroke="#b84219" d="M260 110H437Q447 110 447 120V161M277 246H437Q447 246 447 236V200M447 357V237M265 378H363"/>
+  <g fill="#006a59">
+    <path d="M143 183h22l-11 13zM143 317h22l-11 13zM143 441h22l-11 13zM321 476v22l-13 -11z"/>
+  </g>
+  <g fill="#b84219">
+    <path d="M436 134h22l-11 13zM436 235h22l-11 -13zM436 304h22l-11 -13zM334 367v22l13 -11z"/>
+  </g>
+  <g fill="#fffdf8" stroke="#162538" stroke-width="2">
+    <rect x="22" y="71" width="264" height="80" rx="8"/>
+    <rect x="22" y="205" width="264" height="80" rx="8"/>
+    <rect x="22" y="338" width="264" height="80" rx="8"/>
+    <rect x="355" y="323" width="183" height="111" rx="8"/>
+  </g>
+  <text x="154" y="103">Signed in, model</text>
+  <text x="154" y="132">and settings OK?</text>
+  <text x="154" y="236">Usage checked</text>
+  <text x="154" y="265">in the last 15 min?</text>
+  <text x="154" y="372">Usage below</text>
+  <text x="154" y="401">90% in all periods?</text>
+  <text x="447" y="356">Codex with</text>
+  <text x="447" y="386">verified</text>
+  <text x="447" y="416">credits?</text>
+  <rect x="356" y="153" width="182" height="63" rx="32" fill="#a23817"/>
+  <text x="447" y="193" class="light">Pause</text>
+  <rect x="22" y="461" width="264" height="54" rx="27" fill="#006a59"/>
+  <text x="154" y="496" class="light">Proceed</text>
+  <g class="label">
+    <text class="label rust" x="326" y="99">NO</text>
+    <text class="label rust" x="326" y="235">NO</text>
+    <text class="label rust" x="317" y="364">NO</text>
+    <text class="label rust" x="480" y="286">NO</text>
+    <text class="label teal" x="204" y="184">YES</text>
+    <text class="label teal" x="204" y="316">YES</text>
+    <text class="label teal" x="204" y="447">YES</text>
+    <text class="label teal" x="374" y="476">YES</text>
+  </g>
+</svg>

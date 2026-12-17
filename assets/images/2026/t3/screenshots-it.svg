@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="532" viewBox="0 0 560 532" role="img" aria-labelledby="title desc" xml:lang="it">
+  <title id="title">I quattro confronti fra schermate</title>
+  <desc id="desc">Tutti hanno superato le altre 16 prove. Sulle schermate Gemini ne ha superate quattro, Sonnet tre, Grok due e Sol nessuna. Sol ha sostituito ogni trattino con una lineetta.</desc>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="#b9bcb7" opacity=".58"/>
+    </pattern>
+    <style>
+      text { font: 600 24px "Helvetica Neue", Arial, sans-serif; letter-spacing: -.5px; fill: #162538; text-anchor: middle; }
+      .label { font: 700 20px "SFMono-Regular", Consolas, monospace; letter-spacing: .45px; }
+      .body { font-size: 22px; font-weight: 400; }
+      .left { text-anchor: start; }
+      .light { fill: #fffaf0; }
+      .teal { fill: #006a59; }
+      .rust { fill: #a23817; }
+      .track { fill: none; stroke-width: 6; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="560" height="532" fill="#f6f3eb"/>
+  <rect width="560" height="532" fill="url(#grid)"/>
+  <path d="M24 50H536" stroke="#899490"/>
+  <text class="label left" x="24" y="34">03 / SECONDO GIRO · SCHERMATE</text>
+  <defs>
+    <g id="pass">
+      <circle r="17" fill="#006a59"/>
+      <path d="M-8 0l6 6 11-13" fill="none" stroke="#fcfaf1" stroke-width="4"/>
+    </g>
+    <g id="miss">
+      <rect x="-16" y="-16" width="32" height="32" rx="4" fill="#f3d9c8"/>
+      <path d="M-7 -7L7 7M7 -7L-7 7" fill="none" stroke="#a23817" stroke-width="4"/>
+    </g>
+  </defs>
+  <text class="label left" x="24" y="87">MODELLO</text>
+  <text class="label" x="230" y="87">1</text>
+  <text class="label" x="287" y="87">2</text>
+  <text class="label" x="344" y="87">3</text>
+  <text class="label" x="401" y="87">4</text>
+  <text class="label" x="493" y="87">TOTALE</text>
+  <path d="M444 64V304" stroke="#a7afa9"/>
+  <g transform="translate(0 127)">
+    <text class="left" x="24" y="8">Gemini 4</text>
+    <use href="#pass" x="230"/>
+    <use href="#pass" x="287"/>
+    <use href="#pass" x="344"/>
+    <use href="#pass" x="401"/>
+    <text x="493" y="8">20/20</text>
+  </g>
+  <g transform="translate(0 178)">
+    <text class="left" x="24" y="8">Sonnet 5</text>
+    <use href="#pass" x="230"/>
+    <use href="#pass" x="287"/>
+    <use href="#miss" x="344"/>
+    <use href="#pass" x="401"/>
+    <text x="493" y="8">19/20</text>
+  </g>
+  <g transform="translate(0 229)">
+    <text class="left" x="24" y="8">Grok 4.7</text>
+    <use href="#miss" x="230"/>
+    <use href="#miss" x="287"/>
+    <use href="#pass" x="344"/>
+    <use href="#pass" x="401"/>
+    <text x="493" y="8">18/20</text>
+  </g>
+  <g transform="translate(0 280)">
+    <text class="left" x="24" y="8">GPT-6.2 Sol</text>
+    <use href="#miss" x="230"/>
+    <use href="#miss" x="287"/>
+    <use href="#miss" x="344"/>
+    <use href="#miss" x="401"/>
+    <text x="493" y="8">16/20</text>
+  </g>
+  <text x="280" y="338" class="body">Tutti hanno superato le altre 16 prove.</text>
+  <rect x="0" y="364" width="560" height="168" fill="#111e31"/>
+  <path d="M280 390v116" stroke="#708092"/>
+  <text x="140" y="405" class="label light">ORIGINALE</text>
+  <text x="420" y="405" class="label light">GPT-6.2 SOL</text>
+  <g font-family="Helvetica Neue,Arial,sans-serif">
+    <text x="140" y="466" class="light" style="font-size:52px">JN<tspan fill="#61ddc1">-</tspan>736</text>
+    <text x="420" y="466" class="light" style="font-size:52px">JN<tspan fill="#ff976b">–</tspan>736</text>
+  </g>
+  <text class="label" x="140" y="505" style="fill:#61ddc1">U+002D</text>
+  <text class="label" x="420" y="505" style="fill:#ff976b">U+2013</text>
+</svg>

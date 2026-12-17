@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="540" viewBox="0 0 1440 540" role="img" aria-labelledby="title">
+  <title id="title">T3 Code · Codex, Claude Code, Antigravity, Grok Build</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.25" fill="#8099bb" opacity=".39"/>
+    </pattern>
+    <pattern id="ticks" width="20" height="12" patternUnits="userSpaceOnUse">
+      <path d="M1 0v9" stroke="#718496" stroke-width="2"/>
+    </pattern>
+    <g id="cross" fill="none" stroke="#b1bed0" stroke-width="2">
+      <path d="M-9 0H9M0 -9V9"/>
+    </g>
+    <g id="port">
+      <circle r="23" fill="currentColor"/>
+      <circle r="13" fill="#111e31"/>
+      <circle r="6" fill="#fdf9ea"/>
+    </g>
+    <path id="direction" d="M-10 -10L0 0L-10 10" stroke="#111e31" stroke-width="6" fill="none"/>
+  </defs>
+  <rect width="1440" height="540" fill="#111e31"/>
+  <rect width="1440" height="540" fill="url(#grid)"/>
+  <g opacity=".8">
+    <use href="#cross" x="48" y="42"/><use href="#cross" x="48" y="498"/>
+    <use href="#cross" x="1392" y="42"/><use href="#cross" x="1392" y="498"/>
+    <path d="M48 72V468 M1392 72V468 M416 0V540" stroke="#637994" opacity=".55" stroke-dasharray="4 10"/>
+    <path d="M116 0h210v10H116zM116 530h210v10H116z" fill="url(#ticks)"/>
+    <circle cx="416" cy="270" r="194" fill="none" stroke="#73899d" stroke-dasharray="1 9" stroke-width="6"/>
+    <circle cx="416" cy="270" r="163" fill="none" stroke="#73899d" stroke-width="1.5"/>
+  </g>
+  <g fill="none" stroke-width="27" stroke-linejoin="round">
+    <path d="M-2 270H406" stroke="#fcf7e7"/>
+    <path d="M460 198H542Q575 198 601 172L662 111Q688 85 723 85H945" stroke="#61ddc1"/>
+    <path d="M477 246H656Q684 246 705 225L707 223Q726 204 756 204H945" stroke="#ff976b"/>
+    <path d="M477 294H656Q684 294 705 315L707 317Q726 336 756 336H945" stroke="#b4a1ff"/>
+    <path d="M460 342H542Q575 342 601 368L662 429Q688 455 723 455H945" stroke="#f8d25f"/>
+  </g>
+  <g>
+    <use href="#direction" x="246" y="270"/>
+    <use href="#direction" x="826" y="85"/><use href="#direction" x="826" y="204"/>
+    <use href="#direction" x="826" y="336"/><use href="#direction" x="826" y="455"/>
+    <use href="#port" x="945" y="85" color="#61ddc1"/><use href="#port" x="945" y="204" color="#ff976b"/>
+    <use href="#port" x="945" y="336" color="#b4a1ff"/><use href="#port" x="945" y="455" color="#f8d25f"/>
+  </g>
+  <rect x="76" y="217" width="121" height="106" rx="22" fill="#111e31" stroke="#fcf7e7" stroke-width="8"/>
+  <path d="M104 247L127 270L104 293M139 293H169" fill="none" stroke="#fcf7e7" stroke-width="10"/>
+  <circle cx="416" cy="270" r="136" fill="#111e31" stroke="#fcf7e7" stroke-width="5"/>
+  <circle cx="416" cy="270" r="122" fill="#fcf7e7"/>
+  <g font-family="Helvetica Neue,Arial,sans-serif" font-weight="700">
+    <text x="412" y="319" fill="#111e31" font-size="140" letter-spacing="-8" text-anchor="middle">T3</text>
+    <g x="996" fill="#fcf7e7" font-size="54" letter-spacing="-1.7">
+      <text x="996" y="103">Codex</text>
+      <text x="996" y="222">Claude Code</text>
+      <text x="996" y="354">Antigravity</text>
+      <text x="996" y="473">Grok Build</text>
+    </g>
+  </g>
+</svg>
