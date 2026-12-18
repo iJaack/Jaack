@@ -35,25 +35,6 @@
 
 .post .story .prose .t3-live .t3-window { max-width: none; }
 
-.t3-step {
-  margin-bottom: 12px;
-  font: 600 14px/1.5 var(--jk-font);
-  text-align: center;
-}
-
-.t3-pair {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  column-gap: 24px;
-}
-
-.t3-pair .t3-window { width: 100%; }
-.t3-pair figcaption { grid-column: 1 / -1; }
-
-@media (max-width: 1099px) {
-  .t3-pair .t3-window + .t3-window { margin-top: 28px; }
-}
-
 @media (min-width: 1100px) {
   /* The opening screenshot fills the notes track, so keep its caption below it. */
   .post .story .story-notes { display: none; }
@@ -65,12 +46,6 @@
     margin-inline: 0;
   }
   .post .story .prose .t3-roster .t3-window { max-width: none; }
-  .post .story .prose > figure.t3-figure.t3-pair {
-    grid-column: 1 / -1;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 804px;
-    margin-inline: 0;
-  }
 }
 
 html[data-theme] .post > .title-image.figure--diagram {
@@ -89,14 +64,14 @@ html[data-theme] .post > .title-image.figure--diagram {
   .post .story .prose .t3-diagram figcaption { width: calc(100% - 2 * var(--jk-page-x)); }
 }
 
-/* Keep the full phone visible with room for the caption. */
+/* Give the Mac frames extra room on narrow article pages. */
 @media (max-width: 421px) {
-  .post .story .prose > figure.t3-figure:is(.t3-roster, .t3-steps, .t3-live) {
+  .post .story .prose > figure.t3-figure:is(.t3-roster, .t3-live) {
     width: calc(100vw - 24px);
     max-width: none;
     margin-inline: calc(12px - var(--jk-page-x));
   }
-  .post .story .prose :is(.t3-roster, .t3-steps, .t3-live) figcaption {
+  .post .story .prose :is(.t3-roster, .t3-live) figcaption {
     width: calc(100% - 2 * var(--jk-page-x));
   }
 }
