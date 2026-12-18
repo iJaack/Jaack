@@ -57,7 +57,7 @@
 .t3-approve img { aspect-ratio: 390 / 728; }
 
 @media (min-width: 1100px) {
-  .post .story .prose > figure.t3-roster {
+  .post .story .prose > figure.t3-figure.t3-roster {
     grid-column: 1 / -1;
     max-width: 850px;
     margin-inline: 0;
@@ -84,7 +84,7 @@ html[data-theme] .post > .title-image.figure--diagram {
 
 /* At 390px the thread can be read pixel-for-pixel. */
 @media (max-width: 421px) {
-  .post .story .prose > figure:is(.t3-roster, .t3-steps) {
+  .post .story .prose > figure.t3-figure:is(.t3-roster, .t3-steps) {
     width: 100vw;
     max-width: none;
     margin-inline: calc(-1 * var(--jk-page-x));
