@@ -29,41 +29,43 @@
   display: block;
   max-width: 390px;
   margin-inline: auto;
-  background: #101010;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 0 0 1px var(--jk-hair);
 }
 
-.t3-window + .t3-window { margin-top: 21px; }
+.post .story .prose .t3-window img { border-radius: 0; }
 
 .t3-step {
-  padding: 12px 16px;
+  margin-bottom: 12px;
   font: 600 14px/1.5 var(--jk-font);
-  color: #fbf6e8;
-  border-bottom: 1px solid #292929;
+  text-align: center;
 }
 
-/* Keep the controls at native proportions and omit empty thread space. */
-.post .story .prose .t3-window img {
-  object-fit: cover;
-  object-position: bottom;
-  border-radius: 0;
+.t3-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 24px;
 }
 
-.t3-roster img { aspect-ratio: 390 / 470; }
-.t3-menu img { aspect-ratio: 390 / 364; }
-.t3-typed img { aspect-ratio: 390 / 146; }
-.t3-approve img { aspect-ratio: 390 / 728; }
+.t3-pair .t3-window { width: 100%; }
+.t3-pair figcaption { grid-column: 1 / -1; }
+
+@media (max-width: 1099px) {
+  .t3-pair .t3-window + .t3-window { margin-top: 28px; }
+}
 
 @media (min-width: 1100px) {
   .post .story .prose > figure.t3-figure.t3-roster {
     grid-column: 1 / -1;
-    max-width: 850px;
+    width: min(1120px, calc(100% + var(--story-wide-room) - 2px));
+    max-width: none;
     margin-inline: 0;
   }
   .post .story .prose .t3-roster .t3-window { max-width: none; }
-  .t3-roster img { aspect-ratio: 850 / 580; }
+  .post .story .prose > figure.t3-figure.t3-pair {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 804px;
+    margin-inline: 0;
+  }
 }
 
 html[data-theme] .post > .title-image.figure--diagram {
@@ -82,12 +84,12 @@ html[data-theme] .post > .title-image.figure--diagram {
   .post .story .prose .t3-diagram figcaption { width: calc(100% - 2 * var(--jk-page-x)); }
 }
 
-/* At 390px the thread can be read pixel-for-pixel. */
+/* Keep the full phone visible with room for the caption. */
 @media (max-width: 421px) {
   .post .story .prose > figure.t3-figure:is(.t3-roster, .t3-steps) {
-    width: 100vw;
+    width: calc(100vw - 24px);
     max-width: none;
-    margin-inline: calc(-1 * var(--jk-page-x));
+    margin-inline: calc(12px - var(--jk-page-x));
   }
   .post .story .prose :is(.t3-roster, .t3-steps) figcaption {
     width: calc(100% - 2 * var(--jk-page-x));
