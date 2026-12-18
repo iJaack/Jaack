@@ -90,8 +90,10 @@ the legacy GitHub Pages site and is excluded from the Cloudflare build.
 Check GitHub's origin certificate before using it as a fallback.
 
 Homepage visuals use the existing GMS brand cover, Eva interface preview, app icons, and a
-Pommidoro iPhone screenshot. Hundred uses a text monogram. Images are resized
-for the site; the screenshot is a product preview, not a live timer.
+Pommidoro iPhone screenshot. Hundred uses a text monogram. The Pommidoro preview
+uses the timer capture from the iPhone 17 Pro Max simulator in Pommidoro
+`8286bf0`, framed in Silver with Frames CLI 2.0.4. The homepage and project page
+share the same 800 × 1658 WebP.
 
 Eva's featured cover is an unaltered screenshot of the public
 [Eva Protocol homepage](https://eva.jaack.me/), captured on 19 October 2026

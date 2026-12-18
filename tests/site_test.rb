@@ -231,23 +231,13 @@ class SiteTest < Minitest::Test
   end
 
   def test_pommidoro_image_dimensions_match_both_previews
-    path = '/assets/images/work/pommidoro-screen.jpg'
-    jpeg = File.binread(File.join(ROOT, path.delete_prefix('/')))
-    assert_equal "\xFF\xD8".b, jpeg.byteslice(0, 2)
-    offset = 2
-    dimensions = nil
-    while offset < jpeg.bytesize
-      assert_equal 0xff, jpeg.getbyte(offset), 'Expected a JPEG segment'
-      marker = jpeg.getbyte(offset + 1)
-      length = jpeg.byteslice(offset + 2, 2).unpack1('n')
-      if [0xc0, 0xc2].include?(marker) # Baseline or progressive JPEG frame.
-        dimensions = jpeg.byteslice(offset + 5, 4).unpack('nn').reverse
-        break
-      end
-      break if marker == 0xda # Image data must follow a frame header.
-      offset += 2 + length
-    end
-    assert_equal [445, 985], dimensions
+    path = '/assets/images/work/pommidoro-screen-framed.webp'
+    webp = File.binread(File.join(ROOT, path.delete_prefix('/')))
+    assert_equal 'RIFF', webp.byteslice(0, 4)
+    assert_equal 'WEBPVP8X', webp.byteslice(8, 8)
+    # VP8X stores the canvas width and height minus one in three bytes each.
+    dimensions = [24, 27].map { |offset| (webp.byteslice(offset, 3) + "\0").unpack1('V') + 1 }
+    assert_equal [800, 1658], dimensions
     %w[index.html projects/pommidoro/index.html].each do |route|
       img = doc(route).at_css("img[src='#{path}']")
       refute_nil img, route
