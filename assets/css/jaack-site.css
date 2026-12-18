@@ -669,13 +669,12 @@ html[data-theme="dark"] {
   }
   .story .prose > * { grid-column: 1; }
   .story .prose > :is(img, figure, table, p:has(img, video, iframe), .side-by-side) {
-    /* Cap the right edge inside the viewport, including with classic scrollbars. */
-    --story-wide-room: calc((100cqw + min(100cqw, var(--story-max))) / 2 - min(100cqw, var(--story-max), var(--story-cols-max)) + var(--jk-page-x));
-    --story-wide: min(2200px, calc(62.5vw + 200px), calc(100% + 2 * var(--story-wide-room) - 2px));
+    /* Start at the prose track to clear the sticky ToC and keep the page gutter on the right. */
+    --story-wide-room: calc((100cqw + min(100cqw, var(--story-max))) / 2 - min(100cqw, var(--story-max), var(--story-cols-max)));
     grid-column: 1 / -1;
     max-width: 2200px;
-    width: var(--story-wide);
-    margin-inline: calc((100% - var(--story-wide)) / 2);
+    width: min(calc(62.5vw + 200px), calc(100% + var(--story-wide-room) - 2px));
+    margin-inline: 0;
   }
   .story-rail {
     display: block;

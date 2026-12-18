@@ -579,11 +579,11 @@ const SWEEP_WIDTHS = [];
 for (let w = 1000; w < 1090; w += 10) SWEEP_WIDTHS.push(w);
 for (let w = 1090; w <= 1150; w += 1) SWEEP_WIDTHS.push(w);
 for (let w = 1160; w <= 1300; w += 10) SWEEP_WIDTHS.push(w);
-SWEEP_WIDTHS.push(1440, 1920, 2560);
+SWEEP_WIDTHS.push(1440, 1844, 1920, 2560, 3440);
 
-for (const route of [ARTICLE, '/the-loops-i-set-up-so-my-agent-system-doesnt-lie-to-me/']) {
+for (const route of [ARTICLE, '/the-loops-i-set-up-so-my-agent-system-doesnt-lie-to-me/', '/t3-teams/', '/t3-teams-it/']) {
   for (const mode of ['overlay', 'classic']) {
-    test(`US-10 wide story media stay inside the viewport from 1000 to 2560px, ${mode} scrollbars, Carta and Ombra (${route})`, async () => {
+    test(`US-10 wide story media clear the ToC and viewport edges from 1000 to 3440px, ${mode} scrollbars, Carta and Ombra (${route})`, async () => {
       const failures = [];
       // Playwright hides scrollbars by default; classic mode keeps the real 15px bar.
       const engine = mode === 'classic' ? await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] }) : browser;
@@ -600,16 +600,20 @@ for (const route of [ARTICLE, '/the-loops-i-set-up-so-my-agent-system-doesnt-lie
               await page.setViewportSize({ width, height: 900 });
               const m = await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => {
                 const doc = document.documentElement;
+                const rail = document.querySelector('.story-rail').getBoundingClientRect();
                 const media = [...document.querySelectorAll('.story .prose > :is(img, figure, table, p:has(img, video, iframe), .side-by-side), .story .prose img')];
+                const visibleMedia = media.map(el => el.getBoundingClientRect()).filter(r => r.width > 0);
                 const boxes = [...media, ...document.querySelectorAll('.story-rail, .story-notes, .story .prose > *')]
                   .map(el => el.getBoundingClientRect()).filter(r => r.width > 0);
                 resolve({ client: doc.clientWidth, scroll: doc.scrollWidth,
                   right: Math.max(...boxes.map(r => r.right)), left: Math.min(...boxes.map(r => r.left)),
-                  wide: media.filter(el => el.getBoundingClientRect().width > 700).length });
+                  mediaLeft: Math.min(...visibleMedia.map(r => r.left)), railRight: rail.right,
+                  wide: visibleMedia.filter(r => r.width > 700).length });
               }))));
               wideSeen += m.wide;
               if (m.right > m.client + 0.5) failures.push({ kind: 'right', theme, width, detail: `ends at ${m.right.toFixed(1)}px, ${(m.right - m.client).toFixed(1)}px past the ${m.client}px viewport edge` });
               if (m.left < -0.5) failures.push({ kind: 'left', theme, width, detail: `starts ${m.left.toFixed(1)}px left of the viewport` });
+              if (m.railRight > 0 && m.mediaLeft < m.railRight - 0.5) failures.push({ kind: 'toc', theme, width, detail: `media overlap the ToC by ${(m.railRight - m.mediaLeft).toFixed(1)}px` });
               if (m.scroll > m.client) failures.push({ kind: 'hscroll', theme, width, detail: `page scrolls horizontally (scrollWidth ${m.scroll} > ${m.client})` });
             }
             if (route === ARTICLE) assert.ok(wideSeen > 0, `${route}: no wide media were exercised, the sweep would be vacuous`);

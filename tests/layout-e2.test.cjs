@@ -30,7 +30,7 @@ after(async () => {
 const near = (actual, expected, tolerance = 1) => assert.ok(Math.abs(actual - expected) <= tolerance,
   `expected ${expected} ± ${tolerance}, got ${actual}`);
 const loops = '/the-loops-i-set-up-so-my-agent-system-doesnt-lie-to-me/';
-for (const [width, measure, wide] of [[390,358,390], [1440,535.5,1100], [1920,640,1400], [2560,640,1800], [3440,640,2200]]) {
+for (const [width, measure] of [[390,358], [1440,535.5], [1920,640], [2560,640], [3440,640]]) {
   test(`E2 story measure, rails, ToC and wide figures at ${width}px`, async () => {
     const page = await browser.newPage({ viewport: { width, height: 1000 } });
     try {
@@ -47,6 +47,8 @@ for (const [width, measure, wide] of [[390,358,390], [1440,535.5,1100], [1920,64
             frameLeft: document.querySelector('main').getBoundingClientRect().left,
             size: getComputedStyle(p).fontSize, leading: getComputedStyle(p).lineHeight,
             family: getComputedStyle(p).fontFamily, wide: figure.getBoundingClientRect().width,
+            figureRight: figure.getBoundingClientRect().right,
+            postRight: prose.closest('.post').getBoundingClientRect().right,
             figureLeft: figure.getBoundingClientRect().left, rail: getComputedStyle(rail).display,
             sticky: getComputedStyle(rail).position,
             headings: [...prose.querySelectorAll('h2[id]')].map(h => [h.id,h.textContent.trim()]),
@@ -54,7 +56,13 @@ for (const [width, measure, wide] of [[390,358,390], [1440,535.5,1100], [1920,64
             overflow: document.documentElement.scrollWidth > innerWidth };
         });
         near(m.measure, measure);
-        if (route === loops) near(m.wide, wide, 80);
+        if (route === loops) {
+          if (width >= 1100) {
+            near(m.figureLeft, m.left);
+            near(m.figureRight, m.postRight - 2);
+            assert.ok(m.wide > measure + 200);
+          } else near(m.wide, width);
+        }
         else {
           const phone = await page.locator('.prose img').first().evaluate(img => {
             const r = img.getBoundingClientRect(), stage = img.closest('.story-portrait').getBoundingClientRect();
@@ -64,7 +72,7 @@ for (const [width, measure, wide] of [[390,358,390], [1440,535.5,1100], [1920,64
           assert.equal(phone.fit,'contain'); assert.equal(phone.max,'800px'); assert.equal(phone.photo,false);
           assert.ok(phone.height <= 800);
           assert.ok(phone.left >= phone.proseLeft - 1 && phone.right <= phone.proseRight + 1);
-          if (width >= 1100) assert.ok(phone.width < wide - 80);
+          if (width >= 1100) assert.ok(phone.width < m.postRight - m.left - 80);
           assert.equal(await page.locator('.prose > .story-portrait').count(),4,'prose-separated phones stay individual');
           assert.equal(await page.locator('.prose > .story-portrait-row').count(),0);
         }
