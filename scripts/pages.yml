@@ -1,0 +1,24 @@
+# Mirror the Markdown handling previously supplied by GitHub Pages.
+plugins:
+  - jekyll-gist
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-default-layout
+  - jekyll-titles-from-headings
+  - jekyll-seo-tag
+  - jekyll-feed
+  - jekyll-sitemap
+
+kramdown:
+  input: GFM
+  hard_wrap: false
+  gfm_quirks: paragraph_end
+  syntax_highlighter_opts:
+    default_lang: plaintext
+
+sass:
+  style: compressed
+
+gist:
+  noscript: false

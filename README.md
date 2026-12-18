@@ -1,7 +1,7 @@
 # Jaack
 
 Personal website for Giacomo Barbieri, published at https://jaack.me.
-Jekyll builds the site; GitHub Pages publishes the root of the master branch.
+Jekyll builds the site from GitHub's `master` branch for Cloudflare Pages.
 
 ## Local development
 
@@ -57,18 +57,37 @@ components retain their own layouts, with margin notes kept inside the page.
 
 ## Hosting
 
-The canonical domain is jaack.me. Its Cloudflare configuration and the GitHub
-Pages certificate are managed outside this repository.
+Cloudflare Pages serves the canonical site at https://jaack.me. The Pages
+project is `jaack-me`. Keep the apex and www proxied. The www redirect
+preserves the path and query string. Leave the separate Moxie deployment alone.
 
-A Cloudflare HTTP 526 response cannot be fixed by changing page content.
-Check the origin certificate and GitHub Pages custom-domain health before
-calling a deployment available. Keep HTTPS verification enabled.
+Build from a clean, up-to-date `master` checkout with Ruby 3.3 and Bundler.
+The production build includes the Markdown plugins that used to run on
+GitHub Pages. It also writes the Pages rules for Google verification and the
+Apple app association. Upload only `_site`.
 
-On 6 September 2026, a Cloudflare 526 was resolved by making the four GitHub
-Pages apex A records DNS-only and setting www to a DNS-only CNAME to
-ijaack.github.io. Re-registering the custom domain provisioned a certificate
-for both names. GitHub Pages enforces HTTPS. Keep the website records DNS-only
-so certificate validation and renewal can reach GitHub directly.
+```sh
+bundle install
+npm ci
+npx playwright install chromium
+npm run check
+bash scripts/build-pages.sh
+npm test
+```
+
+For direct uploads, use an authenticated Cloudflare session with Pages
+write access in the account that owns the site. Publishing to `master`
+replaces the live deployment. A Git push alone does not publish a direct upload.
+
+```sh
+npx wrangler@4.120.1 pages deploy _site --project-name=jaack-me --branch=master --commit-hash="$(git rev-parse HEAD)"
+```
+
+Check the deployment URL, both public hostnames, the sitemap, and the
+verification files over HTTPS. For rollback, select the last verified
+production deployment in Cloudflare Pages. The repository's `CNAME` is for
+the legacy GitHub Pages site and is excluded from the Cloudflare build.
+Check GitHub's origin certificate before using it as a fallback.
 
 Homepage visuals use the existing GMS brand cover, Eva interface preview, app icons, and a
 Pommidoro iPhone screenshot. Hundred uses a text monogram. Images are resized
