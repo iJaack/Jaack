@@ -1,5 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="540" viewBox="0 0 1440 540" role="img" aria-labelledby="title">
   <title id="title">T3 Code · Atlas, Luna, Forge, Sage, Echo</title>
+  <style>
+    @media (max-width: 760px) { text { font-size: 41px; } }
+    @media (max-width: 450px) { text { font-size: 48px; } }
+  </style>
   <defs>
     <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.5" fill="#8099bb" opacity=".42"/></pattern>
     <g id="cross" fill="none" stroke="#93a6c1" stroke-width="2"><path d="M-9 0H9M0 -9V9"/></g>
