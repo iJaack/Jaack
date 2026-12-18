@@ -285,9 +285,6 @@ test('post headers remove the title accent and keep covers at natural height', (
 
 test('story figures span the prose and right rail without a legacy page cap', () => {
   const css = stripComments(read('assets/css/jaack-site.css'));
-  // Pattern 17: the text track is 25.5em of the 21px body (535.5px), no longer 560px.
-  assert.match(css, /grid-template-columns: minmax\(160px, 200px\) (?:535\.5px|calc\(25\.5 \* (?:21px|var\(--jk-fs-body-long\))\)) minmax\(200px, 280px\);/);
-  assert.match(css, /grid-template-columns: minmax\(200px, 240px\) 640px minmax\(280px, 320px\);/);
   assert.match(css, /\.story \.prose\s*\{[^}]*grid-template-columns: subgrid;[^}]*grid-column: 2 \/ -1;/);
   assert.match(css, /\.story \.prose > :is\(img, figure, table, p:has\(img, video, iframe\), \.side-by-side\)\s*\{[^}]*grid-column: 1 \/ -1;[^}]*max-width: 2200px;/);
   assert.doesNotMatch(stripComments(read('assets/css/site-structure.css')), /max-width: (?:720|1120)px/);

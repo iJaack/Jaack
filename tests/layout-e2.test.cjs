@@ -30,7 +30,7 @@ after(async () => {
 const near = (actual, expected, tolerance = 1) => assert.ok(Math.abs(actual - expected) <= tolerance,
   `expected ${expected} ± ${tolerance}, got ${actual}`);
 const loops = '/the-loops-i-set-up-so-my-agent-system-doesnt-lie-to-me/';
-for (const [width, measure] of [[390,358], [1440,535.5], [1920,640], [2560,640], [3440,640]]) {
+for (const [width, measure] of [[390,358], [1440,672], [1920,756], [2560,756], [3440,756]]) {
   test(`E2 story measure, rails, ToC and wide figures at ${width}px`, async () => {
     const page = await browser.newPage({ viewport: { width, height: 1000 } });
     try {
@@ -72,7 +72,7 @@ for (const [width, measure] of [[390,358], [1440,535.5], [1920,640], [2560,640],
           assert.equal(phone.fit,'contain'); assert.equal(phone.max,'800px'); assert.equal(phone.photo,false);
           assert.ok(phone.height <= 800);
           assert.ok(phone.left >= phone.proseLeft - 1 && phone.right <= phone.proseRight + 1);
-          if (width >= 1100) assert.ok(phone.width < m.postRight - m.left - 80);
+          if (width >= 1100) assert.ok(phone.right < m.postRight - 2);
           assert.equal(await page.locator('.prose > .story-portrait').count(),4,'prose-separated phones stay individual');
           assert.equal(await page.locator('.prose > .story-portrait-row').count(),0);
         }
@@ -288,8 +288,8 @@ for (const width of [1440,1920,2560,3440]) {
       });
       const initial=await measure();
       near(initial.groupCenter,initial.frameCenter,16);
-      assert.ok(initial.railLeft > initial.frameLeft + 80);
-      near(initial.width,width >= 1920 ? 640 : 535.5);
+      assert.ok(initial.railLeft > initial.frameLeft);
+      near(initial.width,width >= 1920 ? 756 : 672);
       await page.evaluate(()=>{
         let notes=document.querySelector('.story-notes');
         if (!notes) { notes=document.createElement('aside'); notes.className='story-notes'; document.querySelector('.story').append(notes); }
@@ -424,6 +424,7 @@ test('E2 groups only consecutive natural portrait media and caps rows at 900px',
       caption:document.querySelector('.story-portrait-row figcaption').textContent,
       inline:document.querySelector('img[alt="Inline"]').closest('p').className,
       inlineWidth:document.querySelector('img[alt="Inline"]').closest('p').getBoundingClientRect().width,
+      textWidth:document.querySelector('#before').getBoundingClientRect().width,
       inlineFit:getComputedStyle(document.querySelector('img[alt="Inline"]')).objectFit,
       overflow:document.documentElement.scrollWidth>innerWidth
     }));
@@ -433,6 +434,6 @@ test('E2 groups only consecutive natural portrait media and caps rows at 900px',
       assert.ok(row.fits.every(fit=>fit==='contain'));
     }
     assert.equal(m.individuals,1); assert.equal(m.before,'Before.'); assert.equal(m.between,'Between.');
-    assert.equal(m.caption,'Caption.'); assert.equal(m.inline,''); near(m.inlineWidth,640); assert.equal(m.inlineFit,'contain'); assert.equal(m.overflow,false);
+    assert.equal(m.caption,'Caption.'); assert.equal(m.inline,''); near(m.inlineWidth,m.textWidth); assert.equal(m.inlineFit,'contain'); assert.equal(m.overflow,false);
   } finally { await page.close(); }
 });

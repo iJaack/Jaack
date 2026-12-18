@@ -2,7 +2,7 @@
    Shared with other sites: token names, the type scale, the 4px spacing scale,
    theme.js (light 07:00–18:59, Auto/Chiaro/Scuro) and the layout principles.
    This site's own skin: warm paper, oxblood instead of Forma's gold, serif headlines,
-   a 25.5em essay measure, and dated writing rows. Work titles stay in the system sans. */
+   a responsive essay measure, and dated writing rows. Work titles stay in the system sans. */
 
 :root {
   --jk-dock-h: 0px; --jk-dock-gap: 0px; --jk-bar-h: 61px;
@@ -603,10 +603,13 @@ html[data-theme="dark"] {
   margin-right: auto;
 }
 /* Text occupies the first subgrid track; figures also span the right rail. */
-.story { --story-gap: clamp(28px, 2.4vw, 64px); }
+.story {
+  --story-gap: clamp(28px, 2.4vw, 64px);
+  --story-measure: calc(32 * var(--jk-fs-body-long));
+}
 .story .prose {
   min-width: 0;
-  max-width: var(--jk-measure-long);
+  max-width: var(--story-measure);
   font-size: var(--jk-fs-body-long);
   line-height: var(--jk-lh-body-long);
   margin-inline: auto;
@@ -650,10 +653,11 @@ html[data-theme="dark"] {
 @media (min-width: 1100px) {
   .post { container-type: inline-size; }
   .story {
-    --story-max: calc(1040px + 2 * var(--story-gap));
-    --story-cols-max: calc(480px + 25.5 * var(--jk-fs-body-long) + 2 * var(--story-gap));
+    --story-max: calc(480px + var(--story-measure) + 2 * var(--story-gap));
+    /* Leave room for both rails at their minimum widths near the breakpoint. */
+    --story-text-track: min(var(--story-measure), calc(100% - 360px - 2 * var(--story-gap)));
     display: grid;
-    grid-template-columns: minmax(160px, 200px) calc(25.5 * var(--jk-fs-body-long)) minmax(200px, 280px);
+    grid-template-columns: minmax(160px, 200px) var(--story-text-track) minmax(200px, 280px);
     width: min(100%, var(--story-max));
     margin-inline: auto;
     column-gap: var(--story-gap);
@@ -670,7 +674,7 @@ html[data-theme="dark"] {
   .story .prose > * { grid-column: 1; }
   .story .prose > :is(img, figure, table, p:has(img, video, iframe), .side-by-side) {
     /* Start at the prose track to clear the sticky ToC and keep the page gutter on the right. */
-    --story-wide-room: calc((100cqw + min(100cqw, var(--story-max))) / 2 - min(100cqw, var(--story-max), var(--story-cols-max)));
+    --story-wide-room: max(0px, calc((100cqw - var(--story-max)) / 2));
     grid-column: 1 / -1;
     max-width: 2200px;
     width: min(calc(62.5vw + 200px), calc(100% + var(--story-wide-room) - 2px));
@@ -707,7 +711,11 @@ html[data-theme="dark"] {
   .story .prose [data-story-caption="opening"] { display: none; }
 }
 @media (min-width: 1920px) {
-  .story { --story-max: calc(1200px + 2 * var(--story-gap)); --story-cols-max: calc(1200px + 2 * var(--story-gap)); grid-template-columns: minmax(200px, 240px) 640px minmax(280px, 320px); width: min(100%, var(--story-max)); }
+  .story {
+    --story-measure: calc(36 * var(--jk-fs-body-long));
+    --story-max: calc(560px + var(--story-measure) + 2 * var(--story-gap));
+    grid-template-columns: minmax(200px, 240px) var(--story-measure) minmax(280px, 320px);
+  }
 }
 @media (max-width: 759.98px) {
   .story .prose { max-width: none; }

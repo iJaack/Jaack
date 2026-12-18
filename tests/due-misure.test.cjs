@@ -2,7 +2,7 @@
 //
 // User stories (acceptance criteria are the assertions below; ids are in the test names):
 //   US-1  As a reader of a long article, I see the title at 57/70 (43/56 below 600px), so the title is one stable size.
-//   US-2  As a reader, I read the body at 21/28 (18/28 below 600px) on a 25.5em measure, so lines stay comfortable.
+//   US-2  As a reader, I read the body at 21/28 (18/28 below 600px) on a wider measure that fits beside the rails.
 //   US-3  As a reader, I see h2 in true small caps at the text size, so sections are marked by white space, not by size.
 //   US-4  As a reader, I see h3 (and any h4) in italic at the text size, so the hierarchy needs no third size.
 //   US-5  As a reader, apparatus (date, reading time, captions, margin notes, rail, note meta) is 13/28 in the sans.
@@ -132,18 +132,15 @@ for (const route of [ARTICLE, ARTICLE_B, CODE_ARTICLE]) {
   });
 }
 
-// Spec section 4 table: "misura 25,5em" (= 535.5px at 21px). Checked only where the story grid applies (1100px and up);
-// below that the column is the full page width by existing design, and from 1920px the story grid fixes a 640px track.
-// See PR notes: this row is the one most open to waiver.
-test('US-2 body measure is 25.5em of the 21px text at 1100 and 1440px', async () => {
+test('US-2 body measure widens on tablets and desktop while fitting between the rails', async () => {
   const failures = [];
-  for (const width of [1100, 1440]) {
+  for (const [width, measure] of [[768, 672], [1099, 672], [1100, 607], [1440, 672], [1919, 672], [1920, 756]]) {
     const page = await open(ARTICLE, width);
     try {
       const paragraphs = (await facts(page, '.story .prose > p', 20)).filter(f => f.text).slice(0, 4);
       assert.ok(paragraphs.length, `@${width}px no paragraphs`);
       for (const f of paragraphs) {
-        if (Math.abs(f.width - 25.5 * 21) > 1) failures.push(`${label(ARTICLE, width, f)} width: expected ${25.5 * 21}px (25.5em x 21px), got ${f.width}px`);
+        if (Math.abs(f.width - measure) > 1) failures.push(`${label(ARTICLE, width, f)} width: expected ${measure}px, got ${f.width}px`);
       }
     } finally { await page.close(); }
   }
