@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="476" viewBox="0 0 560 476" xml:lang="en" role="img" aria-labelledby="title desc">
+<title id="title">01 / WHO GETS THIS MESSAGE?</title><desc id="desc">The sample project uses Team1. This thread uses Indie. No team turns off the team for a thread. Normal chat once bypasses it for a single message.</desc>
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#b9bcb7" opacity=".54"/></pattern>
+<style>text{font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:-.4px;font-weight:600}.code{font-family:Menlo,Consolas,monospace;font-weight:700;letter-spacing:.25px}</style></defs>
+<rect width="560" height="476" fill="#f6f3eb"/><rect width="560" height="476" fill="url(#grid)"/>
+<path d="M22 55H538" stroke="#899490"/>
+<text x="23" y="36" text-anchor="start" font-size="19" fill="#14263b" class="code">01 / WHO GETS THIS MESSAGE?</text>
+<rect x="22" y="79" width="516" height="61" rx="12" fill="#14263b" stroke="#14263b" stroke-width="2"/><text x="280" y="116.5" text-anchor="middle" font-size="22" fill="#fbf6e8" class="">Project default   ·   Team1</text>
+<path d="M280 141V164" fill="none" stroke="#006453" stroke-width="4" stroke-linejoin="round"/><path transform="translate(280 174) rotate(0)" d="M-9 -13L0 0L9 -13Z" fill="#006453"/>
+<text x="280" y="201" text-anchor="middle" font-size="22" fill="#14263b" class="">What did I choose for this thread?</text>
+<path d="M280 217H101V239" fill="none" stroke="#14263b" stroke-width="4" stroke-linejoin="round"/><path transform="translate(101 249) rotate(0)" d="M-9 -13L0 0L9 -13Z" fill="#14263b"/>
+<path d="M280 217H459V239" fill="none" stroke="#a23b19" stroke-width="4" stroke-linejoin="round"/><path transform="translate(459 249) rotate(0)" d="M-9 -13L0 0L9 -13Z" fill="#a23b19"/>
+<path d="M280 216V239" fill="none" stroke="#006453" stroke-width="4" stroke-linejoin="round"/><path transform="translate(280 249) rotate(0)" d="M-9 -13L0 0L9 -13Z" fill="#006453"/>
+<rect x="21" y="251" width="160" height="79" rx="12" fill="#fffdf6" stroke="#14263b" stroke-width="2"/><text x="101" y="285.5" text-anchor="middle" font-size="20" fill="#14263b" class="">Use default</text><text x="101" y="311.5" text-anchor="middle" font-size="20" fill="#14263b" class="">Team1</text>
+<rect x="200" y="251" width="160" height="79" rx="12" fill="#006453" stroke="#006453" stroke-width="2"/><text x="280" y="285.5" text-anchor="middle" font-size="20" fill="#fbf6e8" class="">This thread</text><text x="280" y="311.5" text-anchor="middle" font-size="20" fill="#fbf6e8" class="">Indie</text>
+<rect x="379" y="251" width="160" height="79" rx="12" fill="#fffdf6" stroke="#a23b19" stroke-width="2"/><text x="459" y="285.5" text-anchor="middle" font-size="20" fill="#a23b19" class="">No team</text><text x="459" y="311.5" text-anchor="middle" font-size="20" fill="#a23b19" class="">Regular chat</text>
+<text x="280" y="370" text-anchor="middle" font-size="21" fill="#14263b" class="">Just for one message?</text>
+<rect x="22" y="392" width="516" height="59" rx="12" fill="#14263b" stroke="#14263b" stroke-width="2"/><text x="280" y="428.5" text-anchor="middle" font-size="21" fill="#fbf6e8" class="">Normal chat once   →   Regular chat</text>
+</svg>

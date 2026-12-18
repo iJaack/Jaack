@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="540" viewBox="0 0 1440 540" role="img" aria-labelledby="title">
+  <title id="title">T3 Code · Atlas, Luna, Forge, Sage, Echo</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.5" fill="#8099bb" opacity=".42"/></pattern>
+    <g id="cross" fill="none" stroke="#93a6c1" stroke-width="2"><path d="M-9 0H9M0 -9V9"/></g>
+    <g id="dock">
+      <path d="M0 0v71" stroke="currentColor" stroke-width="14"/>
+      <circle r="21" fill="currentColor"/><circle r="10" fill="#111e31"/>
+    </g>
+    <path id="arrow" d="M-9 -10L1 0l-10 10" stroke="#111e31" stroke-width="6" fill="none"/>
+  </defs>
+  <rect width="1440" height="540" fill="#111e31"/>
+  <rect width="1440" height="540" fill="url(#grid)"/>
+  <use href="#cross" x="48" y="42"/><use href="#cross" x="48" y="498"/>
+  <use href="#cross" x="1392" y="42"/><use href="#cross" x="1392" y="498"/>
+  <g fill="none" stroke-linejoin="round" stroke-width="18">
+    <path d="M0 271H1390" stroke="#fbf5e5"/>
+    <path d="M974 271v-23q0-30-30-30H750q-30 0-30 30v23" stroke="#ff976b"/>
+  </g>
+  <g transform="translate(212 271)" color="#fdf9ea">
+    <use href="#dock" transform="scale(1 -1)"/>
+    <path d="M-65 -81l40-88h50l40 88z" fill="currentColor"/>
+    <rect x="-47" y="-132" width="94" height="36" rx="18" fill="#111e31"/>
+    <circle cx="-19" cy="-114" r="7" fill="currentColor"/><circle cx="19" cy="-114" r="7" fill="currentColor"/>
+    <path d="M0 -81v22" stroke="currentColor" stroke-width="16"/>
+  </g>
+  <g transform="translate(466 271)" color="#61ddc1">
+    <use href="#dock"/>
+    <path d="M-67 130a67 67 0 0 1 134 0v18H-67z" fill="currentColor"/>
+    <rect x="-47" y="97" width="94" height="35" rx="18" fill="#111e31"/>
+    <path d="M-30 119q10-21 20 0m18 0q10-21 20 0" fill="none" stroke="currentColor" stroke-width="6"/>
+    <circle cx="49" cy="69" r="17" fill="#fdf9ea"/>
+  </g>
+  <g transform="translate(720 271)" color="#ff976b">
+    <use href="#dock" transform="scale(1 -1)"/>
+    <rect x="-59" y="-170" width="118" height="100" rx="14" fill="currentColor"/>
+    <path d="M-73 -108v-32M73 -108v-32" stroke="currentColor" stroke-width="12"/>
+    <rect x="-47" y="-151" width="94" height="43" rx="6" fill="#111e31"/>
+    <path d="M-19 -140v20M19 -140v20" stroke="currentColor" stroke-width="10"/>
+    <path d="M-20 -89h40" stroke="#111e31" stroke-width="6"/>
+  </g>
+  <g transform="translate(974 271)" color="#e2bbff">
+    <use href="#dock"/>
+    <path d="M-63 66l32 17h62l32-17v55a63 48 0 0 1-126 0z" fill="currentColor"/>
+    <circle cx="-28" cy="117" r="25" fill="#111e31"/><circle cx="28" cy="117" r="25" fill="#111e31"/>
+    <circle cx="-23" cy="117" r="9" fill="#fdf9ea"/><circle cx="23" cy="117" r="9" fill="#fdf9ea"/>
+  </g>
+  <g transform="translate(1228 271)" color="#f7cf65">
+    <use href="#dock" transform="scale(1 -1)"/>
+    <rect x="-57" y="-157" width="114" height="87" rx="42" fill="currentColor"/>
+    <path d="M0 -151v-31m-70 51v36m140-36v36" stroke="currentColor" stroke-width="11"/>
+    <circle cy="-186" r="11" fill="currentColor"/>
+    <path d="M-31 -112h12l7-15 17 26 9-11h17" fill="none" stroke="#111e31" stroke-width="8"/>
+  </g>
+  <use href="#arrow" x="340" y="271"/><use href="#arrow" x="594" y="271"/><use href="#arrow" x="848" y="271"/><use href="#arrow" x="1102" y="271"/>
+  <use href="#arrow" transform="translate(848 218) rotate(180)"/>
+  <path d="M1390 242l42 29-42 29z" fill="#fbf5e5"/>
+  <g font-family="ui-monospace,Menlo,monospace" font-size="26" text-anchor="middle" font-weight="bold" letter-spacing="3">
+    <text x="212" y="76" fill="#fdf9ea">ATLAS</text><text x="466" y="467" fill="#61ddc1">LUNA</text><text x="720" y="76" fill="#ff976b">FORGE</text><text x="974" y="485" fill="#e2bbff">SAGE</text><text x="1228" y="53" fill="#f7cf65">ECHO</text>
+  </g>
+</svg>

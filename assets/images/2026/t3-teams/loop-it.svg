@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="694" viewBox="0 0 560 694" xml:lang="it" role="img" aria-labelledby="title desc">
+<title id="title">02 / IL GIRO DI UNDO</title><desc id="desc">Posso approvare la proposta di Luna o chiedere modifiche. Sage può rimandare il lavoro a Forge. Luna confronta le schermate, Echo prova la funzione e Atlas mi aggiorna.</desc>
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#b9bcb7" opacity=".54"/></pattern>
+<style>text{font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:-.4px;font-weight:600}.code{font-family:Menlo,Consolas,monospace;font-weight:700;letter-spacing:.25px}</style></defs>
+<rect width="560" height="694" fill="#f6f3eb"/><rect width="560" height="694" fill="url(#grid)"/>
+<path d="M22 55H538" stroke="#899490"/>
+<text x="23" y="36" text-anchor="start" font-size="19" fill="#14263b" class="code">02 / IL GIRO DI UNDO</text>
+<rect x="24" y="80" width="356" height="58" rx="12" fill="#14263b" stroke="#14263b" stroke-width="2"/><text x="202" y="116" text-anchor="middle" font-size="22" fill="#fbf6e8" class="">Luna mi fa una proposta</text>
+<path d="M202 139v14" fill="none" stroke="#006453" stroke-width="4" stroke-linejoin="round"/><path transform="translate(202 163) rotate(0)" d="M-9 -13L0 0L9 -13Z" fill="#006453"/>
+<rect x="24" y="165" width="356" height="58" rx="12" fill="#fffdf6" stroke="#a23b19" stroke-width="2"/><text x="202" y="201" text-anchor="middle" font-size="22" fill="#a23b19" class="">Approvo la proposta?</text>
+<path d="M202 224v14" fill="none" stroke="#006453" stroke-width="4" stroke-linejoin="round"/><path transform="translate(202 248) rotate(0)" d="M-9 -13L0 0L9 -13Z" fill="#006453"/>
+<rect x="24" y="250" width="356" height="58" rx="12" fill="#006453" stroke="#006453" stroke-width="2"/><text x="202" y="286" text-anchor="middle" font-size="22" fill="#fbf6e8" class="">Luna realizza l’interfaccia</text>
+<path d="M202 309v14" fill="none" stroke="#006453" stroke-width="4" stroke-linejoin="round"/><path transform="translate(202 333) rotate(0)" d="M-9 -13L0 0L9 -13Z" fill="#006453"/>
+<rect x="24" y="335" width="356" height="58" rx="12" fill="#fffdf6" stroke="#14263b" stroke-width="2"/><text x="202" y="371" text-anchor="middle" font-size="22" fill="#14263b" class="">Forge integra la modifica</text>
+<path d="M202 394v14" fill="none" stroke="#006453" stroke-width="4" stroke-linejoin="round"/><path transform="translate(202 418) rotate(0)" d="M-9 -13L0 0L9 -13Z" fill="#006453"/>
+<rect x="24" y="420" width="356" height="58" rx="12" fill="#fffdf6" stroke="#14263b" stroke-width="2"/><text x="202" y="456" text-anchor="middle" font-size="22" fill="#14263b" class="">Sage controlla il codice</text>
+<path d="M202 479v14" fill="none" stroke="#006453" stroke-width="4" stroke-linejoin="round"/><path transform="translate(202 503) rotate(0)" d="M-9 -13L0 0L9 -13Z" fill="#006453"/>
+<rect x="24" y="505" width="356" height="58" rx="12" fill="#fffdf6" stroke="#006453" stroke-width="2"/><text x="202" y="541" text-anchor="middle" font-size="22" fill="#006453" class="">Luna confronta le schermate</text>
+<path d="M202 564v14" fill="none" stroke="#006453" stroke-width="4" stroke-linejoin="round"/><path transform="translate(202 588) rotate(0)" d="M-9 -13L0 0L9 -13Z" fill="#006453"/>
+<rect x="24" y="590" width="356" height="58" rx="12" fill="#14263b" stroke="#14263b" stroke-width="2"/><text x="202" y="626" text-anchor="middle" font-size="21" fill="#fbf6e8" class="">Echo fa i test. Atlas mi aggiorna.</text>
+<path d="M381 194H516V109H392" fill="none" stroke="#a23b19" stroke-width="4" stroke-linejoin="round"/><path transform="translate(382 109) rotate(90)" d="M-9 -13L0 0L9 -13Z" fill="#a23b19"/>
+<text x="448" y="145" text-anchor="middle" font-size="19" fill="#a23b19" class="">Da</text>
+<text x="448" y="169" text-anchor="middle" font-size="19" fill="#a23b19" class="">rivedere</text>
+<path d="M381 449H516V364H392" fill="none" stroke="#a23b19" stroke-width="4" stroke-linejoin="round"/><path transform="translate(382 364) rotate(90)" d="M-9 -13L0 0L9 -13Z" fill="#a23b19"/>
+<text x="448" y="401" text-anchor="middle" font-size="19" fill="#a23b19" class="">Correggi</text>
+<text x="448" y="425" text-anchor="middle" font-size="19" fill="#a23b19" class="">e riprova</text>
+<text x="398" y="283" text-anchor="start" font-size="20" fill="#006453" class="">Approvata</text>
+<text x="398" y="540" text-anchor="start" font-size="20" fill="#006453" class="">Codice OK</text>
+</svg>
