@@ -75,13 +75,13 @@ bash scripts/build-pages.sh
 npm test
 ```
 
-For direct uploads, use an authenticated Cloudflare session with Pages
-write access in the account that owns the site. Publishing to `master`
-replaces the live deployment. A Git push alone does not publish a direct upload.
-
-```sh
-npx wrangler@4.120.1 pages deploy _site --project-name=jaack-me --branch=master --commit-hash="$(git rev-parse HEAD)"
-```
+Pushing to `master` triggers the Cloudflare Pages production build.
+Automatic preview branches are off. Pages runs
+`bundle install && bash scripts/build-pages.sh` from the repository root
+and publishes `_site`. Keep `Gemfile.lock` up to date for Linux and macOS.
+Production uses Ruby 3.3.14, `SKIP_DEPENDENCY_INSTALL=true`,
+`BUNDLE_FROZEN=true` and `BUNDLE_PATH=vendor/bundle`. The build script
+sets `JEKYLL_ENV=production`.
 
 Check the deployment URL, both public hostnames, the sitemap, and the
 verification files over HTTPS. For rollback, select the last verified
