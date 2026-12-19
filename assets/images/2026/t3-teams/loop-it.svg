@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="694" viewBox="0 0 560 694" xml:lang="it" role="img" aria-labelledby="title desc">
-<title id="title">02 / IL GIRO DI UNDO</title><desc id="desc">Posso approvare la proposta di Luna o chiedere modifiche. Sage può rimandare il lavoro a Forge. Luna confronta le schermate, Echo prova la funzione e Atlas mi aggiorna.</desc>
+<title id="title">02 / UN PERCORSO PER UNA MODIFICA UI</title><desc id="desc">Posso approvare la proposta di Luna o chiedere modifiche. Sage può rimandare il lavoro a Forge. Luna confronta le schermate, Echo prova la funzione e Atlas mi aggiorna.</desc>
 <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#b9bcb7" opacity=".54"/></pattern>
 <style>text{font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:-.4px;font-weight:600}.code{font-family:Menlo,Consolas,monospace;font-weight:700;letter-spacing:.25px}</style></defs>
 <rect width="560" height="694" fill="#f6f3eb"/><rect width="560" height="694" fill="url(#grid)"/>
 <path d="M22 55H538" stroke="#899490"/>
-<text x="23" y="36" text-anchor="start" font-size="19" fill="#14263b" class="code">02 / IL GIRO DI UNDO</text>
+<text x="23" y="36" text-anchor="start" font-size="19" fill="#14263b" class="code">02 / UN PERCORSO PER UNA MODIFICA UI</text>
 <rect x="24" y="80" width="356" height="58" rx="12" fill="#14263b" stroke="#14263b" stroke-width="2"/><text x="202" y="116" text-anchor="middle" font-size="22" fill="#fbf6e8" class="">Luna mi fa una proposta</text>
 <path d="M202 139v14" fill="none" stroke="#006453" stroke-width="4" stroke-linejoin="round"/><path transform="translate(202 163) rotate(0)" d="M-9 -13L0 0L9 -13Z" fill="#006453"/>
 <rect x="24" y="165" width="356" height="58" rx="12" fill="#fffdf6" stroke="#a23b19" stroke-width="2"/><text x="202" y="201" text-anchor="middle" font-size="22" fill="#a23b19" class="">Approvo la proposta?</text>
