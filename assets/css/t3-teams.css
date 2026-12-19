@@ -27,12 +27,8 @@
 
 .post .story .prose .t3-window {
   display: block;
-  box-sizing: border-box;
   max-width: 390px;
   margin-inline: auto;
-  padding: clamp(8px, 2.5vw, 24px);
-  border-radius: 12px;
-  background: #d3e1ef;
 }
 
 .post .story .prose .t3-window img { border-radius: 0; }
