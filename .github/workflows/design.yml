@@ -27,4 +27,4 @@ jobs:
         working-directory: moxie
       - run: node --test tests/forma-v2.test.cjs tests/motion.test.cjs tests/theme-labels.test.cjs
       - name: No animation longer than 280 ms
-        run: python3 .github/design/check_motion.py assets/css/*.css assets/js/*.js assets/open_source_code/*.css assets/research/helicon/*.css moxie/*.css moxie/*.js assets/jaack-design-system/tokens.css
+        run: python3 .github/design/check_motion.py assets/css/*.css assets/js/*.js assets/open_source_code/*.css assets/research/helicon/*.css moxie/*.css moxie/*.js assets/jaack-design-system/*.css assets/jaack-design-system/*.js moxie/jaack-design-system/*.css moxie/jaack-design-system/*.js
