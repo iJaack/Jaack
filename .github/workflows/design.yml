@@ -1,0 +1,30 @@
+# What a machine can check from the Jaack design principles: no pure black,
+# readable contrast and no slow motion. A reviewer and Giacomo cover the rest.
+name: Design checks
+on:
+  pull_request:
+  push:
+    branches: [master]
+permissions:
+  contents: read
+jobs:
+  design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '22'
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - run: bundle exec jekyll build
+      - run: python3 build_site.py
+        working-directory: moxie
+      - run: node --test tests/forma-v2.test.cjs tests/motion.test.cjs tests/theme-labels.test.cjs
+      - name: No animation longer than 280 ms
+        run: python3 .github/design/check_motion.py assets/css/*.css assets/js/*.js assets/open_source_code/*.css assets/research/helicon/*.css moxie/*.css moxie/*.js assets/jaack-design-system/*.css assets/jaack-design-system/*.js moxie/jaack-design-system/*.css moxie/jaack-design-system/*.js
