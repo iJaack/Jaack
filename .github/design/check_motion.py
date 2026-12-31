@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copied from iJaack/jaack-design tools/check_motion.py. Change it there, then copy it again.
+# Copied from iJaack/jaack-design tools/check_motion.py. Extended locally for published-site checks.
 """Check the duration cap and unused deprecated easing aliases in product files.
 
 With no arguments, check this repository. Sites keep a copy of this file and pass
@@ -56,24 +56,43 @@ def expressions(value):
         yield value[match.start():end]
 
 
-def milliseconds(expression, tokens, seen=()):
+def milliseconds(expression, tokens, seen=(), *, strict=False):
     var = re.search(r'var\(\s*(--[\w-]+)\s*(?:,\s*([^()]+))?\)', expression)
     if var:
         name, fallback = var.groups()
         if name in seen:
             return set()
-        values = tokens.get(name, {fallback} if fallback else set())
+        values = set(tokens.get(name, ()))
+        if fallback and (strict or not values):
+            values.add(fallback)
         result = set()
         for value in values:
-            for number in milliseconds(value, tokens, (*seen, name)):
-                result.update(milliseconds(expression[:var.start()] + str(number) + expression[var.end():], tokens, seen))
+            numbers = milliseconds(value, tokens, (*seen, name), strict=strict)
+            if strict and not numbers:
+                return set()
+            for number in numbers:
+                expanded = expression[:var.start()] + str(number) + expression[var.end():]
+                resolved = milliseconds(expanded, tokens, seen, strict=strict)
+                if strict and not resolved:
+                    return set()
+                result.update(resolved)
         return result
+    if strict:
+        expression = expression.lower()
     expression = re.sub(r'(\d*\.?\d+)\s*(ms|s)\b', lambda m: str(float(m[1]) * (1000 if m[2] == 's' else 1)), expression)
     expression = expression.replace('calc(', '(').replace('!important', '').strip()
 
     def evaluate(node):
         if isinstance(node, ast.Constant) and type(node.value) in (int, float):
             return node.value
+        if strict and isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and not node.keywords:
+            args = [evaluate(arg) for arg in node.args]
+            if node.func.id == 'max':
+                return max(args)
+            if node.func.id == 'min':
+                return min(args)
+            if node.func.id == 'clamp' and len(args) == 3:
+                return max(args[0], min(args[1], args[2]))
         if isinstance(node, ast.BinOp):
             left, right = evaluate(node.left), evaluate(node.right)
             if isinstance(node.op, ast.Mult):

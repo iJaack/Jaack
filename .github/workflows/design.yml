@@ -26,5 +26,15 @@ jobs:
       - run: python3 build_site.py
         working-directory: moxie
       - run: node --test tests/forma-v2.test.cjs tests/motion.test.cjs tests/theme-labels.test.cjs
-      - name: No animation longer than 280 ms
+      - name: Preserve source motion and easing checks
         run: python3 .github/design/check_motion.py assets/css/*.css assets/js/*.js assets/open_source_code/*.css assets/research/helicon/*.css moxie/*.css moxie/*.js assets/jaack-design-system/*.css assets/jaack-design-system/*.js moxie/jaack-design-system/*.css moxie/jaack-design-system/*.js
+      - name: Install published design parsers
+        run: |
+          python3 -m venv "$RUNNER_TEMP/design"
+          "$RUNNER_TEMP/design/bin/python" -m pip install -r .github/design/requirements.txt
+      - name: Verify published design fixtures
+        run: '"$RUNNER_TEMP/design/bin/python" tests/test_published.py'
+      - name: Build the Cloudflare Pages artifact
+        run: bash scripts/build-pages.sh
+      - name: Check published HTML, CSS and JavaScript
+        run: '"$RUNNER_TEMP/design/bin/python" .github/design/check_published.py _site moxie/dist'

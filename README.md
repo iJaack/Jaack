@@ -55,6 +55,43 @@ All shared pages use a fluid shell capped at 1440px. Layouts in
 within 720px while figures and tables can expand to 1120px. Custom research
 components retain their own layouts, with margin notes kept inside the page.
 
+### Published design checks
+
+The design workflow keeps the source and palette tests, then checks the
+production Jekyll and Moxie builds. To reproduce the additional checks with
+the Ruby bundle installed, use a Python 3.11+ virtual environment outside
+the site source and run the following from the repository root.
+
+```sh
+python3 -m pip install -r .github/design/requirements.txt
+python3 tests/test_published.py
+bash scripts/build-pages.sh
+npm run build:moxie
+python3 .github/design/check_published.py _site moxie/dist
+```
+
+The scanner walks both output trees, including minified and third-party files.
+Diagnostics use **output paths and lines**. HTML contributes style blocks,
+style attributes, executable inline scripts and event handlers. No page code
+runs during the scan.
+
+- Explicit black includes named, hex, RGB, HSL and HWB colors, including
+  alpha values in shadows and masks. JavaScript string literals can also
+  match. The existing source checks can flag “black” in a CSS comment.
+- Text needs **4.5:1** when a rule or style attribute sets both a literal
+  `color` and a solid, opaque `background` or `background-color`. Foreground
+  alpha is composited first. This uses the last declaration of each kind
+  in that block. It cannot infer the cascade, inheritance, variables, images,
+  gradients, opacity on ancestors, or colors applied at runtime. It can flag
+  unused rules or large text. Keep checking rendered themes and states.
+- The **280 ms** cap applies to durations, separate from delays. CSS timing
+  tokens are pooled per output tree. The check evaluates arithmetic,
+  `calc`, `min`, `max` and `clamp`, and inspects Web Animations arguments,
+  duration properties and style assignments. Unresolved timings fail.
+  Static analysis cannot follow arbitrary wrappers, generated styles or
+  runtime code. Unrelated duration fields may also fail, including the
+  existing source check for `const videoDuration = 600`.
+
 ## Hosting
 
 Cloudflare Pages serves the canonical site at https://jaack.me. The Pages
