@@ -72,12 +72,18 @@ python3 .github/design/check_published.py _site moxie/dist
 
 The scanner walks both output trees, including minified and third-party files.
 Diagnostics use **output paths and lines**. HTML contributes style blocks,
-style attributes, executable inline scripts and event handlers. No page code
-runs during the scan.
+style attributes, executable inline scripts and event handlers. Inline and
+standalone SVG contribute explicit paint attributes, styles and SMIL `dur`
+values. The scanner cannot infer a default black fill when `fill` is absent.
+No page code runs during the scan.
 
 - Explicit black includes named, hex, RGB, HSL and HWB colors, including
-  alpha values in shadows and masks. JavaScript string literals can also
-  match. The existing source checks can flag “black” in a CSS comment.
+  alpha values in shadows and masks. It also covers neutral black in Lab,
+  LCH, OKLab, OKLCH and zero coordinates in supported `color()` spaces.
+  JavaScript checks include whole color literals, CSS values and static
+  stylesheets or declarations in strings (`textContent`, `cssText`). This can
+  include styles used only for console output. The existing source checks
+  can flag “black” in a CSS comment.
 - Text needs **4.5:1** when a rule or style attribute sets both a literal
   `color` and a solid, opaque `background` or `background-color`. Foreground
   alpha is composited first. This uses the last declaration of each kind
@@ -89,7 +95,9 @@ runs during the scan.
   `calc`, `min`, `max` and `clamp`, and inspects Web Animations arguments,
   duration properties and style assignments. Unresolved timings fail.
   Static analysis cannot follow arbitrary wrappers, generated styles or
-  runtime code. Unrelated duration fields may also fail, including the
+  runtime code. It reads numeric JavaScript durations as milliseconds, so
+  libraries using seconds such as `gsap.to(el, {duration: 0.9})` can escape
+  the cap. Unrelated duration fields may also fail, including the
   existing source check for `const videoDuration = 600`.
 
 ## Hosting

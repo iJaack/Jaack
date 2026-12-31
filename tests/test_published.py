@@ -52,6 +52,48 @@ class PublishedDesign(unittest.TestCase):
                 path.write_text(body)
                 self.check(root, f'{name}:1:', error)
 
+    def test_svg_and_script_styles(self):
+        cases = [
+            ('x.html', f'<svg><path {attr}="#000"/></svg>', 'pure black')
+            for attr in ('fill', 'stroke', 'stop-color', 'flood-color', 'lighting-color', 'color')
+        ] + [
+            ('x.css', f'.x {{ color: {value} }}', 'pure black')
+            for value in ('oklch(0 0 0)', 'oklab(0 0 0)', 'lch(0 0 90)', 'lab(0 0 0)',
+                          'color(display-p3 0 0 0)', 'color(xyz 0 0 0)')
+        ] + [
+            ('img/x.svg', '<svg><path fill="#000"/></svg>', 'pure black'),
+            ('x.svg', '<svg><style><![CDATA[path{stroke:black}]]></style></svg>', 'pure black'),
+            ('x.svg', '<svg><style>.a{animation:x 900ms}</style></svg>', '900ms'),
+            ('x.svg', '<svg><animate dur=".9s"/></svg>', '900ms'),
+            ('x.svg', '<svg><animateTransform dur="0.9"/></svg>', '900ms'),
+            ('x.html', '<svg><animateMotion dur="00:00:01"/></svg>', '1000ms'),
+            ('x.svg', '<svg><animate dur="indefinite"/></svg>', 'unresolved'),
+            ('x.js', 'el.style.cssText = "transition: opacity 900ms"', '900ms'),
+            ('x.js', 'style.textContent = ".a{animation:x 900ms}"', '900ms'),
+            ('x.js', 'el.style.cssText = "color:#000"', 'pure black'),
+            ('x.js', 'el.style.cssText = "color:#eee;background:white"', '1.16:1'),
+            ('x.js', 'style.textContent = ".a{color:#fff;background:#1c7df9}"', '3.92:1'),
+            ('x.js', 'el.style.border = "1px solid black"', 'pure black'),
+            ('x.js', 'const ink = "oklch(0 0 0)"', 'pure black'),
+            ('x.js', 'const ink = "black"', 'pure black'),
+        ]
+        for name, body, error in cases:
+            with self.subTest(body=body), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(body)
+                self.check(root, f'{name}:1:', error)
+
+    def test_resets_prose_and_short_svg_motion(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'x.css').write_text(''.join(
+                f'.x {{transition: {keyword}}}' for keyword in ('inherit', 'revert', 'revert-layer')))
+            (root / 'x.js').write_text('const label = "black coffee"; el.textContent = "Drink: black coffee"')
+            (root / 'x.svg').write_text('<svg><path/><animate dur="0.28s"/></svg>')
+            self.check(root)
+
     def test_allowed(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
