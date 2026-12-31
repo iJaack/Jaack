@@ -30,6 +30,24 @@ class PublishedDesign(unittest.TestCase):
         for error in errors:
             self.assertIn(error, result.stderr)
 
+    def test_only_exact_beeline_path_is_excluded(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'index.html').write_text('<p>Text</p>')
+            vendor = root / 'assets/beeline/beeline-button.min.js'
+            vendor.parent.mkdir(parents=True)
+            script = 'element.animate([], 600)'
+            vendor.write_text(script)
+            self.check(root)
+            for name in ('other/beeline-button.min.js', 'assets/beeline/other.js',
+                         'nested/assets/beeline/beeline-button.min.js'):
+                with self.subTest(name=name):
+                    path = root / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text(script)
+                    self.check(root, f'{name}:1:', '600ms')
+                    path.unlink()
+
     def test_individual(self):
         for name, body, error in CASES + [
             ('x.css', '.x { transition: opacity var(--unknown) }', 'unresolved'),

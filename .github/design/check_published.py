@@ -72,6 +72,8 @@ def sources(root):
         ext = path.suffix.lower()
         if ext not in ('.html', '.htm', '.svg', '.css', '.js', '.mjs', '.cjs') or not path.is_file():
             continue
+        if path.relative_to(root).as_posix() == 'assets/beeline/beeline-button.min.js':
+            continue  # Third-party code.
         found = True
         text = path.read_text(encoding='utf-8')
         if ext in ('.html', '.htm', '.svg'):

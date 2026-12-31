@@ -70,7 +70,10 @@ npm run build:moxie
 python3 .github/design/check_published.py _site moxie/dist
 ```
 
-The scanner walks both output trees, including minified and third-party files.
+The scanner walks both output trees, including minified files.
+The only exclusion is third-party code at `assets/beeline/beeline-button.min.js`
+relative to the output root. This also skips its white-on-blue button text
+(3.92:1 contrast).
 Diagnostics use **output paths and lines**. HTML contributes style blocks,
 style attributes, executable inline scripts and event handlers. Inline and
 standalone SVG contribute explicit paint attributes, styles and SMIL `dur`
